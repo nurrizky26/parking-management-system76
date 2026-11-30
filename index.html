@@ -134,55 +134,7 @@
             left: 0;
         }
 
-        .maintenance-screen {
-            display: none;
-            width: 100vw;
-            height: 100vh;
-            position: absolute;
-            top: 0;
-            left: 0;
-            background-color: rgba(15, 20, 25, 0.92);
-            z-index: 40;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            padding: 20px;
-            box-sizing: border-box;
-        }
-
-        .maintenance-box {
-            background-color: #1e242b;
-            border: 1px solid #444;
-            border-top: 4px solid #f39c12;
-            border-radius: 8px;
-            padding: 28px 36px;
-            max-width: 420px;
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.7);
-            text-shadow: none;
-        }
-
-        .maintenance-icon {
-            font-size: 36px;
-            margin-bottom: 12px;
-        }
-
-        .maintenance-box h3 {
-            margin: 0 0 8px 0;
-            font-size: 16px;
-            color: #f39c12;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-        }
-
-        .maintenance-box p {
-            margin: 0;
-            font-size: 13px;
-            color: #bdc3c7;
-            line-height: 1.5;
-        }
-
-        /* --- WIP DASHBOARD TJ (LIGHT WHITE ELEGANT THEME, SINGLE SCREEN, NO SCROLL) --- */
+        /* --- WIP DASHBOARD TJ & ON GOING PROJECT (LIGHT WHITE ELEGANT THEME, SINGLE SCREEN) --- */
         .wip-dashboard-screen {
             display: none;
             width: 100vw;
@@ -228,6 +180,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            flex-shrink: 0;
         }
 
         .wip-reg-list {
@@ -235,7 +188,26 @@
             flex-direction: column;
             gap: 4px;
             flex: 1;
-            overflow: hidden;
+            overflow-y: auto;
+            padding-right: 2px;
+        }
+
+        .wip-reg-list::-webkit-scrollbar {
+            width: 5px;
+        }
+
+        .wip-reg-list::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 3px;
+        }
+
+        .wip-reg-list::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 3px;
+        }
+
+        .wip-reg-list::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
         }
 
         .wip-reg-btn {
@@ -251,6 +223,7 @@
             display: flex;
             flex-direction: column;
             gap: 1px;
+            flex-shrink: 0;
         }
 
         .wip-reg-btn:hover {
@@ -370,7 +343,7 @@
             box-shadow: 0 1px 3px rgba(30, 58, 138, 0.25);
         }
 
-        /* --- KONTROL MODE VIEW / EDIT DI WIP DASHBOARD TJ (SAMA SEPERTI AIRCRAFT PARKING) --- */
+        /* --- KONTROL MODE VIEW / EDIT DI WIP DASHBOARD TJ & ON GOING PROJECT --- */
         .wip-edit-toolbar {
             display: flex;
             align-items: center;
@@ -432,7 +405,7 @@
             transform: scale(1.08);
         }
 
-        /* --- MODAL FORM EDIT / TAMBAH DATA WIP --- */
+        /* --- MODAL FORM EDIT / TAMBAH DATA WIP & ON GOING PROJECT --- */
         .wip-modal-overlay {
             display: none;
             position: fixed;
@@ -450,13 +423,15 @@
             border: 1px solid #cbd5e1;
             border-top: 4px solid #1e3a8a;
             border-radius: 8px;
-            padding: 14px 18px;
-            width: 820px;
-            max-width: 95vw;
+            padding: 12px 16px;
+            width: 960px;
+            max-width: 96vw;
+            max-height: 92vh;
+            overflow-y: auto;
             box-shadow: 0 12px 30px rgba(15, 23, 42, 0.35);
             display: flex;
             flex-direction: column;
-            gap: 10px;
+            gap: 8px;
         }
 
         .wip-modal-header {
@@ -475,10 +450,23 @@
             text-transform: uppercase;
         }
 
+        .wip-modal-section-title {
+            grid-column: span 4;
+            font-size: 10px;
+            font-weight: 800;
+            color: #1e3a8a;
+            background: #eff6ff;
+            border-left: 3px solid #2563eb;
+            padding: 3px 8px;
+            border-radius: 3px;
+            text-transform: uppercase;
+            margin-top: 2px;
+        }
+
         .wip-form-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            gap: 7px 10px;
+            gap: 6px 8px;
         }
 
         .wip-field {
@@ -491,13 +479,15 @@
         .wip-field.span-4 { grid-column: span 4; }
 
         .wip-field label {
-            font-size: 9px;
+            font-size: 8.5px;
             font-weight: 800;
             color: #475569;
             text-transform: uppercase;
         }
 
-        .wip-field input {
+        .wip-field input,
+        .wip-field textarea,
+        .wip-field select {
             background: #f8fafc;
             border: 1px solid #cbd5e1;
             border-radius: 4px;
@@ -505,9 +495,18 @@
             font-size: 11px;
             color: #0f172a;
             font-weight: 600;
+            font-family: inherit;
         }
 
-        .wip-field input:focus {
+        .wip-field textarea {
+            resize: vertical;
+            min-height: 52px;
+            line-height: 1.3;
+        }
+
+        .wip-field input:focus,
+        .wip-field textarea:focus,
+        .wip-field select:focus {
             outline: none;
             border-color: #2563eb;
             background: #ffffff;
@@ -523,6 +522,17 @@
             display: grid;
             grid-template-columns: repeat(5, 1fr);
             gap: 5px;
+        }
+
+        .wip-mat-form-grid {
+            grid-column: span 4;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 5px 8px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            padding: 6px;
+            border-radius: 5px;
         }
 
         .wip-modal-footer {
@@ -610,6 +620,7 @@
         .wip-table td.left-align {
             text-align: left;
             padding-left: 5px;
+            white-space: pre-line;
         }
 
         .wip-detail-cards {
@@ -645,10 +656,10 @@
             color: #0f172a;
         }
 
-        /* SUMMARY LAYOUT STYLES (LIGHT THEME) */
+        /* SUMMARY LAYOUT STYLES (SIMPLE & ELEGANT LIGHT THEME) */
         .wip-summary-grid {
             display: grid;
-            grid-template-rows: auto auto 1fr;
+            grid-template-rows: auto 1fr auto;
             gap: 6px;
             width: 100%;
             height: 100%;
@@ -658,23 +669,42 @@
         .wip-kpi-row {
             display: grid;
             grid-template-columns: repeat(6, 1fr);
-            gap: 5px;
+            gap: 6px;
         }
 
         .wip-kpi-card {
-            background-color: #f8fafc;
-            border: 1px solid #cbd5e1;
+            background-color: #ffffff;
+            border: 1px solid #e2e8f0;
             border-left: 3px solid #2563eb;
-            border-radius: 4px;
-            padding: 5px 7px;
+            border-radius: 5px;
+            padding: 5px 8px;
             display: flex;
             flex-direction: column;
             justify-content: center;
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
         }
 
         .wip-kpi-card.accent-orange { border-left-color: #d97706; }
-        .wip-kpi-card.accent-green { border-left-color: #16a34a; }
         .wip-kpi-card.accent-red { border-left-color: #dc2626; }
+
+        /* HIGHLIGHT MENCOLOK UNTUK REMAINING TAT */
+        .wip-kpi-card.rem-tat-highlight {
+            background: linear-gradient(135deg, #fef08a 0%, #fde047 100%);
+            border: 1.5px solid #d97706;
+            border-left: 5px solid #b45309;
+            box-shadow: 0 2px 6px rgba(217, 119, 6, 0.25);
+        }
+
+        .wip-kpi-card.rem-tat-highlight .wip-kpi-title {
+            color: #92400e;
+            font-weight: 800;
+        }
+
+        .wip-kpi-card.rem-tat-highlight .wip-kpi-value {
+            color: #78350f;
+            font-size: 12px;
+            font-weight: 900;
+        }
 
         .wip-kpi-title {
             font-size: 8.5px;
@@ -695,19 +725,22 @@
 
         .wip-mid-row {
             display: grid;
-            grid-template-columns: 1.15fr 1.85fr;
+            grid-template-columns: 1.45fr 1fr;
             gap: 6px;
+            min-height: 0;
+            overflow: hidden;
         }
 
         .wip-box {
-            background-color: #f8fafc;
-            border: 1px solid #cbd5e1;
-            border-radius: 5px;
+            background-color: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
             padding: 6px 9px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
             overflow: hidden;
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
         }
 
         .wip-box-header {
@@ -716,30 +749,86 @@
             color: #1e3a8a;
             text-transform: uppercase;
             letter-spacing: 0.4px;
-            border-bottom: 1px solid #cbd5e1;
+            border-bottom: 1px solid #f1f5f9;
             padding-bottom: 3px;
             margin-bottom: 4px;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            flex-shrink: 0;
+        }
+
+        /* MATERIAL STATUS LIST (13 ITEMS COMPACT GRID) */
+        .mat-status-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3px 6px;
+            flex: 1;
+            align-content: center;
+            overflow: hidden;
+        }
+
+        .mat-status-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 3px;
+            padding: 2px 5px;
+            font-size: 8.5px;
+            color: #334155;
+            gap: 4px;
+        }
+
+        .mat-status-name {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            font-weight: 600;
+        }
+
+        .mat-status-count {
+            font-weight: 800;
+            font-size: 8.5px;
+            padding: 0px 5px;
+            border-radius: 3px;
+            background-color: #dbeafe;
+            color: #1e40af;
+            flex-shrink: 0;
+        }
+
+        .mat-status-count.zero {
+            background-color: #f1f5f9;
+            color: #94a3b8;
+        }
+
+        .wip-right-col-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            min-height: 0;
+            overflow: hidden;
         }
 
         .wip-rms-row {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 5px;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 6px;
             text-align: center;
         }
 
         .wip-rms-pill {
-            background-color: #ffffff;
-            border: 1px solid #cbd5e1;
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
             border-radius: 4px;
-            padding: 4px;
+            padding: 3px 6px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
         }
 
         .wip-rms-pill span {
-            display: block;
             font-size: 8.5px;
             color: #64748b;
             font-weight: 700;
@@ -754,12 +843,15 @@
             font-size: 10px;
             color: #1e293b;
             font-weight: 500;
-            line-height: 1.3;
-            background-color: #ffffff;
+            line-height: 1.35;
+            background-color: #f8fafc;
             border: 1px solid #e2e8f0;
             border-left: 3px solid #d97706;
-            padding: 5px 7px;
-            border-radius: 3px;
+            padding: 5px 8px;
+            border-radius: 4px;
+            white-space: pre-line;
+            flex: 1;
+            overflow-y: auto;
         }
 
         .wip-bottom-row {
@@ -772,13 +864,13 @@
         /* HORIZONTAL STACKED PROGRESS BAR */
         .hbar-container {
             width: 100%;
-            height: 16px;
+            height: 15px;
             background-color: #e2e8f0;
             border-radius: 4px;
             overflow: hidden;
             display: flex;
             border: 1px solid #cbd5e1;
-            margin: 3px 0;
+            margin: 2px 0;
         }
 
         .hbar-seg {
@@ -800,10 +892,10 @@
         .hbar-legend {
             display: flex;
             justify-content: space-between;
-            font-size: 9px;
+            font-size: 8.5px;
             color: #475569;
             font-weight: 600;
-            margin-bottom: 4px;
+            margin-bottom: 3px;
         }
 
         .legend-dot {
@@ -817,23 +909,23 @@
         .skill-table {
             width: 100%;
             border-collapse: collapse;
-            font-size: 9.5px;
+            font-size: 9px;
             background-color: #ffffff;
         }
 
         .skill-table th {
-            background-color: #e2e8f0;
+            background-color: #f1f5f9;
             color: #334155;
             font-weight: 800;
-            padding: 3px 5px;
-            border: 1px solid #cbd5e1;
+            padding: 2px 4px;
+            border: 1px solid #e2e8f0;
             text-align: center;
-            font-size: 8.5px;
+            font-size: 8px;
         }
 
         .skill-table td {
-            padding: 3px 5px;
-            border: 1px solid #cbd5e1;
+            padding: 3px 4px;
+            border: 1px solid #e2e8f0;
             text-align: center;
             color: #0f172a;
             font-weight: 700;
@@ -855,6 +947,65 @@
             background-color: #dcfce7;
             color: #15803d;
             border-color: #86efac;
+        }
+
+        /* --- ON GOING PROJECT TABLE STYLES --- */
+        .ogp-table-scroll-wrap {
+            flex: 1;
+            width: 100%;
+            overflow-x: auto;
+            overflow-y: auto;
+            border: 1px solid #cbd5e1;
+            border-radius: 5px;
+            background-color: #ffffff;
+        }
+
+        .ogp-table {
+            border-collapse: collapse;
+            width: max-content;
+            min-width: 100%;
+            font-size: 10px;
+        }
+
+        .ogp-table th {
+            background-color: #1e293b;
+            color: #ffffff;
+            font-size: 9px;
+            font-weight: 700;
+            text-transform: uppercase;
+            padding: 7px 8px;
+            border: 1px solid #334155;
+            text-align: center;
+            white-space: nowrap;
+            position: sticky;
+            top: 0;
+            z-index: 2;
+        }
+
+        .ogp-table td {
+            padding: 7px 8px;
+            border: 1px solid #cbd5e1;
+            color: #1e293b;
+            background-color: #ffffff;
+            text-align: center;
+            white-space: nowrap;
+            vertical-align: middle;
+        }
+
+        .ogp-table td.ogp-multiline {
+            white-space: pre-line;
+            text-align: left;
+            min-width: 210px;
+            max-width: 300px;
+            line-height: 1.35;
+        }
+
+        .ogp-overview-cards {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 6px;
+            margin-top: 6px;
+            flex-shrink: 0;
         }
 
         .images-container {
@@ -1262,7 +1413,7 @@
 
     <!-- TAB 2: WIP DASHBOARD TJ -->
     <div id="tab-wip" class="wip-dashboard-screen">
-        <!-- KIRI: LIST REGISTRASI PESAWAT -->
+        <!-- KIRI: LIST REGISTRASI PESAWAT (SCROLLABLE) -->
         <div class="wip-sidebar">
             <div class="wip-sidebar-title">
                 <span>A/C Registration</span>
@@ -1303,20 +1454,54 @@
         </div>
     </div>
 
-    <!-- MODAL FORM EDIT / TAMBAH WIP DASHBOARD TJ -->
+    <!-- TAB 3: ON GOING PROJECT (TABLE PER REGISTRASI, SINKRON DENGAN WIP DASHBOARD TJ) -->
+    <div id="tab-project" class="wip-dashboard-screen">
+        <!-- KIRI: LIST REGISTRASI PESAWAT (SCROLLABLE) -->
+        <div class="wip-sidebar">
+            <div class="wip-sidebar-title">
+                <span>A/C Registration</span>
+                <span id="ogpTotalCount" style="color:#2563eb; background:#dbeafe; padding:1px 6px; border-radius:4px; font-size:10px;">0 A/C</span>
+            </div>
+            <div class="wip-reg-list" id="ogpRegList"></div>
+        </div>
+
+        <!-- KANAN: TABLE PER REGISTRASI -->
+        <div class="wip-main">
+            <div class="wip-topbar">
+                <div class="wip-selected-info">
+                    <span class="wip-selected-reg" id="ogpHeaderReg">-</span>
+                    <span class="wip-selected-meta" id="ogpHeaderMeta">-</span>
+                </div>
+                <div class="wip-mode-switcher">
+                    <div class="wip-edit-toolbar" style="border-right:none; margin-right:0; padding-right:0;">
+                        <span class="wip-status-badge" id="ogpStatusIndicator">Mode: Terkunci (Hanya Lihat)</span>
+                        <button type="button" class="wip-action-btn wip-btn-add" id="ogpAddBtn" title="Tambah Data Pesawat">+ Tambah A/C</button>
+                        <button type="button" class="wip-action-btn wip-btn-edit" id="ogpEditBtn" title="Edit Data Pesawat Ini">✏️ Edit Data</button>
+                        <button type="button" class="wip-action-btn wip-btn-del" id="ogpDeleteBtn" title="Hapus Data Pesawat Ini">🗑️ Hapus</button>
+                        <button type="button" class="wip-lock-btn" id="ogpLockUnlockBtn" title="Buka Kunci Edit">🔒</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="wip-content-area" id="ogpTableContainer"></div>
+        </div>
+    </div>
+
+    <!-- MODAL FORM EDIT / TAMBAH DATA (SINKRON UNTUK WIP DASHBOARD TJ & ON GOING PROJECT) -->
     <div class="wip-modal-overlay" id="wipModalOverlay">
         <div class="wip-modal-box">
             <div class="wip-modal-header">
-                <h3 id="wipModalTitle">Update WIP Aircraft Data</h3>
-                <span style="font-size:10px; color:#64748b; font-weight:700;">Perubahan tersimpan otomatis ke database</span>
+                <h3 id="wipModalTitle">Update Aircraft WIP &amp; Project Data</h3>
+                <span style="font-size:10px; color:#64748b; font-weight:700;">Otomatis tersinkronisasi antara WIP Dashboard TJ &amp; On Going Project</span>
             </div>
             <div class="wip-form-grid">
+                <div class="wip-modal-section-title">1. Aircraft &amp; Project Identity</div>
                 <div class="wip-field">
                     <label>A/C Reg</label>
                     <input type="text" id="wipInReg" placeholder="PK-XXX">
                 </div>
                 <div class="wip-field">
-                    <label>Maintenance Type</label>
+                    <label>Maint / Maintenance Type</label>
                     <input type="text" id="wipInMaintType" placeholder="C04-Check + LDG">
                 </div>
                 <div class="wip-field">
@@ -1324,10 +1509,28 @@
                     <input type="text" id="wipInCustomer" placeholder="Garuda Indonesia">
                 </div>
                 <div class="wip-field">
-                    <label>Line &amp; LM</label>
-                    <input type="text" id="wipInLineLm" placeholder="H4 Line 13 / Nama LM">
+                    <label>Customer Group</label>
+                    <input type="text" id="wipInCustomerGroup" placeholder="GA Group / Non-GA">
                 </div>
 
+                <div class="wip-field">
+                    <label>Line</label>
+                    <input type="text" id="wipInLine" placeholder="H4 Line 13">
+                </div>
+                <div class="wip-field">
+                    <label>Line Manager</label>
+                    <input type="text" id="wipInLineManager" placeholder="Budi S.">
+                </div>
+                <div class="wip-field">
+                    <label>Revision</label>
+                    <input type="text" id="wipInRevision" placeholder="Rev.0">
+                </div>
+                <div class="wip-field">
+                    <label>ASDCS Check</label>
+                    <input type="text" id="wipInAsdcsCheck" placeholder="Completed / Open">
+                </div>
+
+                <div class="wip-modal-section-title">2. Schedule, TAT &amp; Milestones</div>
                 <div class="wip-field">
                     <label>TAT</label>
                     <input type="text" id="wipInTat" placeholder="24 Days">
@@ -1341,34 +1544,13 @@
                     <input type="text" id="wipInPlanRts" placeholder="03 Dec 2026">
                 </div>
                 <div class="wip-field">
-                    <label>Revise RTS / Date RTS</label>
+                    <label>Revised RTS / Date RTS</label>
                     <input type="text" id="wipInReviseRts" placeholder="05 Dec 2026">
                 </div>
 
                 <div class="wip-field">
-                    <label>MHRS Capacity</label>
-                    <input type="text" id="wipInMhrsCap" placeholder="4,850">
-                </div>
-                <div class="wip-field">
-                    <label>MHRS Avail D-1</label>
-                    <input type="text" id="wipInMhrsAvail" placeholder="210">
-                </div>
-                <div class="wip-field">
-                    <label>MHRS Burned D-1</label>
-                    <input type="text" id="wipInMhrsBurned" placeholder="198">
-                </div>
-                <div class="wip-field">
-                    <label>MHRS Utilization D-1</label>
-                    <input type="text" id="wipInMhrsUtil" placeholder="94.3%">
-                </div>
-
-                <div class="wip-field">
-                    <label>Progress (%)</label>
-                    <input type="text" id="wipInProgress" placeholder="82%">
-                </div>
-                <div class="wip-field">
-                    <label>Phase Barchart</label>
-                    <input type="text" id="wipInPhase" placeholder="Installation & Functional Test">
+                    <label>Days Maintenance</label>
+                    <input type="text" id="wipInDaysMaint" placeholder="20 Days">
                 </div>
                 <div class="wip-field">
                     <label>Remaining Days to RTS</label>
@@ -1378,37 +1560,86 @@
                     <label>Remaining TAT</label>
                     <input type="text" id="wipInRemTat" placeholder="5 Days (Day 20/24)">
                 </div>
+                <div class="wip-field">
+                    <label>Phase / Fase Barchart</label>
+                    <input type="text" id="wipInPhase" placeholder="Installation & Functional Test">
+                </div>
 
+                <div class="wip-field span-2">
+                    <label>Next Target / Milestones</label>
+                    <input type="text" id="wipInNextTarget" placeholder="Gear Swing & Hydraulic Leak Check">
+                </div>
                 <div class="wip-field">
                     <label>SGAP Open</label>
                     <input type="number" id="wipInSgapOpen" value="0">
                 </div>
-                <div class="wip-field">
-                    <label>RMS Open</label>
-                    <input type="number" id="wipInRmsOpen" value="0">
-                </div>
-                <div class="wip-field">
-                    <label>RMS Closed</label>
-                    <input type="number" id="wipInRmsClosed" value="0">
-                </div>
-                <div class="wip-field">
-                    <label>Material Update Status</label>
-                    <input type="text" id="wipInMaterial" placeholder="92% Fulfilled">
+                <div class="wip-field" style="display:grid; grid-template-columns:1fr 1fr; gap:5px;">
+                    <div>
+                        <label>RMS Open</label>
+                        <input type="number" id="wipInRmsOpen" value="0" style="width:100%; box-sizing:border-box;">
+                    </div>
+                    <div>
+                        <label>RMS Closed</label>
+                        <input type="number" id="wipInRmsClosed" value="0" style="width:100%; box-sizing:border-box;">
+                    </div>
                 </div>
 
-                <!-- JC STATUS % -->
-                <div class="wip-field span-2">
-                    <label>JC Status % (Done / In Progress / Open)</label>
+                <div class="wip-modal-section-title">3. Manhours (MHRS) &amp; Major Components</div>
+                <div class="wip-field">
+                    <label>MHRS Workscope</label>
+                    <input type="text" id="wipInMhrsWorkscope" placeholder="4,600">
+                </div>
+                <div class="wip-field">
+                    <label>MHRS Capacity</label>
+                    <input type="text" id="wipInMhrsCap" placeholder="4,850">
+                </div>
+                <div class="wip-field">
+                    <label>MHRS Avail D-1</label>
+                    <input type="text" id="wipInMhrsAvail" placeholder="210">
+                </div>
+                <div class="wip-field" style="display:grid; grid-template-columns:1fr 1fr; gap:5px;">
+                    <div>
+                        <label>MHRS Burned</label>
+                        <input type="text" id="wipInMhrsBurned" placeholder="198" style="width:100%; box-sizing:border-box;">
+                    </div>
+                    <div>
+                        <label>MHRS Util</label>
+                        <input type="text" id="wipInMhrsUtil" placeholder="94.3%" style="width:100%; box-sizing:border-box;">
+                    </div>
+                </div>
+
+                <div class="wip-field">
+                    <label>Engine #1 (LH)</label>
+                    <input type="text" id="wipInEng1" placeholder="INSTALLED">
+                </div>
+                <div class="wip-field">
+                    <label>Engine #2 (RH)</label>
+                    <input type="text" id="wipInEng2" placeholder="INSTALLED">
+                </div>
+                <div class="wip-field">
+                    <label>APU</label>
+                    <input type="text" id="wipInApu" placeholder="INSTALLED">
+                </div>
+                <div class="wip-field">
+                    <label>Landing Gear</label>
+                    <input type="text" id="wipInLg" placeholder="INSTALLED">
+                </div>
+
+                <div class="wip-modal-section-title">4. JC &amp; MDR Progress + Open by Skill</div>
+                <div class="wip-field">
+                    <label>Progres Total (%)</label>
+                    <input type="text" id="wipInProgress" placeholder="82%">
+                </div>
+                <div class="wip-field">
+                    <label>JC Status % (Done / Prog / Open)</label>
                     <div class="wip-subgrid-3">
                         <input type="number" id="wipInJcDone" placeholder="Done %">
                         <input type="number" id="wipInJcProg" placeholder="Prog %">
                         <input type="number" id="wipInJcOpen" placeholder="Open %">
                     </div>
                 </div>
-
-                <!-- MDR STATUS % -->
                 <div class="wip-field span-2">
-                    <label>MDR Status % (Done / In Progress / Open)</label>
+                    <label>MDR Status % (Done / Prog / Open)</label>
                     <div class="wip-subgrid-3">
                         <input type="number" id="wipInMdrDone" placeholder="Done %">
                         <input type="number" id="wipInMdrProg" placeholder="Prog %">
@@ -1416,7 +1647,6 @@
                     </div>
                 </div>
 
-                <!-- JC OPEN BY SKILL -->
                 <div class="wip-field span-2">
                     <label>JC Open by Skill (A/P | E/A | CABIN | STRUC | NDT)</label>
                     <div class="wip-subgrid-5">
@@ -1427,8 +1657,6 @@
                         <input type="number" id="wipInJcNdt" title="NDT">
                     </div>
                 </div>
-
-                <!-- MDR OPEN BY SKILL -->
                 <div class="wip-field span-2">
                     <label>MDR Open by Skill (A/P | E/A | CABIN | STRUC | NDT)</label>
                     <div class="wip-subgrid-5">
@@ -1440,24 +1668,42 @@
                     </div>
                 </div>
 
+                <div class="wip-modal-section-title">5. Material Coordinator &amp; Material Status Breakdown (13 Categories)</div>
+                <div class="wip-field">
+                    <label>Material Coordinator (PIC Material)</label>
+                    <input type="text" id="wipInMatCoord" placeholder="Nama PIC Material">
+                </div>
+                <div class="wip-field">
+                    <label>% AVAIL / NONAVAIL [RTN]</label>
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:5px;">
+                        <input type="text" id="wipInAvailRtn" placeholder="Avail %">
+                        <input type="text" id="wipInNonAvailRtn" placeholder="NonAvail %">
+                    </div>
+                </div>
+                <div class="wip-field">
+                    <label>% AVAIL / NONAVAIL [NON RTN]</label>
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:5px;">
+                        <input type="text" id="wipInAvailNonRtn" placeholder="Avail %">
+                        <input type="text" id="wipInNonAvailNonRtn" placeholder="NonAvail %">
+                    </div>
+                </div>
+                <div class="wip-field">
+                    <label>Material Summary Note</label>
+                    <input type="text" id="wipInMaterial" placeholder="92% Fulfilled">
+                </div>
+
+                <!-- 13 MATERIAL STATUS INPUTS -->
+                <div class="wip-mat-form-grid" id="wipMatFormGrid"></div>
+
+                <div class="wip-modal-section-title">6. Today's PCS Highlight (Tekan Enter untuk baris baru)</div>
                 <div class="wip-field span-4">
-                    <label>Today's PCS Highlight</label>
-                    <input type="text" id="wipInPcsHighlight" placeholder="Catatan highlight operasional hari ini...">
+                    <textarea id="wipInPcsHighlight" placeholder="Tulis highlight operasional hari ini... Tekan Enter untuk membuat baris baru di bawahnya."></textarea>
                 </div>
             </div>
             <div class="wip-modal-footer">
                 <button type="button" style="background-color:#64748b;" id="wipModalCancelBtn">Cancel</button>
                 <button type="button" style="background-color:#16a34a;" id="wipModalSaveBtn">Save &amp; Update</button>
             </div>
-        </div>
-    </div>
-
-    <!-- TAB 3: ON GOING PROJECT -->
-    <div id="tab-project" class="maintenance-screen">
-        <div class="maintenance-box">
-            <div class="maintenance-icon">🚧</div>
-            <h3>ON GOING PROJECT</h3>
-            <p>Halaman ini sedang dalam perbaikan untuk sementara waktu.</p>
         </div>
     </div>
 
@@ -1516,36 +1762,85 @@
         const SUPABASE_ANON_KEY = "sb_publishable_aXbq9WihrfTM968QFScX7w_V1m-LGZb";
         const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-        // SISTEM PASSWORD & LOCK (BERSAMAAN UNTUK PARKING & WIP DASHBOARD TJ)
+        // SISTEM PASSWORD & LOCK (BERSAMAAN UNTUK PARKING, WIP DASHBOARD TJ & ON GOING PROJECT)
         const EDIT_PASSWORD = "papagolda76";
         let isEditAllowed = false; // Default: Terkunci
 
-        // --- LOGIKA WIP DASHBOARD TJ ---
+        // DAFTAR 13 MATERIAL STATUS SESUAI PERMINTAAN
+        const MATERIAL_STATUS_LIST = [
+            "Waiting Payment",
+            "Available at GMF Central Store",
+            "Available at Hangar Local Store",
+            "Delivered to Production",
+            "No Source",
+            "Progress Inspect in Recceiving Area",
+            "Progress Repair in Shop",
+            "Shipment / Customs Process",
+            "Status Not Defined Yet",
+            "Waiting for Distribution",
+            "Waiting Purchase Order",
+            "Waiting Shipment From Vendor",
+            "Work Done"
+        ];
+
+        // --- LOGIKA DATA TERPADU WIP DASHBOARD TJ & ON GOING PROJECT ---
         const defaultWipAircraftData = [
             {
                 no: 1,
+                line: "H4 Line 13",
                 reg: "PK-GFH",
                 maintType: "C04-Check + LDG",
                 customer: "Garuda Indonesia",
+                customerGroup: "GA Group",
+                lineManager: "Budi S.",
                 lineLm: "H4 Line 13 / Budi S.",
+                revision: "Rev.1",
                 tat: "24 Days",
                 dateStart: "10 Nov 2026",
                 planRts: "03 Dec 2026",
                 reviseRts: "05 Dec 2026",
                 dateRts: "05 Dec 2026",
+                daysMaintenance: "20 Days",
+                remainingDaysRts: "5 Days",
+                remainingTat: "5 Days (Day 20/24)",
+                mhrsWorkscope: "4,600",
                 mhrsCapacity: "4,850",
                 mhrsAvailD1: "210",
                 mhrsBurnedD1: "198",
                 mhrsUtilD1: "94.3%",
                 progress: "82%",
                 phaseBarchart: "Installation & Functional Test",
-                remainingDaysRts: "5 Days",
-                remainingTat: "5 Days (Day 20/24)",
+                nextTarget: "Gear Swing & Hydraulic Pressure Test",
+                eng1: "INSTALLED",
+                eng2: "INSTALLED",
+                apu: "INSTALLED",
+                lg: "INSTALLED",
+                matCoordinator: "Agus Pratama",
+                availMaterialRtn: "94%",
+                nonAvailMaterialRtn: "6%",
+                availMaterialNonRtn: "89%",
+                nonAvailMaterialNonRtn: "11%",
+                asdcsCheck: "Verified",
                 sgapOpen: 3,
                 rmsOpen: 6,
                 rmsClosed: 42,
-                materialUpdate: "92% Fulfilled (4 AOG ETA 01 Dec)",
-                pcsHighlight: "Awaiting NLG Torque Link bushing & Cabin Seat track repair verification.",
+                materialUpdate: "92% Fulfilled",
+                materialBreakdown: {
+                    "Waiting Payment": 1,
+                    "Available at GMF Central Store": 5,
+                    "Available at Hangar Local Store": 3,
+                    "Delivered to Production": 28,
+                    "No Source": 0,
+                    "Progress Inspect in Recceiving Area": 2,
+                    "Progress Repair in Shop": 1,
+                    "Shipment / Customs Process": 2,
+                    "Status Not Defined Yet": 0,
+                    "Waiting for Distribution": 2,
+                    "Waiting Purchase Order": 1,
+                    "Waiting Shipment From Vendor": 3,
+                    "Work Done": 19
+                },
+                pcsHighlight: "1. Awaiting NLG Torque Link bushing ETA 01 Dec.\n2. Cabin Seat track repair verification ongoing at Zone 200.",
                 jcStatus: { done: 78, open: 12, progress: 10 },
                 mdrStatus: { done: 65, open: 20, progress: 15 },
                 jcOpenBySkill: { AP: 8, EA: 5, CBN: 6, STR: 3, NDT: 1 },
@@ -1553,28 +1848,60 @@
             },
             {
                 no: 2,
+                line: "H4 Line 11",
                 reg: "PK-GFR",
                 maintType: "C02-Check + Cabin Mod",
                 customer: "Garuda Indonesia",
+                customerGroup: "GA Group",
+                lineManager: "Andi P.",
                 lineLm: "H4 Line 11 / Andi P.",
+                revision: "Rev.0",
                 tat: "18 Days",
                 dateStart: "16 Nov 2026",
                 planRts: "03 Dec 2026",
                 reviseRts: "03 Dec 2026",
                 dateRts: "03 Dec 2026",
+                daysMaintenance: "15 Days",
+                remainingDaysRts: "3 Days",
+                remainingTat: "3 Days (Day 15/18)",
+                mhrsWorkscope: "3,250",
                 mhrsCapacity: "3,420",
                 mhrsAvailD1: "185",
                 mhrsBurnedD1: "176",
                 mhrsUtilD1: "95.1%",
                 progress: "86%",
                 phaseBarchart: "Cabin Restoration & Power On",
-                remainingDaysRts: "3 Days",
-                remainingTat: "3 Days (Day 15/18)",
+                nextTarget: "Final Cabin Inspection & Weighing",
+                eng1: "INSTALLED",
+                eng2: "INSTALLED",
+                apu: "INSTALLED",
+                lg: "INSTALLED",
+                matCoordinator: "Dedi Kurniawan",
+                availMaterialRtn: "98%",
+                nonAvailMaterialRtn: "2%",
+                availMaterialNonRtn: "95%",
+                nonAvailMaterialNonRtn: "5%",
+                asdcsCheck: "Completed",
                 sgapOpen: 1,
                 rmsOpen: 4,
                 rmsClosed: 29,
-                materialUpdate: "97% Fulfilled (1 Seal Kit in Custom)",
-                pcsHighlight: "Galley water line pressure test completed; final carpet installation tonight.",
+                materialUpdate: "97% Fulfilled",
+                materialBreakdown: {
+                    "Waiting Payment": 0,
+                    "Available at GMF Central Store": 2,
+                    "Available at Hangar Local Store": 4,
+                    "Delivered to Production": 34,
+                    "No Source": 0,
+                    "Progress Inspect in Recceiving Area": 1,
+                    "Progress Repair in Shop": 0,
+                    "Shipment / Customs Process": 1,
+                    "Status Not Defined Yet": 0,
+                    "Waiting for Distribution": 1,
+                    "Waiting Purchase Order": 0,
+                    "Waiting Shipment From Vendor": 1,
+                    "Work Done": 24
+                },
+                pcsHighlight: "1. Galley water line pressure test completed.\n2. Final carpet installation scheduled tonight.",
                 jcStatus: { done: 84, open: 7, progress: 9 },
                 mdrStatus: { done: 74, open: 14, progress: 12 },
                 jcOpenBySkill: { AP: 4, EA: 3, CBN: 5, STR: 1, NDT: 0 },
@@ -1582,28 +1909,60 @@
             },
             {
                 no: 3,
+                line: "H4 Line 04",
                 reg: "PK-GQM",
                 maintType: "C06-Check + Struc",
                 customer: "Citilink",
+                customerGroup: "GA Group",
+                lineManager: "Hendra W.",
                 lineLm: "H4 Line 04 / Hendra W.",
+                revision: "Rev.2",
                 tat: "30 Days",
                 dateStart: "08 Nov 2026",
                 planRts: "07 Dec 2026",
                 reviseRts: "09 Dec 2026",
                 dateRts: "09 Dec 2026",
+                daysMaintenance: "23 Days",
+                remainingDaysRts: "9 Days",
+                remainingTat: "9 Days (Day 23/30)",
+                mhrsWorkscope: "5,900",
                 mhrsCapacity: "6,200",
                 mhrsAvailD1: "240",
                 mhrsBurnedD1: "221",
                 mhrsUtilD1: "92.1%",
                 progress: "71%",
                 phaseBarchart: "Structural Rectification",
-                remainingDaysRts: "9 Days",
-                remainingTat: "9 Days (Day 23/30)",
+                nextTarget: "Aft Pressure Bulkhead Close-Up",
+                eng1: "INSTALLED",
+                eng2: "NOT INSTALLED",
+                apu: "INSTALLED",
+                lg: "INSTALLED",
+                matCoordinator: "Siti Rahma",
+                availMaterialRtn: "88%",
+                nonAvailMaterialRtn: "12%",
+                availMaterialNonRtn: "84%",
+                nonAvailMaterialNonRtn: "16%",
+                asdcsCheck: "In Progress",
                 sgapOpen: 5,
                 rmsOpen: 11,
                 rmsClosed: 54,
-                materialUpdate: "86% Fulfilled (Rivets & Doubler On-Dock)",
-                pcsHighlight: "Crown skin lap joint NDT cleared; starting Aft Pressure Bulkhead close-up.",
+                materialUpdate: "86% Fulfilled",
+                materialBreakdown: {
+                    "Waiting Payment": 2,
+                    "Available at GMF Central Store": 7,
+                    "Available at Hangar Local Store": 5,
+                    "Delivered to Production": 41,
+                    "No Source": 1,
+                    "Progress Inspect in Recceiving Area": 3,
+                    "Progress Repair in Shop": 2,
+                    "Shipment / Customs Process": 3,
+                    "Status Not Defined Yet": 1,
+                    "Waiting for Distribution": 3,
+                    "Waiting Purchase Order": 2,
+                    "Waiting Shipment From Vendor": 4,
+                    "Work Done": 31
+                },
+                pcsHighlight: "1. Crown skin lap joint NDT cleared.\n2. Starting Aft Pressure Bulkhead close-up.",
                 jcStatus: { done: 68, open: 18, progress: 14 },
                 mdrStatus: { done: 58, open: 25, progress: 17 },
                 jcOpenBySkill: { AP: 12, EA: 6, CBN: 9, STR: 8, NDT: 2 },
@@ -1611,28 +1970,60 @@
             },
             {
                 no: 4,
+                line: "H4 Line 07",
                 reg: "PK-GTD",
                 maintType: "A08-Check + Eng Chg",
                 customer: "Citilink",
+                customerGroup: "GA Group",
+                lineManager: "Dimas R.",
                 lineLm: "H4 Line 07 / Dimas R.",
+                revision: "Rev.0",
                 tat: "10 Days",
                 dateStart: "24 Nov 2026",
                 planRts: "03 Dec 2026",
                 reviseRts: "03 Dec 2026",
                 dateRts: "03 Dec 2026",
+                daysMaintenance: "7 Days",
+                remainingDaysRts: "3 Days",
+                remainingTat: "3 Days (Day 7/10)",
+                mhrsWorkscope: "1,550",
                 mhrsCapacity: "1,650",
                 mhrsAvailD1: "145",
                 mhrsBurnedD1: "141",
                 mhrsUtilD1: "97.2%",
                 progress: "76%",
                 phaseBarchart: "Engine Run-Up Prep",
-                remainingDaysRts: "3 Days",
-                remainingTat: "3 Days (Day 7/10)",
+                nextTarget: "ENG#1 Idle & High Power Run",
+                eng1: "INSTALLED",
+                eng2: "INSTALLED",
+                apu: "INSTALLED",
+                lg: "INSTALLED",
+                matCoordinator: "Rizky Fadillah",
+                availMaterialRtn: "100%",
+                nonAvailMaterialRtn: "0%",
+                availMaterialNonRtn: "100%",
+                nonAvailMaterialNonRtn: "0%",
+                asdcsCheck: "Completed",
                 sgapOpen: 0,
                 rmsOpen: 2,
                 rmsClosed: 19,
-                materialUpdate: "100% Fulfilled (All Kits Issued)",
-                pcsHighlight: "ENG#1 QEC build-up complete; rigging & leak check scheduled Shift 2.",
+                materialUpdate: "100% Fulfilled",
+                materialBreakdown: {
+                    "Waiting Payment": 0,
+                    "Available at GMF Central Store": 1,
+                    "Available at Hangar Local Store": 2,
+                    "Delivered to Production": 22,
+                    "No Source": 0,
+                    "Progress Inspect in Recceiving Area": 0,
+                    "Progress Repair in Shop": 0,
+                    "Shipment / Customs Process": 0,
+                    "Status Not Defined Yet": 0,
+                    "Waiting for Distribution": 0,
+                    "Waiting Purchase Order": 0,
+                    "Waiting Shipment From Vendor": 0,
+                    "Work Done": 18
+                },
+                pcsHighlight: "1. ENG#1 QEC build-up complete.\n2. Rigging & leak check scheduled Shift 2.",
                 jcStatus: { done: 75, open: 10, progress: 15 },
                 mdrStatus: { done: 70, open: 15, progress: 15 },
                 jcOpenBySkill: { AP: 5, EA: 3, CBN: 2, STR: 0, NDT: 0 },
@@ -1640,28 +2031,60 @@
             },
             {
                 no: 5,
+                line: "H4 Line 02",
                 reg: "PK-GNA",
                 maintType: "C01-Check + WiFi",
                 customer: "Garuda Indonesia",
+                customerGroup: "GA Group",
+                lineManager: "Rian K.",
                 lineLm: "H4 Line 02 / Rian K.",
+                revision: "Rev.0",
                 tat: "15 Days",
                 dateStart: "21 Nov 2026",
                 planRts: "05 Dec 2026",
                 reviseRts: "05 Dec 2026",
                 dateRts: "05 Dec 2026",
+                daysMaintenance: "10 Days",
+                remainingDaysRts: "5 Days",
+                remainingTat: "5 Days (Day 10/15)",
+                mhrsWorkscope: "2,800",
                 mhrsCapacity: "2,980",
                 mhrsAvailD1: "170",
                 mhrsBurnedD1: "158",
                 mhrsUtilD1: "92.9%",
                 progress: "64%",
                 phaseBarchart: "Avionics & Cabin Wiring",
-                remainingDaysRts: "5 Days",
-                remainingTat: "5 Days (Day 10/15)",
+                nextTarget: "Ka-Band System Ground Test",
+                eng1: "INSTALLED",
+                eng2: "INSTALLED",
+                apu: "INSTALLED",
+                lg: "INSTALLED",
+                matCoordinator: "Agus Pratama",
+                availMaterialRtn: "95%",
+                nonAvailMaterialRtn: "5%",
+                availMaterialNonRtn: "92%",
+                nonAvailMaterialNonRtn: "8%",
+                asdcsCheck: "Verified",
                 sgapOpen: 2,
                 rmsOpen: 5,
                 rmsClosed: 24,
-                materialUpdate: "94% Fulfilled (Radome Seal ETA Today)",
-                pcsHighlight: "Ka-Band antenna harness routing done; PSU & sidewall panel re-install ongoing.",
+                materialUpdate: "94% Fulfilled",
+                materialBreakdown: {
+                    "Waiting Payment": 0,
+                    "Available at GMF Central Store": 3,
+                    "Available at Hangar Local Store": 2,
+                    "Delivered to Production": 26,
+                    "No Source": 0,
+                    "Progress Inspect in Recceiving Area": 1,
+                    "Progress Repair in Shop": 0,
+                    "Shipment / Customs Process": 1,
+                    "Status Not Defined Yet": 0,
+                    "Waiting for Distribution": 1,
+                    "Waiting Purchase Order": 0,
+                    "Waiting Shipment From Vendor": 1,
+                    "Work Done": 20
+                },
+                pcsHighlight: "1. Ka-Band antenna harness routing done.\n2. PSU & sidewall panel re-install ongoing.",
                 jcStatus: { done: 62, open: 20, progress: 18 },
                 mdrStatus: { done: 55, open: 26, progress: 19 },
                 jcOpenBySkill: { AP: 7, EA: 9, CBN: 8, STR: 2, NDT: 0 },
@@ -1669,28 +2092,60 @@
             },
             {
                 no: 6,
+                line: "H4 Line 15",
                 reg: "PK-GLZ",
                 maintType: "C08-Check + Painting",
                 customer: "Sriwijaya Air",
+                customerGroup: "Non-GA",
+                lineManager: "Fajar M.",
                 lineLm: "H4 Line 15 / Fajar M.",
+                revision: "Rev.1",
                 tat: "35 Days",
                 dateStart: "02 Nov 2026",
                 planRts: "06 Dec 2026",
                 reviseRts: "08 Dec 2026",
                 dateRts: "08 Dec 2026",
+                daysMaintenance: "29 Days",
+                remainingDaysRts: "8 Days",
+                remainingTat: "8 Days (Day 29/35)",
+                mhrsWorkscope: "7,100",
                 mhrsCapacity: "7,400",
                 mhrsAvailD1: "260",
                 mhrsBurnedD1: "242",
                 mhrsUtilD1: "93.1%",
                 progress: "79%",
                 phaseBarchart: "Final Assembly & Weigh",
-                remainingDaysRts: "8 Days",
-                remainingTat: "8 Days (Day 29/35)",
+                nextTarget: "Aircraft Weighing & Compass Swing",
+                eng1: "INSTALLED",
+                eng2: "INSTALLED",
+                apu: "NOT INSTALLED",
+                lg: "INSTALLED",
+                matCoordinator: "Dedi Kurniawan",
+                availMaterialRtn: "91%",
+                nonAvailMaterialRtn: "9%",
+                availMaterialNonRtn: "89%",
+                nonAvailMaterialNonRtn: "11%",
+                asdcsCheck: "Verified",
                 sgapOpen: 4,
                 rmsOpen: 8,
                 rmsClosed: 67,
-                materialUpdate: "91% Fulfilled (Cargo Liner Pending)",
-                pcsHighlight: "Flight control surface balance verified; cabin lavatory & seat install 80%.",
+                materialUpdate: "91% Fulfilled",
+                materialBreakdown: {
+                    "Waiting Payment": 1,
+                    "Available at GMF Central Store": 6,
+                    "Available at Hangar Local Store": 4,
+                    "Delivered to Production": 52,
+                    "No Source": 0,
+                    "Progress Inspect in Recceiving Area": 2,
+                    "Progress Repair in Shop": 2,
+                    "Shipment / Customs Process": 2,
+                    "Status Not Defined Yet": 0,
+                    "Waiting for Distribution": 2,
+                    "Waiting Purchase Order": 1,
+                    "Waiting Shipment From Vendor": 2,
+                    "Work Done": 44
+                },
+                pcsHighlight: "1. Flight control surface balance verified.\n2. Cabin lavatory & seat install 80%.",
                 jcStatus: { done: 77, open: 11, progress: 12 },
                 mdrStatus: { done: 69, open: 17, progress: 14 },
                 jcOpenBySkill: { AP: 9, EA: 4, CBN: 10, STR: 4, NDT: 1 },
@@ -1698,11 +2153,97 @@
             }
         ];
 
-        let wipAircraftData = JSON.parse(JSON.stringify(defaultWipAircraftData));
+        function createEmptyMaterialBreakdown() {
+            const obj = {};
+            MATERIAL_STATUS_LIST.forEach(status => { obj[status] = 0; });
+            return obj;
+        }
+
+        function normalizeAircraftRecord(ac, idx) {
+            const breakdown = createEmptyMaterialBreakdown();
+            if (ac.materialBreakdown && typeof ac.materialBreakdown === 'object') {
+                MATERIAL_STATUS_LIST.forEach(status => {
+                    breakdown[status] = parseInt(ac.materialBreakdown[status]) || 0;
+                });
+            }
+            const parsedLine = ac.line || (ac.lineLm ? ac.lineLm.split('/')[0].trim() : '-');
+            const parsedLm = ac.lineManager || (ac.lineLm && ac.lineLm.includes('/') ? ac.lineLm.split('/')[1].trim() : '-');
+
+            return {
+                no: idx + 1,
+                line: parsedLine,
+                reg: ac.reg || '-',
+                maintType: ac.maintType || '-',
+                customer: ac.customer || '-',
+                customerGroup: ac.customerGroup || '-',
+                lineManager: parsedLm,
+                lineLm: ac.lineLm || `${parsedLine} / ${parsedLm}`,
+                revision: ac.revision || 'Rev.0',
+                tat: ac.tat || '-',
+                dateStart: ac.dateStart || '-',
+                planRts: ac.planRts || '-',
+                reviseRts: ac.reviseRts || ac.dateRts || '-',
+                dateRts: ac.dateRts || ac.reviseRts || '-',
+                daysMaintenance: ac.daysMaintenance || '-',
+                remainingDaysRts: ac.remainingDaysRts || '-',
+                remainingTat: ac.remainingTat || '-',
+                mhrsWorkscope: ac.mhrsWorkscope || ac.mhrsCapacity || '0',
+                mhrsCapacity: ac.mhrsCapacity || '0',
+                mhrsAvailD1: ac.mhrsAvailD1 || '0',
+                mhrsBurnedD1: ac.mhrsBurnedD1 || '0',
+                mhrsUtilD1: ac.mhrsUtilD1 || '0%',
+                progress: ac.progress || '0%',
+                phaseBarchart: ac.phaseBarchart || '-',
+                nextTarget: ac.nextTarget || '-',
+                eng1: ac.eng1 || 'INSTALLED',
+                eng2: ac.eng2 || 'INSTALLED',
+                apu: ac.apu || 'INSTALLED',
+                lg: ac.lg || 'INSTALLED',
+                matCoordinator: ac.matCoordinator || '-',
+                availMaterialRtn: ac.availMaterialRtn || '-',
+                nonAvailMaterialRtn: ac.nonAvailMaterialRtn || '-',
+                availMaterialNonRtn: ac.availMaterialNonRtn || '-',
+                nonAvailMaterialNonRtn: ac.nonAvailMaterialNonRtn || '-',
+                asdcsCheck: ac.asdcsCheck || '-',
+                sgapOpen: parseInt(ac.sgapOpen) || 0,
+                rmsOpen: parseInt(ac.rmsOpen) || 0,
+                rmsClosed: parseInt(ac.rmsClosed) || 0,
+                materialUpdate: ac.materialUpdate || '-',
+                materialBreakdown: breakdown,
+                pcsHighlight: ac.pcsHighlight || '-',
+                jcStatus: {
+                    done: parseFloat(ac.jcStatus?.done) || 0,
+                    open: parseFloat(ac.jcStatus?.open) || 0,
+                    progress: parseFloat(ac.jcStatus?.progress) || 0
+                },
+                mdrStatus: {
+                    done: parseFloat(ac.mdrStatus?.done) || 0,
+                    open: parseFloat(ac.mdrStatus?.open) || 0,
+                    progress: parseFloat(ac.mdrStatus?.progress) || 0
+                },
+                jcOpenBySkill: {
+                    AP: parseInt(ac.jcOpenBySkill?.AP) || 0,
+                    EA: parseInt(ac.jcOpenBySkill?.EA) || 0,
+                    CBN: parseInt(ac.jcOpenBySkill?.CBN) || 0,
+                    STR: parseInt(ac.jcOpenBySkill?.STR) || 0,
+                    NDT: parseInt(ac.jcOpenBySkill?.NDT) || 0
+                },
+                mdrOpenBySkill: {
+                    AP: parseInt(ac.mdrOpenBySkill?.AP) || 0,
+                    EA: parseInt(ac.mdrOpenBySkill?.EA) || 0,
+                    CBN: parseInt(ac.mdrOpenBySkill?.CBN) || 0,
+                    STR: parseInt(ac.mdrOpenBySkill?.STR) || 0,
+                    NDT: parseInt(ac.mdrOpenBySkill?.NDT) || 0
+                }
+            };
+        }
+
+        let wipAircraftData = defaultWipAircraftData.map((item, idx) => normalizeAircraftRecord(item, idx));
         let selectedWipIndex = 0;
         let currentWipMode = 'summary'; // 'summary' atau 'detail'
         let wipModalMode = 'edit'; // 'edit' atau 'add'
 
+        // ELEMEN WIP DASHBOARD TJ
         const wipRegListEl = document.getElementById('wipRegList');
         const wipTotalCountEl = document.getElementById('wipTotalCount');
         const wipHeaderRegEl = document.getElementById('wipHeaderReg');
@@ -1719,6 +2260,31 @@
         const wipDeleteBtn = document.getElementById('wipDeleteBtn');
         const wipModalOverlay = document.getElementById('wipModalOverlay');
 
+        // ELEMEN ON GOING PROJECT
+        const ogpRegListEl = document.getElementById('ogpRegList');
+        const ogpTotalCountEl = document.getElementById('ogpTotalCount');
+        const ogpHeaderRegEl = document.getElementById('ogpHeaderReg');
+        const ogpHeaderMetaEl = document.getElementById('ogpHeaderMeta');
+        const ogpTableContainerEl = document.getElementById('ogpTableContainer');
+
+        const ogpLockUnlockBtn = document.getElementById('ogpLockUnlockBtn');
+        const ogpStatusIndicator = document.getElementById('ogpStatusIndicator');
+        const ogpAddBtn = document.getElementById('ogpAddBtn');
+        const ogpEditBtn = document.getElementById('ogpEditBtn');
+        const ogpDeleteBtn = document.getElementById('ogpDeleteBtn');
+
+        // BUILD 13 MATERIAL STATUS INPUTS IN MODAL
+        const wipMatFormGrid = document.getElementById('wipMatFormGrid');
+        MATERIAL_STATUS_LIST.forEach((statusName, idx) => {
+            const div = document.createElement('div');
+            div.className = 'wip-field';
+            div.innerHTML = `
+                <label title="${statusName}">${statusName}</label>
+                <input type="number" id="wipInMatStatus_${idx}" value="0" min="0">
+            `;
+            wipMatFormGrid.appendChild(div);
+        });
+
         async function saveWipToSupabase() {
             try {
                 await supabaseClient.from('parking_state').upsert({ id: 2, layout_data: wipAircraftData });
@@ -1731,10 +2297,9 @@
             try {
                 const { data } = await supabaseClient.from('parking_state').select('layout_data').eq('id', 2).maybeSingle();
                 if (data && Array.isArray(data.layout_data) && data.layout_data.length > 0) {
-                    wipAircraftData = data.layout_data;
+                    wipAircraftData = data.layout_data.map((item, idx) => normalizeAircraftRecord(item, idx));
                     if (selectedWipIndex >= wipAircraftData.length) selectedWipIndex = 0;
-                    renderWipSidebar();
-                    renderWipContent();
+                    renderAllSyncedDashboards();
                 }
             } catch (err) {}
         }
@@ -1756,6 +2321,15 @@
                 wipAddBtn.style.display = "inline-flex";
                 wipEditBtn.style.display = wipAircraftData.length > 0 ? "inline-flex" : "none";
                 wipDeleteBtn.style.display = wipAircraftData.length > 0 ? "inline-flex" : "none";
+
+                // On Going Project UI
+                ogpLockUnlockBtn.innerHTML = "🔓";
+                ogpLockUnlockBtn.style.backgroundColor = "#16a34a";
+                ogpStatusIndicator.textContent = "Mode: Normal / Edit";
+                ogpStatusIndicator.style.backgroundColor = "#16a34a";
+                ogpAddBtn.style.display = "inline-flex";
+                ogpEditBtn.style.display = wipAircraftData.length > 0 ? "inline-flex" : "none";
+                ogpDeleteBtn.style.display = wipAircraftData.length > 0 ? "inline-flex" : "none";
             } else {
                 // Aircraft Parking UI
                 lockUnlockBtn.innerHTML = "🔒";
@@ -1775,6 +2349,16 @@
                 wipAddBtn.style.display = "none";
                 wipEditBtn.style.display = "none";
                 wipDeleteBtn.style.display = "none";
+
+                // On Going Project UI
+                ogpLockUnlockBtn.innerHTML = "🔒";
+                ogpLockUnlockBtn.style.backgroundColor = "#c0392b";
+                ogpStatusIndicator.textContent = "Mode: Terkunci (Hanya Lihat)";
+                ogpStatusIndicator.style.backgroundColor = "#64748b";
+                ogpAddBtn.style.display = "none";
+                ogpEditBtn.style.display = "none";
+                ogpDeleteBtn.style.display = "none";
+
                 wipModalOverlay.style.display = "none";
             }
             updateEditableClasses();
@@ -1796,6 +2380,7 @@
         }
 
         wipLockUnlockBtn.addEventListener('click', toggleGlobalEditLock);
+        ogpLockUnlockBtn.addEventListener('click', toggleGlobalEditLock);
 
         function openWipModal(mode) {
             if (!isEditAllowed) return;
@@ -1804,28 +2389,42 @@
             if (mode === 'edit') {
                 const ac = wipAircraftData[selectedWipIndex];
                 if (!ac) return;
-                document.getElementById('wipModalTitle').textContent = `Edit WIP Data — ${ac.reg}`;
+                document.getElementById('wipModalTitle').textContent = `Edit Data — ${ac.reg}`;
                 document.getElementById('wipInReg').value = ac.reg || '';
                 document.getElementById('wipInMaintType').value = ac.maintType || '';
                 document.getElementById('wipInCustomer').value = ac.customer || '';
-                document.getElementById('wipInLineLm').value = ac.lineLm || '';
+                document.getElementById('wipInCustomerGroup').value = ac.customerGroup || '';
+                document.getElementById('wipInLine').value = ac.line || '';
+                document.getElementById('wipInLineManager').value = ac.lineManager || '';
+                document.getElementById('wipInRevision').value = ac.revision || '';
+                document.getElementById('wipInAsdcsCheck').value = ac.asdcsCheck || '';
+
                 document.getElementById('wipInTat').value = ac.tat || '';
                 document.getElementById('wipInDateStart').value = ac.dateStart || '';
                 document.getElementById('wipInPlanRts').value = ac.planRts || '';
                 document.getElementById('wipInReviseRts').value = ac.reviseRts || ac.dateRts || '';
+                document.getElementById('wipInDaysMaint').value = ac.daysMaintenance || '';
+                document.getElementById('wipInRemDays').value = ac.remainingDaysRts || '';
+                document.getElementById('wipInRemTat').value = ac.remainingTat || '';
+                document.getElementById('wipInPhase').value = ac.phaseBarchart || '';
+                document.getElementById('wipInNextTarget').value = ac.nextTarget || '';
+
+                document.getElementById('wipInSgapOpen').value = ac.sgapOpen ?? 0;
+                document.getElementById('wipInRmsOpen').value = ac.rmsOpen ?? 0;
+                document.getElementById('wipInRmsClosed').value = ac.rmsClosed ?? 0;
+
+                document.getElementById('wipInMhrsWorkscope').value = ac.mhrsWorkscope || '';
                 document.getElementById('wipInMhrsCap').value = ac.mhrsCapacity || '';
                 document.getElementById('wipInMhrsAvail').value = ac.mhrsAvailD1 || '';
                 document.getElementById('wipInMhrsBurned').value = ac.mhrsBurnedD1 || '';
                 document.getElementById('wipInMhrsUtil').value = ac.mhrsUtilD1 || '';
-                document.getElementById('wipInProgress').value = ac.progress || '';
-                document.getElementById('wipInPhase').value = ac.phaseBarchart || '';
-                document.getElementById('wipInRemDays').value = ac.remainingDaysRts || '';
-                document.getElementById('wipInRemTat').value = ac.remainingTat || '';
-                document.getElementById('wipInSgapOpen').value = ac.sgapOpen ?? 0;
-                document.getElementById('wipInRmsOpen').value = ac.rmsOpen ?? 0;
-                document.getElementById('wipInRmsClosed').value = ac.rmsClosed ?? 0;
-                document.getElementById('wipInMaterial').value = ac.materialUpdate || '';
 
+                document.getElementById('wipInEng1').value = ac.eng1 || '';
+                document.getElementById('wipInEng2').value = ac.eng2 || '';
+                document.getElementById('wipInApu').value = ac.apu || '';
+                document.getElementById('wipInLg').value = ac.lg || '';
+
+                document.getElementById('wipInProgress').value = ac.progress || '';
                 document.getElementById('wipInJcDone').value = ac.jcStatus?.done ?? 0;
                 document.getElementById('wipInJcProg').value = ac.jcStatus?.progress ?? 0;
                 document.getElementById('wipInJcOpen').value = ac.jcStatus?.open ?? 0;
@@ -1846,30 +2445,55 @@
                 document.getElementById('wipInMdrStr').value = ac.mdrOpenBySkill?.STR ?? 0;
                 document.getElementById('wipInMdrNdt').value = ac.mdrOpenBySkill?.NDT ?? 0;
 
+                document.getElementById('wipInMatCoord').value = ac.matCoordinator || '';
+                document.getElementById('wipInAvailRtn').value = ac.availMaterialRtn || '';
+                document.getElementById('wipInNonAvailRtn').value = ac.nonAvailMaterialRtn || '';
+                document.getElementById('wipInAvailNonRtn').value = ac.availMaterialNonRtn || '';
+                document.getElementById('wipInNonAvailNonRtn').value = ac.nonAvailMaterialNonRtn || '';
+                document.getElementById('wipInMaterial').value = ac.materialUpdate || '';
+
+                MATERIAL_STATUS_LIST.forEach((statusName, idx) => {
+                    document.getElementById(`wipInMatStatus_${idx}`).value = ac.materialBreakdown?.[statusName] ?? 0;
+                });
+
                 document.getElementById('wipInPcsHighlight').value = ac.pcsHighlight || '';
             } else {
-                document.getElementById('wipModalTitle').textContent = "Tambah Registrasi Pesawat WIP Baru";
+                document.getElementById('wipModalTitle').textContent = "Tambah Registrasi Pesawat Baru";
                 document.getElementById('wipInReg').value = '';
                 document.getElementById('wipInMaintType').value = 'C02-Check';
                 document.getElementById('wipInCustomer').value = 'Garuda Indonesia';
-                document.getElementById('wipInLineLm').value = 'H4 Line 01 / -';
+                document.getElementById('wipInCustomerGroup').value = 'GA Group';
+                document.getElementById('wipInLine').value = 'H4 Line 01';
+                document.getElementById('wipInLineManager').value = '-';
+                document.getElementById('wipInRevision').value = 'Rev.0';
+                document.getElementById('wipInAsdcsCheck').value = 'Open';
+
                 document.getElementById('wipInTat').value = '15 Days';
                 document.getElementById('wipInDateStart').value = '30 Nov 2026';
                 document.getElementById('wipInPlanRts').value = '15 Dec 2026';
                 document.getElementById('wipInReviseRts').value = '15 Dec 2026';
+                document.getElementById('wipInDaysMaint').value = '1 Day';
+                document.getElementById('wipInRemDays').value = '15 Days';
+                document.getElementById('wipInRemTat').value = '15 Days (Day 1/15)';
+                document.getElementById('wipInPhase').value = 'Incoming & Open Up';
+                document.getElementById('wipInNextTarget').value = 'Incoming Inspection';
+
+                document.getElementById('wipInSgapOpen').value = 0;
+                document.getElementById('wipInRmsOpen').value = 0;
+                document.getElementById('wipInRmsClosed').value = 0;
+
+                document.getElementById('wipInMhrsWorkscope').value = '2,800';
                 document.getElementById('wipInMhrsCap').value = '3,000';
                 document.getElementById('wipInMhrsAvail').value = '160';
                 document.getElementById('wipInMhrsBurned').value = '150';
                 document.getElementById('wipInMhrsUtil').value = '93.8%';
-                document.getElementById('wipInProgress').value = '10%';
-                document.getElementById('wipInPhase').value = 'Incoming & Open Up';
-                document.getElementById('wipInRemDays').value = '15 Days';
-                document.getElementById('wipInRemTat').value = '15 Days (Day 1/15)';
-                document.getElementById('wipInSgapOpen').value = 0;
-                document.getElementById('wipInRmsOpen').value = 0;
-                document.getElementById('wipInRmsClosed').value = 0;
-                document.getElementById('wipInMaterial').value = '100% Fulfilled';
 
+                document.getElementById('wipInEng1').value = 'INSTALLED';
+                document.getElementById('wipInEng2').value = 'INSTALLED';
+                document.getElementById('wipInApu').value = 'INSTALLED';
+                document.getElementById('wipInLg').value = 'INSTALLED';
+
+                document.getElementById('wipInProgress').value = '10%';
                 document.getElementById('wipInJcDone').value = 10;
                 document.getElementById('wipInJcProg').value = 20;
                 document.getElementById('wipInJcOpen').value = 70;
@@ -1890,30 +2514,45 @@
                 document.getElementById('wipInMdrStr').value = 0;
                 document.getElementById('wipInMdrNdt').value = 0;
 
+                document.getElementById('wipInMatCoord').value = '-';
+                document.getElementById('wipInAvailRtn').value = '100%';
+                document.getElementById('wipInNonAvailRtn').value = '0%';
+                document.getElementById('wipInAvailNonRtn').value = '100%';
+                document.getElementById('wipInNonAvailNonRtn').value = '0%';
+                document.getElementById('wipInMaterial').value = '100% Fulfilled';
+
+                MATERIAL_STATUS_LIST.forEach((_, idx) => {
+                    document.getElementById(`wipInMatStatus_${idx}`).value = 0;
+                });
+
                 document.getElementById('wipInPcsHighlight').value = 'Initial aircraft incoming inspection.';
             }
 
             wipModalOverlay.style.display = 'flex';
         }
 
-        wipAddBtn.addEventListener('click', () => openWipModal('add'));
-        wipEditBtn.addEventListener('click', () => openWipModal('edit'));
-
-        wipDeleteBtn.addEventListener('click', async () => {
+        async function deleteSelectedAircraftRecord() {
             if (!isEditAllowed || wipAircraftData.length === 0) return;
             const target = wipAircraftData[selectedWipIndex];
-            if (confirm(`Hapus data WIP untuk pesawat ${target.reg}?`)) {
+            if (confirm(`Hapus data untuk pesawat ${target.reg}? (Akan terhapus di WIP Dashboard TJ & On Going Project)`)) {
                 wipAircraftData.splice(selectedWipIndex, 1);
                 wipAircraftData.forEach((item, i) => item.no = i + 1);
                 if (selectedWipIndex >= wipAircraftData.length) {
                     selectedWipIndex = Math.max(0, wipAircraftData.length - 1);
                 }
-                renderWipSidebar();
-                renderWipContent();
+                renderAllSyncedDashboards();
                 syncAllLockUI();
                 await saveWipToSupabase();
             }
-        });
+        }
+
+        wipAddBtn.addEventListener('click', () => openWipModal('add'));
+        wipEditBtn.addEventListener('click', () => openWipModal('edit'));
+        wipDeleteBtn.addEventListener('click', deleteSelectedAircraftRecord);
+
+        ogpAddBtn.addEventListener('click', () => openWipModal('add'));
+        ogpEditBtn.addEventListener('click', () => openWipModal('edit'));
+        ogpDeleteBtn.addEventListener('click', deleteSelectedAircraftRecord);
 
         document.getElementById('wipModalCancelBtn').addEventListener('click', () => {
             wipModalOverlay.style.display = 'none';
@@ -1927,31 +2566,57 @@
                 return;
             }
 
+            const lineVal = document.getElementById('wipInLine').value.trim() || '-';
+            const lmVal = document.getElementById('wipInLineManager').value.trim() || '-';
             const revRtsVal = document.getElementById('wipInReviseRts').value.trim() || '-';
+
+            const matBreakdownObj = {};
+            MATERIAL_STATUS_LIST.forEach((statusName, idx) => {
+                matBreakdownObj[statusName] = parseInt(document.getElementById(`wipInMatStatus_${idx}`).value) || 0;
+            });
+
             const entryObj = {
                 no: wipModalMode === 'edit' ? (selectedWipIndex + 1) : (wipAircraftData.length + 1),
+                line: lineVal,
                 reg: regVal,
                 maintType: document.getElementById('wipInMaintType').value.trim() || '-',
                 customer: document.getElementById('wipInCustomer').value.trim() || '-',
-                lineLm: document.getElementById('wipInLineLm').value.trim() || '-',
+                customerGroup: document.getElementById('wipInCustomerGroup').value.trim() || '-',
+                lineManager: lmVal,
+                lineLm: `${lineVal} / ${lmVal}`,
+                revision: document.getElementById('wipInRevision').value.trim() || '-',
                 tat: document.getElementById('wipInTat').value.trim() || '-',
                 dateStart: document.getElementById('wipInDateStart').value.trim() || '-',
                 planRts: document.getElementById('wipInPlanRts').value.trim() || '-',
                 reviseRts: revRtsVal,
                 dateRts: revRtsVal,
+                daysMaintenance: document.getElementById('wipInDaysMaint').value.trim() || '-',
+                remainingDaysRts: document.getElementById('wipInRemDays').value.trim() || '-',
+                remainingTat: document.getElementById('wipInRemTat').value.trim() || '-',
+                mhrsWorkscope: document.getElementById('wipInMhrsWorkscope').value.trim() || '0',
                 mhrsCapacity: document.getElementById('wipInMhrsCap').value.trim() || '0',
                 mhrsAvailD1: document.getElementById('wipInMhrsAvail').value.trim() || '0',
                 mhrsBurnedD1: document.getElementById('wipInMhrsBurned').value.trim() || '0',
                 mhrsUtilD1: document.getElementById('wipInMhrsUtil').value.trim() || '0%',
                 progress: document.getElementById('wipInProgress').value.trim() || '0%',
                 phaseBarchart: document.getElementById('wipInPhase').value.trim() || '-',
-                remainingDaysRts: document.getElementById('wipInRemDays').value.trim() || '-',
-                remainingTat: document.getElementById('wipInRemTat').value.trim() || '-',
+                nextTarget: document.getElementById('wipInNextTarget').value.trim() || '-',
+                eng1: document.getElementById('wipInEng1').value.trim() || '-',
+                eng2: document.getElementById('wipInEng2').value.trim() || '-',
+                apu: document.getElementById('wipInApu').value.trim() || '-',
+                lg: document.getElementById('wipInLg').value.trim() || '-',
+                matCoordinator: document.getElementById('wipInMatCoord').value.trim() || '-',
+                availMaterialRtn: document.getElementById('wipInAvailRtn').value.trim() || '-',
+                nonAvailMaterialRtn: document.getElementById('wipInNonAvailRtn').value.trim() || '-',
+                availMaterialNonRtn: document.getElementById('wipInAvailNonRtn').value.trim() || '-',
+                nonAvailMaterialNonRtn: document.getElementById('wipInNonAvailNonRtn').value.trim() || '-',
+                asdcsCheck: document.getElementById('wipInAsdcsCheck').value.trim() || '-',
                 sgapOpen: parseInt(document.getElementById('wipInSgapOpen').value) || 0,
                 rmsOpen: parseInt(document.getElementById('wipInRmsOpen').value) || 0,
                 rmsClosed: parseInt(document.getElementById('wipInRmsClosed').value) || 0,
                 materialUpdate: document.getElementById('wipInMaterial').value.trim() || '-',
-                pcsHighlight: document.getElementById('wipInPcsHighlight').value.trim() || '-',
+                materialBreakdown: matBreakdownObj,
+                pcsHighlight: document.getElementById('wipInPcsHighlight').value || '-',
                 jcStatus: {
                     done: parseFloat(document.getElementById('wipInJcDone').value) || 0,
                     progress: parseFloat(document.getElementById('wipInJcProg').value) || 0,
@@ -1986,15 +2651,14 @@
             }
 
             wipModalOverlay.style.display = 'none';
-            renderWipSidebar();
-            renderWipContent();
+            renderAllSyncedDashboards();
             syncAllLockUI();
             await saveWipToSupabase();
         });
 
-        function renderWipSidebar() {
-            wipTotalCountEl.textContent = `${wipAircraftData.length} A/C`;
-            wipRegListEl.innerHTML = '';
+        function renderRegListInto(listContainerEl, countBadgeEl) {
+            countBadgeEl.textContent = `${wipAircraftData.length} A/C`;
+            listContainerEl.innerHTML = '';
 
             wipAircraftData.forEach((ac, idx) => {
                 const btn = document.createElement('button');
@@ -2009,10 +2673,9 @@
                 `;
                 btn.addEventListener('click', () => {
                     selectedWipIndex = idx;
-                    renderWipSidebar();
-                    renderWipContent();
+                    renderAllSyncedDashboards();
                 });
-                wipRegListEl.appendChild(btn);
+                listContainerEl.appendChild(btn);
             });
         }
 
@@ -2034,6 +2697,13 @@
         btnOptionSummary.addEventListener('click', () => switchWipOption('summary'));
         btnOptionDetail.addEventListener('click', () => switchWipOption('detail'));
 
+        function escapeHtmlText(str) {
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;');
+        }
+
         function renderWipContent() {
             const ac = wipAircraftData[selectedWipIndex];
             if (!ac) {
@@ -2047,7 +2717,18 @@
             wipHeaderRegEl.textContent = `${ac.reg} — ${ac.maintType}`;
             wipHeaderMetaEl.textContent = `${ac.customer} | ${ac.lineLm} | Phase: ${ac.phaseBarchart}`;
 
-            // --- RENDER SUMMARY PANE ---
+            const totalMaterialItems = MATERIAL_STATUS_LIST.reduce((acc, s) => acc + (parseInt(ac.materialBreakdown?.[s]) || 0), 0);
+            const matItemsHtml = MATERIAL_STATUS_LIST.map(statusName => {
+                const cnt = parseInt(ac.materialBreakdown?.[statusName]) || 0;
+                return `
+                    <div class="mat-status-item" title="${statusName}: ${cnt}">
+                        <span class="mat-status-name">${statusName}</span>
+                        <span class="mat-status-count ${cnt === 0 ? 'zero' : ''}">${cnt}</span>
+                    </div>
+                `;
+            }).join('');
+
+            // --- RENDER SUMMARY PANE (SIMPLE & ELEGANT + MATERIAL STATUS LIST + REMAINING TAT MENCOLOK) ---
             wipPaneSummaryEl.innerHTML = `
                 <div class="wip-summary-grid">
                     <!-- ROW 1: CORE IDENTIFIERS & DATES -->
@@ -2072,41 +2753,49 @@
                             <div class="wip-kpi-title">Revise RTS</div>
                             <div class="wip-kpi-value">${ac.reviseRts}</div>
                         </div>
-                        <div class="wip-kpi-card accent-green">
-                            <div class="wip-kpi-title">Remaining TAT</div>
+                        <div class="wip-kpi-card rem-tat-highlight">
+                            <div class="wip-kpi-title">⚡ Remaining TAT</div>
                             <div class="wip-kpi-value">${ac.remainingTat}</div>
                         </div>
                     </div>
 
-                    <!-- ROW 2: FASE BARCHART, RMS, MATERIAL & TODAY'S PCS HIGHLIGHT -->
+                    <!-- ROW 2: MATERIAL STATUS LIST (13 ITEMS) & FASE / RMS / TODAY'S PCS HIGHLIGHT -->
                     <div class="wip-mid-row">
                         <div class="wip-box">
                             <div class="wip-box-header">
-                                <span>Fase Barchart & RMS Status</span>
-                                <span style="color:#2563eb; font-size:9px; font-weight:700;">${ac.phaseBarchart}</span>
+                                <span>Material Status Breakdown</span>
+                                <span style="color:#1e40af; font-size:9px; font-weight:800;">Total Item: ${totalMaterialItems} (${ac.materialUpdate})</span>
                             </div>
-                            <div class="wip-rms-row">
-                                <div class="wip-rms-pill">
-                                    <span>RMS OPEN</span>
-                                    <strong style="color:#dc2626;">${ac.rmsOpen}</strong>
-                                </div>
-                                <div class="wip-rms-pill">
-                                    <span>RMS CLOSED</span>
-                                    <strong style="color:#16a34a;">${ac.rmsClosed}</strong>
-                                </div>
-                                <div class="wip-rms-pill">
-                                    <span>MATERIAL STATUS</span>
-                                    <strong style="color:#b45309; font-size:9.5px;">${ac.materialUpdate}</strong>
-                                </div>
+                            <div class="mat-status-grid">
+                                ${matItemsHtml}
                             </div>
                         </div>
 
-                        <div class="wip-box">
-                            <div class="wip-box-header">
-                                <span>Today's PCS Highlight</span>
-                                <span style="color:#16a34a; font-size:9px; font-weight:800;">Progress: ${ac.progress}</span>
+                        <div class="wip-right-col-stack">
+                            <div class="wip-box" style="flex-shrink:0;">
+                                <div class="wip-box-header">
+                                    <span>Fase Barchart &amp; RMS Status</span>
+                                    <span style="color:#2563eb; font-size:9px; font-weight:700;">${ac.phaseBarchart}</span>
+                                </div>
+                                <div class="wip-rms-row">
+                                    <div class="wip-rms-pill">
+                                        <span>RMS OPEN</span>
+                                        <strong style="color:#dc2626;">${ac.rmsOpen}</strong>
+                                    </div>
+                                    <div class="wip-rms-pill">
+                                        <span>RMS CLOSED</span>
+                                        <strong style="color:#16a34a;">${ac.rmsClosed}</strong>
+                                    </div>
+                                </div>
                             </div>
-                            <div class="wip-highlight-text">${ac.pcsHighlight}</div>
+
+                            <div class="wip-box" style="flex:1;">
+                                <div class="wip-box-header">
+                                    <span>Today's PCS Highlight</span>
+                                    <span style="color:#16a34a; font-size:9px; font-weight:800;">Progress: ${ac.progress}</span>
+                                </div>
+                                <div class="wip-highlight-text">${escapeHtmlText(ac.pcsHighlight)}</div>
+                            </div>
                         </div>
                     </div>
 
@@ -2207,7 +2896,7 @@
                 </div>
             `;
 
-            // --- RENDER DETAIL PANE (18 KOLOM SESUAI PERMINTAAN) ---
+            // --- RENDER DETAIL PANE (18 KOLOM) ---
             wipPaneDetailEl.innerHTML = `
                 <div class="wip-detail-table-wrap">
                     <table class="wip-table">
@@ -2252,7 +2941,7 @@
                                 <td><strong>${ac.remainingDaysRts}</strong></td>
                                 <td style="color:#dc2626;font-weight:800;">${ac.sgapOpen}</td>
                                 <td style="color:#dc2626;font-weight:800;">${ac.rmsOpen}</td>
-                                <td class="left-align">${ac.pcsHighlight}</td>
+                                <td class="left-align">${escapeHtmlText(ac.pcsHighlight)}</td>
                             </tr>
                         </tbody>
                     </table>
@@ -2283,8 +2972,151 @@
             `;
         }
 
-        renderWipSidebar();
-        renderWipContent();
+        // --- RENDER TAB ON GOING PROJECT (TABLE PER REGISTRASI SESUAI 39 KOLOM) ---
+        function renderOnGoingProjectContent() {
+            const ac = wipAircraftData[selectedWipIndex];
+            if (!ac) {
+                ogpHeaderRegEl.textContent = 'Tidak ada data pesawat';
+                ogpHeaderMetaEl.textContent = 'Buka kunci edit untuk menambah registrasi pesawat baru';
+                ogpTableContainerEl.innerHTML = '';
+                return;
+            }
+
+            ogpHeaderRegEl.textContent = `${ac.reg} — ${ac.maintType}`;
+            ogpHeaderMetaEl.textContent = `${ac.customer} (${ac.customerGroup}) | ${ac.lineLm} | Next Target: ${ac.nextTarget}`;
+
+            const formatCompBadge = (val) => {
+                const up = String(val || '').toUpperCase();
+                if (up === 'INSTALLED') return `<span style="color:#15803d; font-weight:800;">${escapeHtmlText(val)}</span>`;
+                if (up === 'NOT INSTALLED') return `<span style="color:#dc2626; font-weight:800;">${escapeHtmlText(val)}</span>`;
+                return escapeHtmlText(val || '-');
+            };
+
+            ogpTableContainerEl.innerHTML = `
+                <div class="ogp-table-scroll-wrap">
+                    <table class="ogp-table">
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Line</th>
+                                <th>A/C Reg</th>
+                                <th>TAT</th>
+                                <th>Progres JC</th>
+                                <th>Progres MDR</th>
+                                <th>Progres Total</th>
+                                <th>Date Start</th>
+                                <th>Plan RTS</th>
+                                <th>Revised RTS</th>
+                                <th>Days Maintenance</th>
+                                <th>Remaining Days to RTS</th>
+                                <th>Maint</th>
+                                <th>MHRS Workscope</th>
+                                <th>Customer</th>
+                                <th>Revision</th>
+                                <th>Fase Barchart</th>
+                                <th>Next Target/Milestones</th>
+                                <th>Today's PCS Highlight</th>
+                                <th>Customer Group</th>
+                                <th>Engine #1 (LH)</th>
+                                <th>Engine #2 (RH)</th>
+                                <th>APU</th>
+                                <th>Landing Gear</th>
+                                <th>Reg &amp; Maint Type</th>
+                                <th>Line Manager</th>
+                                <th>Line &amp; LM</th>
+                                <th>MHRS Capacity</th>
+                                <th>MHRS Avail</th>
+                                <th>MHRS Burned</th>
+                                <th>MHRS Utilization</th>
+                                <th>MATERIAL COORDINATOR (PIC MATERIAL)</th>
+                                <th>% AVAIL Material [RTN]</th>
+                                <th>% NONAVAIL Material [RTN]</th>
+                                <th>% AVAIL Material [NON RTN]</th>
+                                <th>% NONAVAIL Material [NON RTN]</th>
+                                <th>ASDCS CHECK</th>
+                                <th>LINE</th>
+                                <th>Customer</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>${ac.no}</strong></td>
+                                <td>${escapeHtmlText(ac.line)}</td>
+                                <td><strong style="color:#1e3a8a;">${escapeHtmlText(ac.reg)}</strong></td>
+                                <td>${escapeHtmlText(ac.tat)}</td>
+                                <td style="color:#15803d; font-weight:700;">${ac.jcStatus.done}%</td>
+                                <td style="color:#15803d; font-weight:700;">${ac.mdrStatus.done}%</td>
+                                <td style="color:#1d4ed8; font-weight:800;">${escapeHtmlText(ac.progress)}</td>
+                                <td>${escapeHtmlText(ac.dateStart)}</td>
+                                <td>${escapeHtmlText(ac.planRts)}</td>
+                                <td style="color:#b45309; font-weight:800;">${escapeHtmlText(ac.reviseRts)}</td>
+                                <td>${escapeHtmlText(ac.daysMaintenance)}</td>
+                                <td style="background:#fef9c3; color:#92400e; font-weight:800;">${escapeHtmlText(ac.remainingDaysRts)}</td>
+                                <td>${escapeHtmlText(ac.maintType)}</td>
+                                <td>${escapeHtmlText(ac.mhrsWorkscope)}</td>
+                                <td>${escapeHtmlText(ac.customer)}</td>
+                                <td>${escapeHtmlText(ac.revision)}</td>
+                                <td>${escapeHtmlText(ac.phaseBarchart)}</td>
+                                <td>${escapeHtmlText(ac.nextTarget)}</td>
+                                <td class="ogp-multiline">${escapeHtmlText(ac.pcsHighlight)}</td>
+                                <td>${escapeHtmlText(ac.customerGroup)}</td>
+                                <td>${formatCompBadge(ac.eng1)}</td>
+                                <td>${formatCompBadge(ac.eng2)}</td>
+                                <td>${formatCompBadge(ac.apu)}</td>
+                                <td>${formatCompBadge(ac.lg)}</td>
+                                <td><strong>${escapeHtmlText(ac.reg)}</strong> - ${escapeHtmlText(ac.maintType)}</td>
+                                <td>${escapeHtmlText(ac.lineManager)}</td>
+                                <td>${escapeHtmlText(ac.lineLm)}</td>
+                                <td>${escapeHtmlText(ac.mhrsCapacity)}</td>
+                                <td>${escapeHtmlText(ac.mhrsAvailD1)}</td>
+                                <td>${escapeHtmlText(ac.mhrsBurnedD1)}</td>
+                                <td style="color:#15803d; font-weight:800;">${escapeHtmlText(ac.mhrsUtilD1)}</td>
+                                <td>${escapeHtmlText(ac.matCoordinator)}</td>
+                                <td style="color:#15803d; font-weight:700;">${escapeHtmlText(ac.availMaterialRtn)}</td>
+                                <td style="color:#dc2626; font-weight:700;">${escapeHtmlText(ac.nonAvailMaterialRtn)}</td>
+                                <td style="color:#15803d; font-weight:700;">${escapeHtmlText(ac.availMaterialNonRtn)}</td>
+                                <td style="color:#dc2626; font-weight:700;">${escapeHtmlText(ac.nonAvailMaterialNonRtn)}</td>
+                                <td>${escapeHtmlText(ac.asdcsCheck)}</td>
+                                <td>${escapeHtmlText(ac.line)}</td>
+                                <td>${escapeHtmlText(ac.customer)}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="ogp-overview-cards">
+                    <div class="wip-mini-panel" style="border-top-color:#1e3a8a;">
+                        <span class="wip-mini-label">Progres (JC / MDR / Total)</span>
+                        <span class="wip-mini-val" style="color:#1e3a8a;">JC: ${ac.jcStatus.done}% | MDR: ${ac.mdrStatus.done}% | Total: ${ac.progress}</span>
+                        <span style="font-size:9.5px; color:#64748b;">ASDCS Check: ${ac.asdcsCheck} | Rev: ${ac.revision}</span>
+                    </div>
+                    <div class="wip-mini-panel" style="border-top-color:#d97706;">
+                        <span class="wip-mini-label">Remaining TAT &amp; RTS</span>
+                        <span class="wip-mini-val" style="color:#b45309;">${ac.remainingTat}</span>
+                        <span style="font-size:9.5px; color:#64748b;">Plan RTS: ${ac.planRts} → Revised: ${ac.reviseRts}</span>
+                    </div>
+                    <div class="wip-mini-panel" style="border-top-color:#16a34a;">
+                        <span class="wip-mini-label">Material Availability (RTN / NON RTN)</span>
+                        <span class="wip-mini-val" style="color:#15803d;">RTN: ${ac.availMaterialRtn} | NON-RTN: ${ac.availMaterialNonRtn}</span>
+                        <span style="font-size:9.5px; color:#64748b;">PIC Material: ${ac.matCoordinator}</span>
+                    </div>
+                    <div class="wip-mini-panel" style="border-top-color:#2563eb;">
+                        <span class="wip-mini-label">Next Target / Milestones</span>
+                        <span class="wip-mini-val" style="font-size:11.5px; color:#0f172a;">${escapeHtmlText(ac.nextTarget)}</span>
+                        <span style="font-size:9.5px; color:#64748b;">Phase: ${ac.phaseBarchart}</span>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderAllSyncedDashboards() {
+            renderRegListInto(wipRegListEl, wipTotalCountEl);
+            renderRegListInto(ogpRegListEl, ogpTotalCountEl);
+            renderWipContent();
+            renderOnGoingProjectContent();
+        }
+
+        renderAllSyncedDashboards();
 
         const addedImages = [];
         const container = document.getElementById('imagesContainer');
@@ -2307,7 +3139,7 @@
             return !NON_AIRCRAFT_SRCS.includes(filename);
         }
 
-        // Logika Kunci/Buka (Disinkronkan dengan WIP Dashboard TJ)
+        // Logika Kunci/Buka (Disinkronkan dengan WIP Dashboard TJ & On Going Project)
         lockUnlockBtn.addEventListener('click', toggleGlobalEditLock);
 
         // Mengatur class agar UI merespon bisa diklik atau tidak
