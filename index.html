@@ -182,6 +182,493 @@
             line-height: 1.5;
         }
 
+        /* --- WIP DASHBOARD TJ (SINGLE SCREEN, NO SCROLL) --- */
+        .wip-dashboard-screen {
+            display: none;
+            width: 100vw;
+            height: 100vh;
+            position: absolute;
+            top: 0;
+            left: 0;
+            background-color: #0f1419;
+            z-index: 40;
+            padding: 46px 10px 8px 10px;
+            box-sizing: border-box;
+            flex-direction: row;
+            gap: 8px;
+            overflow: hidden;
+            text-shadow: none;
+        }
+
+        .wip-sidebar {
+            width: 175px;
+            min-width: 175px;
+            height: 100%;
+            background-color: #181f26;
+            border: 1px solid #2f3b47;
+            border-radius: 6px;
+            display: flex;
+            flex-direction: column;
+            padding: 8px;
+            box-sizing: border-box;
+            overflow: hidden;
+        }
+
+        .wip-sidebar-title {
+            font-size: 11px;
+            font-weight: 800;
+            color: #f39c12;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            padding-bottom: 6px;
+            margin-bottom: 6px;
+            border-bottom: 1px solid #2f3b47;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .wip-reg-list {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            flex: 1;
+            overflow: hidden;
+        }
+
+        .wip-reg-btn {
+            background-color: #212a33;
+            border: 1px solid #323f4d;
+            border-left: 3px solid #3498db;
+            border-radius: 4px;
+            color: #ecf0f1;
+            padding: 6px 8px;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            display: flex;
+            flex-direction: column;
+            gap: 1px;
+        }
+
+        .wip-reg-btn:hover {
+            background-color: #293542;
+            border-color: #3498db;
+        }
+
+        .wip-reg-btn.active {
+            background-color: #1f3346;
+            border-color: #f39c12;
+            border-left: 4px solid #f39c12;
+            box-shadow: 0 0 8px rgba(243, 156, 18, 0.25);
+        }
+
+        .wip-reg-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 11px;
+            font-weight: 800;
+            color: #ffffff;
+        }
+
+        .wip-reg-badge {
+            font-size: 9px;
+            background-color: rgba(52, 152, 219, 0.25);
+            color: #74b9ff;
+            padding: 1px 4px;
+            border-radius: 3px;
+        }
+
+        .wip-reg-sub {
+            font-size: 9px;
+            color: #95a5a6;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .wip-main {
+            flex: 1;
+            height: 100%;
+            background-color: #181f26;
+            border: 1px solid #2f3b47;
+            border-radius: 6px;
+            display: flex;
+            flex-direction: column;
+            padding: 8px 10px;
+            box-sizing: border-box;
+            overflow: hidden;
+        }
+
+        .wip-topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 6px;
+            margin-bottom: 6px;
+            border-bottom: 1px solid #2f3b47;
+            flex-shrink: 0;
+        }
+
+        .wip-selected-info {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .wip-selected-reg {
+            font-size: 14px;
+            font-weight: 800;
+            color: #f39c12;
+            letter-spacing: 0.5px;
+        }
+
+        .wip-selected-meta {
+            font-size: 10px;
+            color: #bdc3c7;
+            background-color: #242e38;
+            padding: 2px 7px;
+            border-radius: 4px;
+            border: 1px solid #344250;
+        }
+
+        .wip-mode-switcher {
+            display: flex;
+            gap: 6px;
+        }
+
+        .wip-option-btn {
+            background-color: #242e38;
+            color: #bdc3c7;
+            border: 1px solid #3c4b5a;
+            border-radius: 4px;
+            padding: 5px 14px;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: all 0.15s ease;
+        }
+
+        .wip-option-btn:hover {
+            background-color: #2e3b47;
+            color: #fff;
+        }
+
+        .wip-option-btn.active {
+            background-color: #e67e22;
+            color: #ffffff;
+            border-color: #f39c12;
+        }
+
+        .wip-content-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .wip-pane {
+            display: none;
+            width: 100%;
+            height: 100%;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .wip-pane.active {
+            display: flex;
+        }
+
+        /* DETAIL TABLE STYLES */
+        .wip-detail-table-wrap {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow: hidden;
+            gap: 6px;
+        }
+
+        .wip-table {
+            width: 100%;
+            border-collapse: collapse;
+            table-layout: fixed;
+            background-color: #141a20;
+            border: 1px solid #2f3b47;
+        }
+
+        .wip-table th {
+            background-color: #232d37;
+            color: #f39c12;
+            font-size: 9px;
+            font-weight: 800;
+            text-transform: uppercase;
+            padding: 5px 3px;
+            border: 1px solid #323f4d;
+            text-align: center;
+            word-wrap: break-word;
+            line-height: 1.15;
+        }
+
+        .wip-table td {
+            color: #ecf0f1;
+            font-size: 9.5px;
+            padding: 6px 3px;
+            border: 1px solid #2b3642;
+            text-align: center;
+            word-wrap: break-word;
+            line-height: 1.2;
+            vertical-align: middle;
+        }
+
+        .wip-table td.left-align {
+            text-align: left;
+            padding-left: 5px;
+        }
+
+        .wip-detail-cards {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 6px;
+            flex: 1;
+            overflow: hidden;
+        }
+
+        .wip-mini-panel {
+            background-color: #141a20;
+            border: 1px solid #2f3b47;
+            border-radius: 5px;
+            padding: 7px 9px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 4px;
+        }
+
+        .wip-mini-label {
+            font-size: 9px;
+            color: #95a5a6;
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        .wip-mini-val {
+            font-size: 13px;
+            font-weight: 800;
+            color: #ffffff;
+        }
+
+        /* SUMMARY LAYOUT STYLES */
+        .wip-summary-grid {
+            display: grid;
+            grid-template-rows: auto auto 1fr;
+            gap: 6px;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .wip-kpi-row {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 5px;
+        }
+
+        .wip-kpi-card {
+            background-color: #141a20;
+            border: 1px solid #2f3b47;
+            border-left: 3px solid #3498db;
+            border-radius: 4px;
+            padding: 5px 7px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .wip-kpi-card.accent-orange { border-left-color: #f39c12; }
+        .wip-kpi-card.accent-green { border-left-color: #2ecc71; }
+        .wip-kpi-card.accent-red { border-left-color: #e74c3c; }
+
+        .wip-kpi-title {
+            font-size: 8.5px;
+            color: #95a5a6;
+            text-transform: uppercase;
+            font-weight: 700;
+            margin-bottom: 2px;
+        }
+
+        .wip-kpi-value {
+            font-size: 11px;
+            font-weight: 800;
+            color: #ffffff;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .wip-mid-row {
+            display: grid;
+            grid-template-columns: 1.15fr 1.85fr;
+            gap: 6px;
+        }
+
+        .wip-box {
+            background-color: #141a20;
+            border: 1px solid #2f3b47;
+            border-radius: 5px;
+            padding: 6px 9px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow: hidden;
+        }
+
+        .wip-box-header {
+            font-size: 9.5px;
+            font-weight: 800;
+            color: #f39c12;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            border-bottom: 1px solid #26313c;
+            padding-bottom: 3px;
+            margin-bottom: 4px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .wip-rms-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 5px;
+            text-align: center;
+        }
+
+        .wip-rms-pill {
+            background-color: #1e2730;
+            border: 1px solid #2f3b47;
+            border-radius: 4px;
+            padding: 4px;
+        }
+
+        .wip-rms-pill span {
+            display: block;
+            font-size: 8.5px;
+            color: #95a5a6;
+            font-weight: 700;
+        }
+
+        .wip-rms-pill strong {
+            font-size: 12px;
+            color: #fff;
+        }
+
+        .wip-highlight-text {
+            font-size: 10px;
+            color: #ecf0f1;
+            line-height: 1.3;
+            background-color: #1c242d;
+            border-left: 3px solid #f39c12;
+            padding: 5px 7px;
+            border-radius: 3px;
+        }
+
+        .wip-bottom-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+            overflow: hidden;
+        }
+
+        /* HORIZONTAL STACKED PROGRESS BAR */
+        .hbar-container {
+            width: 100%;
+            height: 16px;
+            background-color: #242e38;
+            border-radius: 4px;
+            overflow: hidden;
+            display: flex;
+            border: 1px solid #344250;
+            margin: 3px 0;
+        }
+
+        .hbar-seg {
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 8.5px;
+            font-weight: 800;
+            color: #fff;
+            white-space: nowrap;
+            overflow: hidden;
+        }
+
+        .hbar-done { background-color: #27ae60; }
+        .hbar-prog { background-color: #f39c12; color: #111; }
+        .hbar-open { background-color: #c0392b; }
+
+        .hbar-legend {
+            display: flex;
+            justify-content: space-between;
+            font-size: 9px;
+            color: #bdc3c7;
+            margin-bottom: 4px;
+        }
+
+        .legend-dot {
+            display: inline-block;
+            width: 7px;
+            height: 7px;
+            border-radius: 2px;
+            margin-right: 3px;
+        }
+
+        .skill-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 9.5px;
+        }
+
+        .skill-table th {
+            background-color: #1f2832;
+            color: #95a5a6;
+            font-weight: 700;
+            padding: 3px 5px;
+            border: 1px solid #2b3642;
+            text-align: center;
+            font-size: 8.5px;
+        }
+
+        .skill-table td {
+            padding: 3px 5px;
+            border: 1px solid #2b3642;
+            text-align: center;
+            color: #ecf0f1;
+            font-weight: 700;
+        }
+
+        .skill-pill {
+            display: inline-block;
+            padding: 1px 6px;
+            border-radius: 3px;
+            background-color: rgba(231, 76, 60, 0.22);
+            color: #ff7675;
+            border: 1px solid rgba(231, 76, 60, 0.4);
+            font-size: 9px;
+        }
+
+        .skill-pill.zero {
+            background-color: rgba(46, 204, 113, 0.15);
+            color: #2ecc71;
+            border-color: rgba(46, 204, 113, 0.35);
+        }
+
         .images-container {
             position: absolute;
             top: 0; left: 0; right: 0; bottom: 0;
@@ -586,11 +1073,36 @@
     </div>
 
     <!-- TAB 2: WIP DASHBOARD TJ -->
-    <div id="tab-wip" class="maintenance-screen">
-        <div class="maintenance-box">
-            <div class="maintenance-icon">🛠️</div>
-            <h3>WIP DASHBOARD TJ</h3>
-            <p>Halaman ini sedang dalam perbaikan untuk sementara waktu.</p>
+    <div id="tab-wip" class="wip-dashboard-screen">
+        <!-- KIRI: LIST REGISTRASI PESAWAT -->
+        <div class="wip-sidebar">
+            <div class="wip-sidebar-title">
+                <span>A/C Registration</span>
+                <span id="wipTotalCount" style="color:#3498db;">0 A/C</span>
+            </div>
+            <div class="wip-reg-list" id="wipRegList"></div>
+        </div>
+
+        <!-- KANAN: KONTEN DETAIL / SUMMARY (SALING TIMPA) -->
+        <div class="wip-main">
+            <div class="wip-topbar">
+                <div class="wip-selected-info">
+                    <span class="wip-selected-reg" id="wipHeaderReg">-</span>
+                    <span class="wip-selected-meta" id="wipHeaderMeta">-</span>
+                </div>
+                <div class="wip-mode-switcher">
+                    <button type="button" class="wip-option-btn active" id="btnOptionSummary" data-mode="summary">Summary</button>
+                    <button type="button" class="wip-option-btn" id="btnOptionDetail" data-mode="detail">Detail</button>
+                </div>
+            </div>
+
+            <div class="wip-content-area">
+                <!-- OPTION 1: SUMMARY -->
+                <div id="wipPaneSummary" class="wip-pane active"></div>
+
+                <!-- OPTION 2: DETAIL -->
+                <div id="wipPaneDetail" class="wip-pane"></div>
+            </div>
         </div>
     </div>
 
@@ -652,6 +1164,484 @@
                 navDropdown.classList.remove('open');
             });
         });
+
+        // --- LOGIKA WIP DASHBOARD TJ ---
+        const wipAircraftData = [
+            {
+                no: 1,
+                reg: "PK-GFH",
+                maintType: "C04-Check + LDG",
+                customer: "Garuda Indonesia",
+                lineLm: "H4 Line 13 / Budi S.",
+                tat: "24 Days",
+                dateStart: "10 Nov 2026",
+                planRts: "03 Dec 2026",
+                reviseRts: "05 Dec 2026",
+                dateRts: "05 Dec 2026",
+                mhrsCapacity: "4,850",
+                mhrsAvailD1: "210",
+                mhrsBurnedD1: "198",
+                mhrsUtilD1: "94.3%",
+                progress: "82%",
+                phaseBarchart: "Installation & Functional Test",
+                remainingDaysRts: "5 Days",
+                remainingTat: "5 Days (Day 20/24)",
+                sgapOpen: 3,
+                rmsOpen: 6,
+                rmsClosed: 42,
+                materialUpdate: "92% Fulfilled (4 AOG ETA 01 Dec)",
+                pcsHighlight: "Awaiting NLG Torque Link bushing & Cabin Seat track repair verification.",
+                jcStatus: { done: 78, open: 12, progress: 10 },
+                mdrStatus: { done: 65, open: 20, progress: 15 },
+                jcOpenBySkill: { AP: 8, EA: 5, CBN: 6, STR: 3, NDT: 1 },
+                mdrOpenBySkill: { AP: 11, EA: 4, CBN: 7, STR: 6, NDT: 2 }
+            },
+            {
+                no: 2,
+                reg: "PK-GFR",
+                maintType: "C02-Check + Cabin Mod",
+                customer: "Garuda Indonesia",
+                lineLm: "H4 Line 11 / Andi P.",
+                tat: "18 Days",
+                dateStart: "16 Nov 2026",
+                planRts: "03 Dec 2026",
+                reviseRts: "03 Dec 2026",
+                dateRts: "03 Dec 2026",
+                mhrsCapacity: "3,420",
+                mhrsAvailD1: "185",
+                mhrsBurnedD1: "176",
+                mhrsUtilD1: "95.1%",
+                progress: "86%",
+                phaseBarchart: "Cabin Restoration & Power On",
+                remainingDaysRts: "3 Days",
+                remainingTat: "3 Days (Day 15/18)",
+                sgapOpen: 1,
+                rmsOpen: 4,
+                rmsClosed: 29,
+                materialUpdate: "97% Fulfilled (1 Seal Kit in Custom)",
+                pcsHighlight: "Galley water line pressure test completed; final carpet installation tonight.",
+                jcStatus: { done: 84, open: 7, progress: 9 },
+                mdrStatus: { done: 74, open: 14, progress: 12 },
+                jcOpenBySkill: { AP: 4, EA: 3, CBN: 5, STR: 1, NDT: 0 },
+                mdrOpenBySkill: { AP: 6, EA: 2, CBN: 5, STR: 3, NDT: 1 }
+            },
+            {
+                no: 3,
+                reg: "PK-GQM",
+                maintType: "C06-Check + Struc",
+                customer: "Citilink",
+                lineLm: "H4 Line 04 / Hendra W.",
+                tat: "30 Days",
+                dateStart: "08 Nov 2026",
+                planRts: "07 Dec 2026",
+                reviseRts: "09 Dec 2026",
+                dateRts: "09 Dec 2026",
+                mhrsCapacity: "6,200",
+                mhrsAvailD1: "240",
+                mhrsBurnedD1: "221",
+                mhrsUtilD1: "92.1%",
+                progress: "71%",
+                phaseBarchart: "Structural Rectification",
+                remainingDaysRts: "9 Days",
+                remainingTat: "9 Days (Day 23/30)",
+                sgapOpen: 5,
+                rmsOpen: 11,
+                rmsClosed: 54,
+                materialUpdate: "86% Fulfilled (Rivets & Doubler On-Dock)",
+                pcsHighlight: "Crown skin lap joint NDT cleared; starting Aft Pressure Bulkhead close-up.",
+                jcStatus: { done: 68, open: 18, progress: 14 },
+                mdrStatus: { done: 58, open: 25, progress: 17 },
+                jcOpenBySkill: { AP: 12, EA: 6, CBN: 9, STR: 8, NDT: 2 },
+                mdrOpenBySkill: { AP: 14, EA: 5, CBN: 6, STR: 12, NDT: 3 }
+            },
+            {
+                no: 4,
+                reg: "PK-GTD",
+                maintType: "A08-Check + Eng Chg",
+                customer: "Citilink",
+                lineLm: "H4 Line 07 / Dimas R.",
+                tat: "10 Days",
+                dateStart: "24 Nov 2026",
+                planRts: "03 Dec 2026",
+                reviseRts: "03 Dec 2026",
+                dateRts: "03 Dec 2026",
+                mhrsCapacity: "1,650",
+                mhrsAvailD1: "145",
+                mhrsBurnedD1: "141",
+                mhrsUtilD1: "97.2%",
+                progress: "76%",
+                phaseBarchart: "Engine Run-Up Prep",
+                remainingDaysRts: "3 Days",
+                remainingTat: "3 Days (Day 7/10)",
+                sgapOpen: 0,
+                rmsOpen: 2,
+                rmsClosed: 19,
+                materialUpdate: "100% Fulfilled (All Kits Issued)",
+                pcsHighlight: "ENG#1 QEC build-up complete; rigging & leak check scheduled Shift 2.",
+                jcStatus: { done: 75, open: 10, progress: 15 },
+                mdrStatus: { done: 70, open: 15, progress: 15 },
+                jcOpenBySkill: { AP: 5, EA: 3, CBN: 2, STR: 0, NDT: 0 },
+                mdrOpenBySkill: { AP: 7, EA: 2, CBN: 2, STR: 1, NDT: 0 }
+            },
+            {
+                no: 5,
+                reg: "PK-GNA",
+                maintType: "C01-Check + WiFi",
+                customer: "Garuda Indonesia",
+                lineLm: "H4 Line 02 / Rian K.",
+                tat: "15 Days",
+                dateStart: "21 Nov 2026",
+                planRts: "05 Dec 2026",
+                reviseRts: "05 Dec 2026",
+                dateRts: "05 Dec 2026",
+                mhrsCapacity: "2,980",
+                mhrsAvailD1: "170",
+                mhrsBurnedD1: "158",
+                mhrsUtilD1: "92.9%",
+                progress: "64%",
+                phaseBarchart: "Avionics & Cabin Wiring",
+                remainingDaysRts: "5 Days",
+                remainingTat: "5 Days (Day 10/15)",
+                sgapOpen: 2,
+                rmsOpen: 5,
+                rmsClosed: 24,
+                materialUpdate: "94% Fulfilled (Radome Seal ETA Today)",
+                pcsHighlight: "Ka-Band antenna harness routing done; PSU & sidewall panel re-install ongoing.",
+                jcStatus: { done: 62, open: 20, progress: 18 },
+                mdrStatus: { done: 55, open: 26, progress: 19 },
+                jcOpenBySkill: { AP: 7, EA: 9, CBN: 8, STR: 2, NDT: 0 },
+                mdrOpenBySkill: { AP: 8, EA: 7, CBN: 9, STR: 3, NDT: 1 }
+            },
+            {
+                no: 6,
+                reg: "PK-GLZ",
+                maintType: "C08-Check + Painting",
+                customer: "Sriwijaya Air",
+                lineLm: "H4 Line 15 / Fajar M.",
+                tat: "35 Days",
+                dateStart: "02 Nov 2026",
+                planRts: "06 Dec 2026",
+                reviseRts: "08 Dec 2026",
+                dateRts: "08 Dec 2026",
+                mhrsCapacity: "7,400",
+                mhrsAvailD1: "260",
+                mhrsBurnedD1: "242",
+                mhrsUtilD1: "93.1%",
+                progress: "79%",
+                phaseBarchart: "Final Assembly & Weigh",
+                remainingDaysRts: "8 Days",
+                remainingTat: "8 Days (Day 29/35)",
+                sgapOpen: 4,
+                rmsOpen: 8,
+                rmsClosed: 67,
+                materialUpdate: "91% Fulfilled (Cargo Liner Pending)",
+                pcsHighlight: "Flight control surface balance verified; cabin lavatory & seat install 80%.",
+                jcStatus: { done: 77, open: 11, progress: 12 },
+                mdrStatus: { done: 69, open: 17, progress: 14 },
+                jcOpenBySkill: { AP: 9, EA: 4, CBN: 10, STR: 4, NDT: 1 },
+                mdrOpenBySkill: { AP: 10, EA: 4, CBN: 8, STR: 7, NDT: 2 }
+            }
+        ];
+
+        let selectedWipIndex = 0;
+        let currentWipMode = 'summary'; // 'summary' atau 'detail'
+
+        const wipRegListEl = document.getElementById('wipRegList');
+        const wipTotalCountEl = document.getElementById('wipTotalCount');
+        const wipHeaderRegEl = document.getElementById('wipHeaderReg');
+        const wipHeaderMetaEl = document.getElementById('wipHeaderMeta');
+        const wipPaneSummaryEl = document.getElementById('wipPaneSummary');
+        const wipPaneDetailEl = document.getElementById('wipPaneDetail');
+        const btnOptionSummary = document.getElementById('btnOptionSummary');
+        const btnOptionDetail = document.getElementById('btnOptionDetail');
+
+        function renderWipSidebar() {
+            wipTotalCountEl.textContent = `${wipAircraftData.length} A/C`;
+            wipRegListEl.innerHTML = '';
+
+            wipAircraftData.forEach((ac, idx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = `wip-reg-btn ${idx === selectedWipIndex ? 'active' : ''}`;
+                btn.innerHTML = `
+                    <div class="wip-reg-top">
+                        <span>${ac.reg}</span>
+                        <span class="wip-reg-badge">${ac.progress}</span>
+                    </div>
+                    <div class="wip-reg-sub">${ac.maintType}</div>
+                `;
+                btn.addEventListener('click', () => {
+                    selectedWipIndex = idx;
+                    renderWipSidebar();
+                    renderWipContent();
+                });
+                wipRegListEl.appendChild(btn);
+            });
+        }
+
+        function switchWipOption(mode) {
+            currentWipMode = mode;
+            if (mode === 'summary') {
+                btnOptionSummary.classList.add('active');
+                btnOptionDetail.classList.remove('active');
+                wipPaneSummaryEl.classList.add('active');
+                wipPaneDetailEl.classList.remove('active');
+            } else {
+                btnOptionDetail.classList.add('active');
+                btnOptionSummary.classList.remove('active');
+                wipPaneDetailEl.classList.add('active');
+                wipPaneSummaryEl.classList.remove('active');
+            }
+        }
+
+        btnOptionSummary.addEventListener('click', () => switchWipOption('summary'));
+        btnOptionDetail.addEventListener('click', () => switchWipOption('detail'));
+
+        function renderWipContent() {
+            const ac = wipAircraftData[selectedWipIndex];
+            if (!ac) return;
+
+            wipHeaderRegEl.textContent = `${ac.reg} — ${ac.maintType}`;
+            wipHeaderMetaEl.textContent = `${ac.customer} | ${ac.lineLm} | Phase: ${ac.phaseBarchart}`;
+
+            // --- RENDER SUMMARY PANE ---
+            wipPaneSummaryEl.innerHTML = `
+                <div class="wip-summary-grid">
+                    <!-- ROW 1: CORE IDENTIFIERS & DATES -->
+                    <div class="wip-kpi-row">
+                        <div class="wip-kpi-card accent-orange">
+                            <div class="wip-kpi-title">A/C Reg</div>
+                            <div class="wip-kpi-value">${ac.reg}</div>
+                        </div>
+                        <div class="wip-kpi-card">
+                            <div class="wip-kpi-title">Maintenance Type</div>
+                            <div class="wip-kpi-value">${ac.maintType}</div>
+                        </div>
+                        <div class="wip-kpi-card">
+                            <div class="wip-kpi-title">Date Start</div>
+                            <div class="wip-kpi-value">${ac.dateStart}</div>
+                        </div>
+                        <div class="wip-kpi-card">
+                            <div class="wip-kpi-title">Plan RTS</div>
+                            <div class="wip-kpi-value">${ac.planRts}</div>
+                        </div>
+                        <div class="wip-kpi-card accent-red">
+                            <div class="wip-kpi-title">Revise RTS</div>
+                            <div class="wip-kpi-value">${ac.reviseRts}</div>
+                        </div>
+                        <div class="wip-kpi-card accent-green">
+                            <div class="wip-kpi-title">Remaining TAT</div>
+                            <div class="wip-kpi-value">${ac.remainingTat}</div>
+                        </div>
+                    </div>
+
+                    <!-- ROW 2: FASE BARCHART, RMS, MATERIAL & TODAY'S PCS HIGHLIGHT -->
+                    <div class="wip-mid-row">
+                        <div class="wip-box">
+                            <div class="wip-box-header">
+                                <span>Fase Barchart & RMS Status</span>
+                                <span style="color:#74b9ff; font-size:9px;">${ac.phaseBarchart}</span>
+                            </div>
+                            <div class="wip-rms-row">
+                                <div class="wip-rms-pill">
+                                    <span>RMS OPEN</span>
+                                    <strong style="color:#e74c3c;">${ac.rmsOpen}</strong>
+                                </div>
+                                <div class="wip-rms-pill">
+                                    <span>RMS CLOSED</span>
+                                    <strong style="color:#2ecc71;">${ac.rmsClosed}</strong>
+                                </div>
+                                <div class="wip-rms-pill">
+                                    <span>MATERIAL STATUS</span>
+                                    <strong style="color:#f39c12; font-size:9.5px;">${ac.materialUpdate}</strong>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="wip-box">
+                            <div class="wip-box-header">
+                                <span>Today's PCS Highlight</span>
+                                <span style="color:#2ecc71; font-size:9px;">Progress: ${ac.progress}</span>
+                            </div>
+                            <div class="wip-highlight-text">${ac.pcsHighlight}</div>
+                        </div>
+                    </div>
+
+                    <!-- ROW 3: JC STATUS & MDR STATUS (HORIZONTAL BAR + OPEN BY SKILL) -->
+                    <div class="wip-bottom-row">
+                        <!-- JC STATUS -->
+                        <div class="wip-box">
+                            <div>
+                                <div class="wip-box-header">
+                                    <span>JC Status (Done / Progress / Open)</span>
+                                    <span style="color:#ecf0f1;">100%</span>
+                                </div>
+                                <div class="hbar-container">
+                                    <div class="hbar-seg hbar-done" style="width:${ac.jcStatus.done}%;">Done ${ac.jcStatus.done}%</div>
+                                    <div class="hbar-seg hbar-prog" style="width:${ac.jcStatus.progress}%;">Prog ${ac.jcStatus.progress}%</div>
+                                    <div class="hbar-seg hbar-open" style="width:${ac.jcStatus.open}%;">Open ${ac.jcStatus.open}%</div>
+                                </div>
+                                <div class="hbar-legend">
+                                    <span><i class="legend-dot" style="background:#27ae60;"></i>Done: ${ac.jcStatus.done}%</span>
+                                    <span><i class="legend-dot" style="background:#f39c12;"></i>In Progress: ${ac.jcStatus.progress}%</span>
+                                    <span><i class="legend-dot" style="background:#c0392b;"></i>Open: ${ac.jcStatus.open}%</span>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="wip-box-header" style="margin-top:2px;">
+                                    <span>JC Status Open by Skill</span>
+                                    <span style="color:#ff7675;">Total: ${Object.values(ac.jcOpenBySkill).reduce((a,b)=>a+b,0)}</span>
+                                </div>
+                                <table class="skill-table">
+                                    <thead>
+                                        <tr>
+                                            <th>A/P</th>
+                                            <th>E/A</th>
+                                            <th>CABIN</th>
+                                            <th>STRUC</th>
+                                            <th>NDT</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><span class="skill-pill ${ac.jcOpenBySkill.AP === 0 ? 'zero' : ''}">${ac.jcOpenBySkill.AP}</span></td>
+                                            <td><span class="skill-pill ${ac.jcOpenBySkill.EA === 0 ? 'zero' : ''}">${ac.jcOpenBySkill.EA}</span></td>
+                                            <td><span class="skill-pill ${ac.jcOpenBySkill.CBN === 0 ? 'zero' : ''}">${ac.jcOpenBySkill.CBN}</span></td>
+                                            <td><span class="skill-pill ${ac.jcOpenBySkill.STR === 0 ? 'zero' : ''}">${ac.jcOpenBySkill.STR}</span></td>
+                                            <td><span class="skill-pill ${ac.jcOpenBySkill.NDT === 0 ? 'zero' : ''}">${ac.jcOpenBySkill.NDT}</span></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- MDR STATUS -->
+                        <div class="wip-box">
+                            <div>
+                                <div class="wip-box-header">
+                                    <span>MDR Status (Done / Progress / Open)</span>
+                                    <span style="color:#ecf0f1;">100%</span>
+                                </div>
+                                <div class="hbar-container">
+                                    <div class="hbar-seg hbar-done" style="width:${ac.mdrStatus.done}%;">Done ${ac.mdrStatus.done}%</div>
+                                    <div class="hbar-seg hbar-prog" style="width:${ac.mdrStatus.progress}%;">Prog ${ac.mdrStatus.progress}%</div>
+                                    <div class="hbar-seg hbar-open" style="width:${ac.mdrStatus.open}%;">Open ${ac.mdrStatus.open}%</div>
+                                </div>
+                                <div class="hbar-legend">
+                                    <span><i class="legend-dot" style="background:#27ae60;"></i>Done: ${ac.mdrStatus.done}%</span>
+                                    <span><i class="legend-dot" style="background:#f39c12;"></i>In Progress: ${ac.mdrStatus.progress}%</span>
+                                    <span><i class="legend-dot" style="background:#c0392b;"></i>Open: ${ac.mdrStatus.open}%</span>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="wip-box-header" style="margin-top:2px;">
+                                    <span>MDR Status Open by Skill</span>
+                                    <span style="color:#ff7675;">Total: ${Object.values(ac.mdrOpenBySkill).reduce((a,b)=>a+b,0)}</span>
+                                </div>
+                                <table class="skill-table">
+                                    <thead>
+                                        <tr>
+                                            <th>A/P</th>
+                                            <th>E/A</th>
+                                            <th>CABIN</th>
+                                            <th>STRUC</th>
+                                            <th>NDT</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><span class="skill-pill ${ac.mdrOpenBySkill.AP === 0 ? 'zero' : ''}">${ac.mdrOpenBySkill.AP}</span></td>
+                                            <td><span class="skill-pill ${ac.mdrOpenBySkill.EA === 0 ? 'zero' : ''}">${ac.mdrOpenBySkill.EA}</span></td>
+                                            <td><span class="skill-pill ${ac.mdrOpenBySkill.CBN === 0 ? 'zero' : ''}">${ac.mdrOpenBySkill.CBN}</span></td>
+                                            <td><span class="skill-pill ${ac.mdrOpenBySkill.STR === 0 ? 'zero' : ''}">${ac.mdrOpenBySkill.STR}</span></td>
+                                            <td><span class="skill-pill ${ac.mdrOpenBySkill.NDT === 0 ? 'zero' : ''}">${ac.mdrOpenBySkill.NDT}</span></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            // --- RENDER DETAIL PANE (18 KOLOM SESUAI PERMINTAAN) ---
+            wipPaneDetailEl.innerHTML = `
+                <div class="wip-detail-table-wrap">
+                    <table class="wip-table">
+                        <thead>
+                            <tr>
+                                <th style="width:2.5%;">No</th>
+                                <th style="width:7.5%;">Reg &amp; Maint Type</th>
+                                <th style="width:6%;">Customer</th>
+                                <th style="width:6.5%;">Line &amp; LM</th>
+                                <th style="width:4%;">TAT</th>
+                                <th style="width:5.2%;">Date Start</th>
+                                <th style="width:5.2%;">Plan RTS</th>
+                                <th style="width:5.2%;">Date RTS</th>
+                                <th style="width:4.8%;">MHRS Capacity</th>
+                                <th style="width:4.8%;">MHRS Avail D-1</th>
+                                <th style="width:4.8%;">MHRS Burned D-1</th>
+                                <th style="width:5.2%;">MHRS Utilization D-1</th>
+                                <th style="width:4.3%;">Progress</th>
+                                <th style="width:7%;">Phase Barchart</th>
+                                <th style="width:5%;">Remaining Days to RTS</th>
+                                <th style="width:3.8%;">SGAP Open</th>
+                                <th style="width:3.8%;">RMS Open</th>
+                                <th style="width:14.4%;">Today's PCS Highlight</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>${ac.no}</strong></td>
+                                <td><strong>${ac.reg}</strong><br><span style="color:#74b9ff;font-size:8.5px;">${ac.maintType}</span></td>
+                                <td>${ac.customer}</td>
+                                <td>${ac.lineLm}</td>
+                                <td>${ac.tat}</td>
+                                <td>${ac.dateStart}</td>
+                                <td>${ac.planRts}</td>
+                                <td style="color:#f39c12;font-weight:bold;">${ac.dateRts}</td>
+                                <td>${ac.mhrsCapacity}</td>
+                                <td>${ac.mhrsAvailD1}</td>
+                                <td>${ac.mhrsBurnedD1}</td>
+                                <td style="color:#2ecc71;font-weight:bold;">${ac.mhrsUtilD1}</td>
+                                <td style="color:#f39c12;font-weight:bold;">${ac.progress}</td>
+                                <td>${ac.phaseBarchart}</td>
+                                <td><strong>${ac.remainingDaysRts}</strong></td>
+                                <td style="color:#ff7675;font-weight:bold;">${ac.sgapOpen}</td>
+                                <td style="color:#ff7675;font-weight:bold;">${ac.rmsOpen}</td>
+                                <td class="left-align">${ac.pcsHighlight}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="wip-detail-cards">
+                        <div class="wip-mini-panel">
+                            <span class="wip-mini-label">MHRS Capacity vs Utilization D-1</span>
+                            <span class="wip-mini-val" style="color:#2ecc71;">${ac.mhrsBurnedD1} / ${ac.mhrsAvailD1} hrs (${ac.mhrsUtilD1})</span>
+                            <span style="font-size:9.5px; color:#95a5a6;">Total Project Budget: ${ac.mhrsCapacity} MHRS</span>
+                        </div>
+                        <div class="wip-mini-panel">
+                            <span class="wip-mini-label">Schedule &amp; Remaining Days to RTS</span>
+                            <span class="wip-mini-val" style="color:#f39c12;">${ac.remainingDaysRts} Remaining</span>
+                            <span style="font-size:9.5px; color:#95a5a6;">Start: ${ac.dateStart} → Date RTS: ${ac.dateRts}</span>
+                        </div>
+                        <div class="wip-mini-panel">
+                            <span class="wip-mini-label">Open Items (SGAP &amp; RMS)</span>
+                            <span class="wip-mini-val" style="color:#ff7675;">SGAP: ${ac.sgapOpen} | RMS: ${ac.rmsOpen}</span>
+                            <span style="font-size:9.5px; color:#95a5a6;">Current Phase: ${ac.phaseBarchart}</span>
+                        </div>
+                        <div class="wip-mini-panel">
+                            <span class="wip-mini-label">Overall Completion Progress</span>
+                            <span class="wip-mini-val" style="color:#74b9ff;">${ac.progress} Completed</span>
+                            <span style="font-size:9.5px; color:#95a5a6;">Line &amp; LM: ${ac.lineLm}</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        renderWipSidebar();
+        renderWipContent();
 
         // INISIALISASI SUPABASE
         const SUPABASE_URL = "https://vmhxqjaphzpmyeszvlao.supabase.co";
