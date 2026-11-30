@@ -154,8 +154,8 @@
         }
 
         .wip-sidebar {
-            width: 175px;
-            min-width: 175px;
+            width: 165px;
+            min-width: 165px;
             height: 100%;
             background-color: #ffffff;
             border: 1px solid #cbd5e1;
@@ -266,6 +266,7 @@
 
         .wip-main {
             flex: 1;
+            min-width: 0;
             height: 100%;
             background-color: #ffffff;
             border: 1px solid #cbd5e1;
@@ -292,6 +293,7 @@
             display: flex;
             align-items: center;
             gap: 8px;
+            min-width: 0;
         }
 
         .wip-selected-reg {
@@ -299,6 +301,7 @@
             font-weight: 800;
             color: #0f172a;
             letter-spacing: 0.5px;
+            white-space: nowrap;
         }
 
         .wip-selected-meta {
@@ -309,12 +312,16 @@
             padding: 2px 8px;
             border-radius: 4px;
             border: 1px solid #cbd5e1;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
         .wip-mode-switcher {
             display: flex;
             align-items: center;
             gap: 6px;
+            flex-shrink: 0;
         }
 
         .wip-option-btn {
@@ -555,6 +562,8 @@
 
         .wip-content-area {
             flex: 1;
+            width: 100%;
+            min-width: 0;
             display: flex;
             flex-direction: column;
             overflow: hidden;
@@ -949,55 +958,59 @@
             border-color: #86efac;
         }
 
-        /* --- ON GOING PROJECT TABLE STYLES --- */
-        .ogp-table-scroll-wrap {
+        /* --- ON GOING PROJECT TABLE STYLES (1 LAYAR PENUH, NO SCROLL KANAN-KIRI) --- */
+        .ogp-table-wrap {
             flex: 1;
             width: 100%;
-            overflow-x: auto;
-            overflow-y: auto;
+            min-width: 0;
+            overflow: hidden;
             border: 1px solid #cbd5e1;
             border-radius: 5px;
             background-color: #ffffff;
+            display: flex;
+            flex-direction: column;
         }
 
         .ogp-table {
             border-collapse: collapse;
-            width: max-content;
-            min-width: 100%;
-            font-size: 10px;
+            table-layout: fixed;
+            width: 100%;
+            height: 100%;
         }
 
         .ogp-table th {
             background-color: #1e293b;
             color: #ffffff;
-            font-size: 9px;
+            font-size: 7px;
             font-weight: 700;
             text-transform: uppercase;
-            padding: 7px 8px;
+            padding: 4px 1.5px;
             border: 1px solid #334155;
             text-align: center;
-            white-space: nowrap;
-            position: sticky;
-            top: 0;
-            z-index: 2;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+            line-height: 1.1;
+            vertical-align: middle;
         }
 
         .ogp-table td {
-            padding: 7px 8px;
+            padding: 5px 1.5px;
             border: 1px solid #cbd5e1;
             color: #1e293b;
             background-color: #ffffff;
+            font-size: 7.5px;
             text-align: center;
-            white-space: nowrap;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+            line-height: 1.15;
             vertical-align: middle;
         }
 
         .ogp-table td.ogp-multiline {
             white-space: pre-line;
             text-align: left;
-            min-width: 210px;
-            max-width: 300px;
-            line-height: 1.35;
+            padding: 5px 3px;
+            line-height: 1.2;
         }
 
         .ogp-overview-cards {
@@ -1454,7 +1467,7 @@
         </div>
     </div>
 
-    <!-- TAB 3: ON GOING PROJECT (TABLE PER REGISTRASI, SINKRON DENGAN WIP DASHBOARD TJ) -->
+    <!-- TAB 3: ON GOING PROJECT (TABLE PER REGISTRASI, 1 LAYAR NO SCROLL KANAN-KIRI) -->
     <div id="tab-project" class="wip-dashboard-screen">
         <!-- KIRI: LIST REGISTRASI PESAWAT (SCROLLABLE) -->
         <div class="wip-sidebar">
@@ -2728,7 +2741,7 @@
                 `;
             }).join('');
 
-            // --- RENDER SUMMARY PANE (SIMPLE & ELEGANT + MATERIAL STATUS LIST + REMAINING TAT MENCOLOK) ---
+            // --- RENDER SUMMARY PANE ---
             wipPaneSummaryEl.innerHTML = `
                 <div class="wip-summary-grid">
                     <!-- ROW 1: CORE IDENTIFIERS & DATES -->
@@ -2972,7 +2985,7 @@
             `;
         }
 
-        // --- RENDER TAB ON GOING PROJECT (TABLE PER REGISTRASI SESUAI 39 KOLOM) ---
+        // --- RENDER TAB ON GOING PROJECT (TABLE PER REGISTRASI, 1 LAYAR NO SCROLL KANAN-KIRI) ---
         function renderOnGoingProjectContent() {
             const ac = wipAircraftData[selectedWipIndex];
             if (!ac) {
@@ -2987,55 +3000,55 @@
 
             const formatCompBadge = (val) => {
                 const up = String(val || '').toUpperCase();
-                if (up === 'INSTALLED') return `<span style="color:#15803d; font-weight:800;">${escapeHtmlText(val)}</span>`;
-                if (up === 'NOT INSTALLED') return `<span style="color:#dc2626; font-weight:800;">${escapeHtmlText(val)}</span>`;
+                if (up === 'INSTALLED') return `<span style="color:#15803d; font-weight:800;">INST</span>`;
+                if (up === 'NOT INSTALLED') return `<span style="color:#dc2626; font-weight:800;">NOT</span>`;
                 return escapeHtmlText(val || '-');
             };
 
             ogpTableContainerEl.innerHTML = `
-                <div class="ogp-table-scroll-wrap">
+                <div class="ogp-table-wrap">
                     <table class="ogp-table">
                         <thead>
                             <tr>
-                                <th>No</th>
-                                <th>Line</th>
-                                <th>A/C Reg</th>
-                                <th>TAT</th>
-                                <th>Progres JC</th>
-                                <th>Progres MDR</th>
-                                <th>Progres Total</th>
-                                <th>Date Start</th>
-                                <th>Plan RTS</th>
-                                <th>Revised RTS</th>
-                                <th>Days Maintenance</th>
-                                <th>Remaining Days to RTS</th>
-                                <th>Maint</th>
-                                <th>MHRS Workscope</th>
-                                <th>Customer</th>
-                                <th>Revision</th>
-                                <th>Fase Barchart</th>
-                                <th>Next Target/Milestones</th>
-                                <th>Today's PCS Highlight</th>
-                                <th>Customer Group</th>
-                                <th>Engine #1 (LH)</th>
-                                <th>Engine #2 (RH)</th>
-                                <th>APU</th>
-                                <th>Landing Gear</th>
-                                <th>Reg &amp; Maint Type</th>
-                                <th>Line Manager</th>
-                                <th>Line &amp; LM</th>
-                                <th>MHRS Capacity</th>
-                                <th>MHRS Avail</th>
-                                <th>MHRS Burned</th>
-                                <th>MHRS Utilization</th>
-                                <th>MATERIAL COORDINATOR (PIC MATERIAL)</th>
-                                <th>% AVAIL Material [RTN]</th>
-                                <th>% NONAVAIL Material [RTN]</th>
-                                <th>% AVAIL Material [NON RTN]</th>
-                                <th>% NONAVAIL Material [NON RTN]</th>
-                                <th>ASDCS CHECK</th>
-                                <th>LINE</th>
-                                <th>Customer</th>
+                                <th style="width:1.4%;">No</th>
+                                <th style="width:2.3%;">Line</th>
+                                <th style="width:2.5%;">A/C Reg</th>
+                                <th style="width:2.0%;">TAT</th>
+                                <th style="width:2.1%;">Prog JC</th>
+                                <th style="width:2.1%;">Prog MDR</th>
+                                <th style="width:2.1%;">Prog Tot</th>
+                                <th style="width:2.6%;">Date Start</th>
+                                <th style="width:2.6%;">Plan RTS</th>
+                                <th style="width:2.6%;">Rev RTS</th>
+                                <th style="width:2.1%;">Days Maint</th>
+                                <th style="width:2.3%;">Rem Days RTS</th>
+                                <th style="width:2.8%;">Maint</th>
+                                <th style="width:2.3%;">MHRS Wkscp</th>
+                                <th style="width:2.8%;">Customer</th>
+                                <th style="width:1.8%;">Rev</th>
+                                <th style="width:3.2%;">Fase Barchart</th>
+                                <th style="width:3.4%;">Next Target / Milestones</th>
+                                <th style="width:7.2%;">Today's PCS Highlight</th>
+                                <th style="width:2.2%;">Cust Grp</th>
+                                <th style="width:2.0%;">ENG #1 (LH)</th>
+                                <th style="width:2.0%;">ENG #2 (RH)</th>
+                                <th style="width:1.9%;">APU</th>
+                                <th style="width:2.0%;">L/G</th>
+                                <th style="width:3.2%;">Reg &amp; Maint Type</th>
+                                <th style="width:2.3%;">Line Mgr</th>
+                                <th style="width:3.0%;">Line &amp; LM</th>
+                                <th style="width:2.3%;">MHRS Cap</th>
+                                <th style="width:2.1%;">MHRS Avail</th>
+                                <th style="width:2.2%;">MHRS Burn</th>
+                                <th style="width:2.2%;">MHRS Util</th>
+                                <th style="width:2.8%;">PIC Material</th>
+                                <th style="width:2.2%;">% AVAIL [RTN]</th>
+                                <th style="width:2.2%;">% NON [RTN]</th>
+                                <th style="width:2.2%;">% AVAIL [NON RTN]</th>
+                                <th style="width:2.2%;">% NON [NON RTN]</th>
+                                <th style="width:2.3%;">ASDCS Check</th>
+                                <th style="width:2.2%;">LINE</th>
+                                <th style="width:2.8%;">Customer</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -3060,11 +3073,11 @@
                                 <td>${escapeHtmlText(ac.nextTarget)}</td>
                                 <td class="ogp-multiline">${escapeHtmlText(ac.pcsHighlight)}</td>
                                 <td>${escapeHtmlText(ac.customerGroup)}</td>
-                                <td>${formatCompBadge(ac.eng1)}</td>
-                                <td>${formatCompBadge(ac.eng2)}</td>
-                                <td>${formatCompBadge(ac.apu)}</td>
-                                <td>${formatCompBadge(ac.lg)}</td>
-                                <td><strong>${escapeHtmlText(ac.reg)}</strong> - ${escapeHtmlText(ac.maintType)}</td>
+                                <td title="${escapeHtmlText(ac.eng1)}">${formatCompBadge(ac.eng1)}</td>
+                                <td title="${escapeHtmlText(ac.eng2)}">${formatCompBadge(ac.eng2)}</td>
+                                <td title="${escapeHtmlText(ac.apu)}">${formatCompBadge(ac.apu)}</td>
+                                <td title="${escapeHtmlText(ac.lg)}">${formatCompBadge(ac.lg)}</td>
+                                <td><strong>${escapeHtmlText(ac.reg)}</strong><br>${escapeHtmlText(ac.maintType)}</td>
                                 <td>${escapeHtmlText(ac.lineManager)}</td>
                                 <td>${escapeHtmlText(ac.lineLm)}</td>
                                 <td>${escapeHtmlText(ac.mhrsCapacity)}</td>
