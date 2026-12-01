@@ -3,6 +3,8 @@
 <head>
     <!-- PANGGIL LIBRARY SUPABASE RESMI VIA CDN -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <!-- PANGGIL LIBRARY SHEETJS UNTUK EXPORT & IMPORT EXCEL (.XLSX) -->
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Aircraft Parking System</title>
@@ -287,6 +289,7 @@
             margin-bottom: 6px;
             border-bottom: 1px solid #e2e8f0;
             flex-shrink: 0;
+            gap: 8px;
         }
 
         .wip-selected-info {
@@ -294,6 +297,7 @@
             align-items: center;
             gap: 8px;
             min-width: 0;
+            flex: 1;
         }
 
         .wip-selected-reg {
@@ -320,7 +324,7 @@
         .wip-mode-switcher {
             display: flex;
             align-items: center;
-            gap: 6px;
+            gap: 5px;
             flex-shrink: 0;
         }
 
@@ -329,7 +333,7 @@
             color: #475569;
             border: 1px solid #cbd5e1;
             border-radius: 4px;
-            padding: 5px 14px;
+            padding: 5px 12px;
             font-size: 11px;
             font-weight: 800;
             letter-spacing: 0.5px;
@@ -354,40 +358,47 @@
         .wip-edit-toolbar {
             display: flex;
             align-items: center;
-            gap: 6px;
-            margin-right: 6px;
-            padding-right: 8px;
+            gap: 5px;
+            margin-right: 4px;
+            padding-right: 6px;
             border-right: 1px solid #cbd5e1;
         }
 
         .wip-status-badge {
             background-color: #64748b;
             color: #ffffff;
-            padding: 4px 10px;
+            padding: 4px 9px;
             border-radius: 12px;
-            font-size: 9.5px;
+            font-size: 9px;
             font-weight: 700;
             transition: background-color 0.2s;
+            white-space: nowrap;
         }
 
         .wip-action-btn {
             border: none;
             border-radius: 4px;
-            padding: 5px 10px;
-            font-size: 10.5px;
+            padding: 5px 9px;
+            font-size: 10px;
             font-weight: 800;
             cursor: pointer;
             color: #ffffff;
             display: none;
             align-items: center;
-            gap: 4px;
+            gap: 3px;
             transition: opacity 0.15s, transform 0.1s;
+            white-space: nowrap;
         }
 
         .wip-action-btn:hover {
             opacity: 0.9;
         }
 
+        .wip-btn-export {
+            display: inline-flex;
+            background-color: #15803d;
+        }
+        .wip-btn-import { background-color: #0d9488; }
         .wip-btn-add { background-color: #2563eb; }
         .wip-btn-edit { background-color: #d97706; }
         .wip-btn-del { background-color: #dc2626; }
@@ -406,6 +417,7 @@
             justify-content: center;
             box-shadow: 0 2px 5px rgba(0,0,0,0.2);
             transition: transform 0.15s, background-color 0.2s;
+            flex-shrink: 0;
         }
 
         .wip-lock-btn:hover {
@@ -582,6 +594,101 @@
             display: flex;
         }
 
+        /* --- VERTICAL TABLE STYLES DENGAN STABILO MARKING HEAD (WIP DETAIL & ON GOING PROJECT) --- */
+        .vtable-grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+            flex: 1;
+            min-height: 0;
+            overflow: hidden;
+        }
+
+        .vtable-grid-4 {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 6px;
+            flex: 1;
+            min-height: 0;
+            overflow: hidden;
+        }
+
+        .vtable {
+            width: 100%;
+            height: 100%;
+            border-collapse: collapse;
+            table-layout: fixed;
+            background-color: #ffffff;
+            border: 1px solid #cbd5e1;
+        }
+
+        /* STABILO MARKING UNTUK SETIAP JUDUL TABLE HEAD */
+        .vtable th {
+            width: 46%;
+            background: linear-gradient(90deg, #fef08a 0%, #fef9c3 100%);
+            color: #78350f;
+            font-size: 8.8px;
+            font-weight: 800;
+            text-transform: uppercase;
+            padding: 3px 6px;
+            border: 1px solid #cbd5e1;
+            border-left: 3.5px solid #eab308;
+            text-align: left;
+            vertical-align: middle;
+            line-height: 1.15;
+            word-wrap: break-word;
+            box-shadow: inset 0 -1px 0 rgba(234, 179, 8, 0.25);
+        }
+
+        .vtable td {
+            width: 54%;
+            color: #0f172a;
+            background-color: #ffffff;
+            font-size: 9.5px;
+            font-weight: 600;
+            padding: 3px 7px;
+            border: 1px solid #cbd5e1;
+            text-align: left;
+            vertical-align: middle;
+            line-height: 1.2;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .vtable td.multiline-val {
+            white-space: pre-line;
+            font-size: 9px;
+            line-height: 1.25;
+            vertical-align: top;
+            padding-top: 4px;
+        }
+
+        /* STABILO MARKING UNTUK HEADER BOX / TABLE DI WIP SUMMARY */
+        .stabilo-header {
+            background: linear-gradient(90deg, #fef08a 0%, #fef9c3 100%) !important;
+            color: #78350f !important;
+            border-left: 3.5px solid #eab308 !important;
+            padding: 3px 6px !important;
+            border-radius: 3px;
+            box-shadow: inset 0 -1px 0 rgba(234, 179, 8, 0.25);
+        }
+
+        /* STABILO TEKS JUDUL TABLE HEAD & SECTION TITLE DI SUMMARY */
+        .stabilo-text-mark {
+            background: linear-gradient(180deg, transparent 35%, #fde047 35%, #fef08a 95%, transparent 95%);
+            color: #78350f;
+            font-weight: 900;
+            padding: 0 4px;
+            border-radius: 2px;
+            display: inline-block;
+        }
+
+        .skill-table th.stabilo-skill-th {
+            background: linear-gradient(180deg, #fef08a 0%, #fef9c3 100%);
+            color: #78350f;
+            border-bottom: 2px solid #eab308;
+        }
+
         /* DETAIL TABLE STYLES (LIGHT THEME) */
         .wip-detail-table-wrap {
             width: 100%;
@@ -593,51 +700,11 @@
             gap: 6px;
         }
 
-        .wip-table {
-            width: 100%;
-            border-collapse: collapse;
-            table-layout: fixed;
-            background-color: #ffffff;
-            border: 1px solid #cbd5e1;
-        }
-
-        .wip-table th {
-            background-color: #1e293b;
-            color: #ffffff;
-            font-size: 9px;
-            font-weight: 700;
-            text-transform: uppercase;
-            padding: 5px 3px;
-            border: 1px solid #334155;
-            text-align: center;
-            word-wrap: break-word;
-            line-height: 1.15;
-        }
-
-        .wip-table td {
-            color: #1e293b;
-            background-color: #ffffff;
-            font-size: 9.5px;
-            padding: 6px 3px;
-            border: 1px solid #cbd5e1;
-            text-align: center;
-            word-wrap: break-word;
-            line-height: 1.2;
-            vertical-align: middle;
-        }
-
-        .wip-table td.left-align {
-            text-align: left;
-            padding-left: 5px;
-            white-space: pre-line;
-        }
-
         .wip-detail-cards {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
             gap: 6px;
-            flex: 1;
-            overflow: hidden;
+            flex-shrink: 0;
         }
 
         .wip-mini-panel {
@@ -645,22 +712,26 @@
             border: 1px solid #cbd5e1;
             border-top: 3px solid #2563eb;
             border-radius: 5px;
-            padding: 7px 9px;
+            padding: 6px 8px;
             display: flex;
             flex-direction: column;
             justify-content: center;
-            gap: 4px;
+            gap: 3px;
         }
 
         .wip-mini-label {
-            font-size: 9px;
-            color: #64748b;
+            font-size: 8.5px;
+            color: #78350f;
+            background: linear-gradient(90deg, #fef08a 0%, #fef9c3 100%);
+            border-left: 3px solid #eab308;
+            padding: 2px 5px;
+            border-radius: 2px;
             text-transform: uppercase;
-            font-weight: 700;
+            font-weight: 800;
         }
 
         .wip-mini-val {
-            font-size: 13px;
+            font-size: 12px;
             font-weight: 800;
             color: #0f172a;
         }
@@ -707,6 +778,9 @@
         .wip-kpi-card.rem-tat-highlight .wip-kpi-title {
             color: #92400e;
             font-weight: 800;
+            background: transparent;
+            border-left: none;
+            padding: 0;
         }
 
         .wip-kpi-card.rem-tat-highlight .wip-kpi-value {
@@ -717,10 +791,14 @@
 
         .wip-kpi-title {
             font-size: 8.5px;
-            color: #64748b;
+            color: #78350f;
+            background: linear-gradient(90deg, #fef08a 0%, #fef9c3 100%);
+            border-left: 3px solid #eab308;
+            padding: 1.5px 5px;
+            border-radius: 2px;
             text-transform: uppercase;
-            font-weight: 700;
-            margin-bottom: 2px;
+            font-weight: 800;
+            margin-bottom: 3px;
         }
 
         .wip-kpi-value {
@@ -755,16 +833,20 @@
         .wip-box-header {
             font-size: 9.5px;
             font-weight: 800;
-            color: #1e3a8a;
+            color: #78350f;
+            background: linear-gradient(90deg, #fef08a 0%, #fef9c3 100%);
+            border: 1px solid #fde047;
+            border-left: 3.5px solid #eab308;
+            border-radius: 3px;
             text-transform: uppercase;
             letter-spacing: 0.4px;
-            border-bottom: 1px solid #f1f5f9;
-            padding-bottom: 3px;
+            padding: 3px 6px;
             margin-bottom: 4px;
             display: flex;
             justify-content: space-between;
             align-items: center;
             flex-shrink: 0;
+            box-shadow: inset 0 -1px 0 rgba(234, 179, 8, 0.25);
         }
 
         /* MATERIAL STATUS LIST (13 ITEMS COMPACT GRID) */
@@ -839,8 +921,12 @@
 
         .wip-rms-pill span {
             font-size: 8.5px;
-            color: #64748b;
-            font-weight: 700;
+            color: #78350f;
+            background: linear-gradient(90deg, #fef08a 0%, #fef9c3 100%);
+            border-left: 2.5px solid #eab308;
+            padding: 1px 5px;
+            border-radius: 2px;
+            font-weight: 800;
         }
 
         .wip-rms-pill strong {
@@ -923,11 +1009,12 @@
         }
 
         .skill-table th {
-            background-color: #f1f5f9;
-            color: #334155;
+            background: linear-gradient(180deg, #fef08a 0%, #fef9c3 100%);
+            color: #78350f;
             font-weight: 800;
             padding: 2px 4px;
             border: 1px solid #e2e8f0;
+            border-bottom: 2px solid #eab308;
             text-align: center;
             font-size: 8px;
         }
@@ -958,66 +1045,36 @@
             border-color: #86efac;
         }
 
-        /* --- ON GOING PROJECT TABLE STYLES (1 LAYAR PENUH, NO SCROLL KANAN-KIRI) --- */
-        .ogp-table-wrap {
+        /* --- ON GOING PROJECT VERTICAL TABLE WRAPPER --- */
+        .ogp-vertical-wrap {
             flex: 1;
             width: 100%;
-            min-width: 0;
-            overflow: hidden;
-            border: 1px solid #cbd5e1;
-            border-radius: 5px;
-            background-color: #ffffff;
+            height: 100%;
+            min-height: 0;
             display: flex;
             flex-direction: column;
+            gap: 6px;
+            overflow: hidden;
         }
 
-        .ogp-table {
-            border-collapse: collapse;
-            table-layout: fixed;
-            width: 100%;
-            height: 100%;
-        }
-
-        .ogp-table th {
-            background-color: #1e293b;
-            color: #ffffff;
-            font-size: 7px;
-            font-weight: 700;
-            text-transform: uppercase;
-            padding: 4px 1.5px;
-            border: 1px solid #334155;
-            text-align: center;
-            word-wrap: break-word;
-            overflow-wrap: break-word;
+        .ogp-vtable th {
+            width: 48%;
+            font-size: 8px;
+            padding: 2px 5px;
             line-height: 1.1;
-            vertical-align: middle;
         }
 
-        .ogp-table td {
-            padding: 5px 1.5px;
-            border: 1px solid #cbd5e1;
-            color: #1e293b;
-            background-color: #ffffff;
-            font-size: 7.5px;
-            text-align: center;
-            word-wrap: break-word;
-            overflow-wrap: break-word;
+        .ogp-vtable td {
+            width: 52%;
+            font-size: 8.8px;
+            padding: 2px 6px;
             line-height: 1.15;
-            vertical-align: middle;
-        }
-
-        .ogp-table td.ogp-multiline {
-            white-space: pre-line;
-            text-align: left;
-            padding: 5px 3px;
-            line-height: 1.2;
         }
 
         .ogp-overview-cards {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
             gap: 6px;
-            margin-top: 6px;
             flex-shrink: 0;
         }
 
@@ -1345,6 +1402,9 @@
         </div>
     </div>
 
+    <!-- HIDDEN FILE INPUT UNTUK IMPORT EXCEL (.XLSX) -->
+    <input type="file" id="excelImportInput" accept=".xlsx, .xls" style="display:none;">
+
     <!-- TAB 1: AIRCARAFT PARKING (KONTEN UTAMA ASLI) -->
     <div id="tab-parking" class="tab-view">
         <div class="images-container" id="imagesContainer"></div>
@@ -1446,6 +1506,8 @@
                     <!-- KONTROL MODE VIEW / EDIT (SAMA DENGAN AIRCRAFT PARKING) -->
                     <div class="wip-edit-toolbar">
                         <span class="wip-status-badge" id="wipStatusIndicator">Mode: Terkunci (Hanya Lihat)</span>
+                        <button type="button" class="wip-action-btn wip-btn-export" id="wipExportBtn" title="Export Semua Data ke Excel (.xlsx)">📤 Export Excel</button>
+                        <button type="button" class="wip-action-btn wip-btn-import" id="wipImportBtn" title="Import Data dari Excel (.xlsx)">📥 Import Excel</button>
                         <button type="button" class="wip-action-btn wip-btn-add" id="wipAddBtn" title="Tambah Data Pesawat">+ Tambah A/C</button>
                         <button type="button" class="wip-action-btn wip-btn-edit" id="wipEditBtn" title="Edit Data Pesawat Ini">✏️ Edit Data</button>
                         <button type="button" class="wip-action-btn wip-btn-del" id="wipDeleteBtn" title="Hapus Data Pesawat Ini">🗑️ Hapus</button>
@@ -1467,7 +1529,7 @@
         </div>
     </div>
 
-    <!-- TAB 3: ON GOING PROJECT (TABLE PER REGISTRASI, 1 LAYAR NO SCROLL KANAN-KIRI) -->
+    <!-- TAB 3: ON GOING PROJECT (TABLE VERTIKAL PER REGISTRASI, 1 LAYAR NO SCROLL) -->
     <div id="tab-project" class="wip-dashboard-screen">
         <!-- KIRI: LIST REGISTRASI PESAWAT (SCROLLABLE) -->
         <div class="wip-sidebar">
@@ -1478,7 +1540,7 @@
             <div class="wip-reg-list" id="ogpRegList"></div>
         </div>
 
-        <!-- KANAN: TABLE PER REGISTRASI -->
+        <!-- KANAN: TABLE VERTIKAL PER REGISTRASI -->
         <div class="wip-main">
             <div class="wip-topbar">
                 <div class="wip-selected-info">
@@ -1488,6 +1550,8 @@
                 <div class="wip-mode-switcher">
                     <div class="wip-edit-toolbar" style="border-right:none; margin-right:0; padding-right:0;">
                         <span class="wip-status-badge" id="ogpStatusIndicator">Mode: Terkunci (Hanya Lihat)</span>
+                        <button type="button" class="wip-action-btn wip-btn-export" id="ogpExportBtn" title="Export Semua Data ke Excel (.xlsx)">📤 Export Excel</button>
+                        <button type="button" class="wip-action-btn wip-btn-import" id="ogpImportBtn" title="Import Data dari Excel (.xlsx)">📥 Import Excel</button>
                         <button type="button" class="wip-action-btn wip-btn-add" id="ogpAddBtn" title="Tambah Data Pesawat">+ Tambah A/C</button>
                         <button type="button" class="wip-action-btn wip-btn-edit" id="ogpEditBtn" title="Edit Data Pesawat Ini">✏️ Edit Data</button>
                         <button type="button" class="wip-action-btn wip-btn-del" id="ogpDeleteBtn" title="Hapus Data Pesawat Ini">🗑️ Hapus</button>
@@ -2268,6 +2332,8 @@
 
         const wipLockUnlockBtn = document.getElementById('wipLockUnlockBtn');
         const wipStatusIndicator = document.getElementById('wipStatusIndicator');
+        const wipExportBtn = document.getElementById('wipExportBtn');
+        const wipImportBtn = document.getElementById('wipImportBtn');
         const wipAddBtn = document.getElementById('wipAddBtn');
         const wipEditBtn = document.getElementById('wipEditBtn');
         const wipDeleteBtn = document.getElementById('wipDeleteBtn');
@@ -2282,9 +2348,13 @@
 
         const ogpLockUnlockBtn = document.getElementById('ogpLockUnlockBtn');
         const ogpStatusIndicator = document.getElementById('ogpStatusIndicator');
+        const ogpExportBtn = document.getElementById('ogpExportBtn');
+        const ogpImportBtn = document.getElementById('ogpImportBtn');
         const ogpAddBtn = document.getElementById('ogpAddBtn');
         const ogpEditBtn = document.getElementById('ogpEditBtn');
         const ogpDeleteBtn = document.getElementById('ogpDeleteBtn');
+
+        const excelImportInput = document.getElementById('excelImportInput');
 
         // BUILD 13 MATERIAL STATUS INPUTS IN MODAL
         const wipMatFormGrid = document.getElementById('wipMatFormGrid');
@@ -2317,7 +2387,240 @@
             } catch (err) {}
         }
 
+        // --- FUNGSI EXPORT & IMPORT EXCEL (.XLSX) DENGAN SHEETJS ---
+        function exportDashboardToExcel(prefixName) {
+            if (typeof XLSX === 'undefined') {
+                alert("Library Excel (SheetJS) gagal dimuat. Periksa koneksi internet.");
+                return;
+            }
+            if (!wipAircraftData || wipAircraftData.length === 0) {
+                alert("Tidak ada data pesawat untuk di-export.");
+                return;
+            }
+
+            const rows = wipAircraftData.map((ac, idx) => {
+                const rowObj = {
+                    "No": idx + 1,
+                    "Line": ac.line,
+                    "A/C Reg": ac.reg,
+                    "Maint / Maintenance Type": ac.maintType,
+                    "Customer": ac.customer,
+                    "Customer Group": ac.customerGroup,
+                    "Line Manager": ac.lineManager,
+                    "Revision": ac.revision,
+                    "TAT": ac.tat,
+                    "Date Start": ac.dateStart,
+                    "Plan RTS": ac.planRts,
+                    "Revised RTS / Date RTS": ac.reviseRts,
+                    "Days Maintenance": ac.daysMaintenance,
+                    "Remaining Days to RTS": ac.remainingDaysRts,
+                    "Remaining TAT": ac.remainingTat,
+                    "MHRS Workscope": ac.mhrsWorkscope,
+                    "MHRS Capacity": ac.mhrsCapacity,
+                    "MHRS Avail D-1": ac.mhrsAvailD1,
+                    "MHRS Burned D-1": ac.mhrsBurnedD1,
+                    "MHRS Utilization D-1": ac.mhrsUtilD1,
+                    "Progres Total": ac.progress,
+                    "Fase Barchart": ac.phaseBarchart,
+                    "Next Target / Milestones": ac.nextTarget,
+                    "Engine #1 (LH)": ac.eng1,
+                    "Engine #2 (RH)": ac.eng2,
+                    "APU": ac.apu,
+                    "Landing Gear": ac.lg,
+                    "Material Coordinator (PIC)": ac.matCoordinator,
+                    "% AVAIL MATERIAL [RTN]": ac.availMaterialRtn,
+                    "% NONAVAIL MATERIAL [RTN]": ac.nonAvailMaterialRtn,
+                    "% AVAIL MATERIAL [NON RTN]": ac.availMaterialNonRtn,
+                    "% NONAVAIL MATERIAL [NON RTN]": ac.nonAvailMaterialNonRtn,
+                    "Material Summary Note": ac.materialUpdate,
+                    "ASDCS Check": ac.asdcsCheck,
+                    "SGAP Open": ac.sgapOpen,
+                    "RMS Open": ac.rmsOpen,
+                    "RMS Closed": ac.rmsClosed,
+                    "JC Done (%)": ac.jcStatus?.done ?? 0,
+                    "JC In Progress (%)": ac.jcStatus?.progress ?? 0,
+                    "JC Open (%)": ac.jcStatus?.open ?? 0,
+                    "MDR Done (%)": ac.mdrStatus?.done ?? 0,
+                    "MDR In Progress (%)": ac.mdrStatus?.progress ?? 0,
+                    "MDR Open (%)": ac.mdrStatus?.open ?? 0,
+                    "JC Open A/P": ac.jcOpenBySkill?.AP ?? 0,
+                    "JC Open E/A": ac.jcOpenBySkill?.EA ?? 0,
+                    "JC Open CABIN": ac.jcOpenBySkill?.CBN ?? 0,
+                    "JC Open STRUC": ac.jcOpenBySkill?.STR ?? 0,
+                    "JC Open NDT": ac.jcOpenBySkill?.NDT ?? 0,
+                    "MDR Open A/P": ac.mdrOpenBySkill?.AP ?? 0,
+                    "MDR Open E/A": ac.mdrOpenBySkill?.EA ?? 0,
+                    "MDR Open CABIN": ac.mdrOpenBySkill?.CBN ?? 0,
+                    "MDR Open STRUC": ac.mdrOpenBySkill?.STR ?? 0,
+                    "MDR Open NDT": ac.mdrOpenBySkill?.NDT ?? 0,
+                    "Today's PCS Highlight": ac.pcsHighlight
+                };
+
+                MATERIAL_STATUS_LIST.forEach(statusName => {
+                    rowObj[`Mat: ${statusName}`] = parseInt(ac.materialBreakdown?.[statusName]) || 0;
+                });
+
+                return rowObj;
+            });
+
+            const ws = XLSX.utils.json_to_sheet(rows);
+            const wb = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(wb, ws, "WIP_OnGoingProject");
+
+            const now = new Date();
+            const dateTag = `${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, '0')}${String(now.getDate()).padStart(2, '0')}`;
+            XLSX.writeFile(wb, `${prefixName}_${dateTag}.xlsx`);
+        }
+
+        function triggerExcelImport() {
+            if (!isEditAllowed) {
+                alert("Akses ditolak! Silakan buka kunci edit (login password) terlebih dahulu untuk melakukan Import Excel.");
+                return;
+            }
+            if (typeof XLSX === 'undefined') {
+                alert("Library Excel (SheetJS) gagal dimuat. Periksa koneksi internet.");
+                return;
+            }
+            excelImportInput.value = '';
+            excelImportInput.click();
+        }
+
+        excelImportInput.addEventListener('change', function(e) {
+            if (!isEditAllowed) return;
+            const file = e.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = async function(evt) {
+                try {
+                    const data = new Uint8Array(evt.target.result);
+                    const workbook = XLSX.read(data, { type: 'array' });
+                    const firstSheetName = workbook.SheetNames[0];
+                    const worksheet = workbook.Sheets[firstSheetName];
+                    const rawRows = XLSX.utils.sheet_to_json(worksheet, { defval: "" });
+
+                    if (!rawRows || rawRows.length === 0) {
+                        alert("File Excel kosong atau format tidak terbaca.");
+                        return;
+                    }
+
+                    const importedRecords = [];
+                    rawRows.forEach((r, idx) => {
+                        const regVal = String(r["A/C Reg"] || r["Reg"] || r["REG"] || "").trim().toUpperCase();
+                        if (!regVal) return;
+
+                        const lineVal = String(r["Line"] || r["LINE"] || "-").trim();
+                        const lmVal = String(r["Line Manager"] || "-").trim();
+                        const revRtsVal = String(r["Revised RTS / Date RTS"] || r["Revised RTS"] || r["Date RTS"] || "-").trim();
+
+                        const matBreakdownObj = createEmptyMaterialBreakdown();
+                        MATERIAL_STATUS_LIST.forEach(statusName => {
+                            const val = r[`Mat: ${statusName}`] ?? r[statusName] ?? 0;
+                            matBreakdownObj[statusName] = parseInt(val) || 0;
+                        });
+
+                        const rawRecord = {
+                            no: idx + 1,
+                            line: lineVal,
+                            reg: regVal,
+                            maintType: String(r["Maint / Maintenance Type"] || r["Maint"] || r["Maintenance Type"] || "-").trim(),
+                            customer: String(r["Customer"] || "-").trim(),
+                            customerGroup: String(r["Customer Group"] || "-").trim(),
+                            lineManager: lmVal,
+                            lineLm: `${lineVal} / ${lmVal}`,
+                            revision: String(r["Revision"] || "Rev.0").trim(),
+                            tat: String(r["TAT"] || "-").trim(),
+                            dateStart: String(r["Date Start"] || "-").trim(),
+                            planRts: String(r["Plan RTS"] || "-").trim(),
+                            reviseRts: revRtsVal,
+                            dateRts: revRtsVal,
+                            daysMaintenance: String(r["Days Maintenance"] || "-").trim(),
+                            remainingDaysRts: String(r["Remaining Days to RTS"] || "-").trim(),
+                            remainingTat: String(r["Remaining TAT"] || "-").trim(),
+                            mhrsWorkscope: String(r["MHRS Workscope"] || "0").trim(),
+                            mhrsCapacity: String(r["MHRS Capacity"] || "0").trim(),
+                            mhrsAvailD1: String(r["MHRS Avail D-1"] || "0").trim(),
+                            mhrsBurnedD1: String(r["MHRS Burned D-1"] || "0").trim(),
+                            mhrsUtilD1: String(r["MHRS Utilization D-1"] || "0%").trim(),
+                            progress: String(r["Progres Total"] || r["Progress"] || "0%").trim(),
+                            phaseBarchart: String(r["Fase Barchart"] || r["Phase Barchart"] || "-").trim(),
+                            nextTarget: String(r["Next Target / Milestones"] || "-").trim(),
+                            eng1: String(r["Engine #1 (LH)"] || r["ENG#1"] || "INSTALLED").trim(),
+                            eng2: String(r["Engine #2 (RH)"] || r["ENG#2"] || "INSTALLED").trim(),
+                            apu: String(r["APU"] || "INSTALLED").trim(),
+                            lg: String(r["Landing Gear"] || r["L/G"] || "INSTALLED").trim(),
+                            matCoordinator: String(r["Material Coordinator (PIC)"] || "-").trim(),
+                            availMaterialRtn: String(r["% AVAIL MATERIAL [RTN]"] || "-").trim(),
+                            nonAvailMaterialRtn: String(r["% NONAVAIL MATERIAL [RTN]"] || "-").trim(),
+                            availMaterialNonRtn: String(r["% AVAIL MATERIAL [NON RTN]"] || "-").trim(),
+                            nonAvailMaterialNonRtn: String(r["% NONAVAIL MATERIAL [NON RTN]"] || "-").trim(),
+                            materialUpdate: String(r["Material Summary Note"] || "-").trim(),
+                            asdcsCheck: String(r["ASDCS Check"] || "-").trim(),
+                            sgapOpen: parseInt(r["SGAP Open"]) || 0,
+                            rmsOpen: parseInt(r["RMS Open"]) || 0,
+                            rmsClosed: parseInt(r["RMS Closed"]) || 0,
+                            materialBreakdown: matBreakdownObj,
+                            pcsHighlight: String(r["Today's PCS Highlight"] || "-"),
+                            jcStatus: {
+                                done: parseFloat(r["JC Done (%)"] ?? r["Progres JC"]) || 0,
+                                progress: parseFloat(r["JC In Progress (%)"]) || 0,
+                                open: parseFloat(r["JC Open (%)"]) || 0
+                            },
+                            mdrStatus: {
+                                done: parseFloat(r["MDR Done (%)"] ?? r["Progres MDR"]) || 0,
+                                progress: parseFloat(r["MDR In Progress (%)"]) || 0,
+                                open: parseFloat(r["MDR Open (%)"]) || 0
+                            },
+                            jcOpenBySkill: {
+                                AP: parseInt(r["JC Open A/P"]) || 0,
+                                EA: parseInt(r["JC Open E/A"]) || 0,
+                                CBN: parseInt(r["JC Open CABIN"]) || 0,
+                                STR: parseInt(r["JC Open STRUC"]) || 0,
+                                NDT: parseInt(r["JC Open NDT"]) || 0
+                            },
+                            mdrOpenBySkill: {
+                                AP: parseInt(r["MDR Open A/P"]) || 0,
+                                EA: parseInt(r["MDR Open E/A"]) || 0,
+                                CBN: parseInt(r["MDR Open CABIN"]) || 0,
+                                STR: parseInt(r["MDR Open STRUC"]) || 0,
+                                NDT: parseInt(r["MDR Open NDT"]) || 0
+                            }
+                        };
+
+                        importedRecords.push(normalizeAircraftRecord(rawRecord, importedRecords.length));
+                    });
+
+                    if (importedRecords.length === 0) {
+                        alert("Tidak ditemukan kolom 'A/C Reg' yang valid di dalam file Excel.");
+                        return;
+                    }
+
+                    if (confirm(`Ditemukan ${importedRecords.length} data pesawat dari Excel.\nGanti dan sinkronkan seluruh data WIP Dashboard TJ & On Going Project dengan file ini?`)) {
+                        wipAircraftData = importedRecords;
+                        selectedWipIndex = 0;
+                        renderAllSyncedDashboards();
+                        syncAllLockUI();
+                        await saveWipToSupabase();
+                        alert("Import Excel berhasil! Data telah tersinkronisasi dan tersimpan ke database.");
+                    }
+                } catch (err) {
+                    console.error("Gagal import Excel:", err);
+                    alert("Terjadi kesalahan saat membaca file Excel: " + err.message);
+                }
+            };
+            reader.readAsArrayBuffer(file);
+        });
+
+        wipExportBtn.addEventListener('click', () => exportDashboardToExcel('WIP_Dashboard_TJ'));
+        ogpExportBtn.addEventListener('click', () => exportDashboardToExcel('On_Going_Project'));
+        wipImportBtn.addEventListener('click', triggerExcelImport);
+        ogpImportBtn.addEventListener('click', triggerExcelImport);
+
         function syncAllLockUI() {
+            // Export selalu aktif untuk user manapun
+            wipExportBtn.style.display = "inline-flex";
+            ogpExportBtn.style.display = "inline-flex";
+
             if (isEditAllowed) {
                 // Aircraft Parking UI
                 lockUnlockBtn.innerHTML = "🔓";
@@ -2331,6 +2634,7 @@
                 wipLockUnlockBtn.style.backgroundColor = "#16a34a";
                 wipStatusIndicator.textContent = "Mode: Normal / Edit";
                 wipStatusIndicator.style.backgroundColor = "#16a34a";
+                wipImportBtn.style.display = "inline-flex";
                 wipAddBtn.style.display = "inline-flex";
                 wipEditBtn.style.display = wipAircraftData.length > 0 ? "inline-flex" : "none";
                 wipDeleteBtn.style.display = wipAircraftData.length > 0 ? "inline-flex" : "none";
@@ -2340,6 +2644,7 @@
                 ogpLockUnlockBtn.style.backgroundColor = "#16a34a";
                 ogpStatusIndicator.textContent = "Mode: Normal / Edit";
                 ogpStatusIndicator.style.backgroundColor = "#16a34a";
+                ogpImportBtn.style.display = "inline-flex";
                 ogpAddBtn.style.display = "inline-flex";
                 ogpEditBtn.style.display = wipAircraftData.length > 0 ? "inline-flex" : "none";
                 ogpDeleteBtn.style.display = wipAircraftData.length > 0 ? "inline-flex" : "none";
@@ -2359,6 +2664,7 @@
                 wipLockUnlockBtn.style.backgroundColor = "#c0392b";
                 wipStatusIndicator.textContent = "Mode: Terkunci (Hanya Lihat)";
                 wipStatusIndicator.style.backgroundColor = "#64748b";
+                wipImportBtn.style.display = "none";
                 wipAddBtn.style.display = "none";
                 wipEditBtn.style.display = "none";
                 wipDeleteBtn.style.display = "none";
@@ -2368,6 +2674,7 @@
                 ogpLockUnlockBtn.style.backgroundColor = "#c0392b";
                 ogpStatusIndicator.textContent = "Mode: Terkunci (Hanya Lihat)";
                 ogpStatusIndicator.style.backgroundColor = "#64748b";
+                ogpImportBtn.style.display = "none";
                 ogpAddBtn.style.display = "none";
                 ogpEditBtn.style.display = "none";
                 ogpDeleteBtn.style.display = "none";
@@ -2741,33 +3048,33 @@
                 `;
             }).join('');
 
-            // --- RENDER SUMMARY PANE ---
+            // --- RENDER SUMMARY PANE (DENGAN STABILO PADA TULISAN TABLE HEAD JUDUL) ---
             wipPaneSummaryEl.innerHTML = `
                 <div class="wip-summary-grid">
                     <!-- ROW 1: CORE IDENTIFIERS & DATES -->
                     <div class="wip-kpi-row">
                         <div class="wip-kpi-card accent-orange">
-                            <div class="wip-kpi-title">A/C Reg</div>
+                            <div class="wip-kpi-title"><span class="stabilo-text-mark">A/C Reg</span></div>
                             <div class="wip-kpi-value">${ac.reg}</div>
                         </div>
                         <div class="wip-kpi-card">
-                            <div class="wip-kpi-title">Maintenance Type</div>
+                            <div class="wip-kpi-title"><span class="stabilo-text-mark">Maintenance Type</span></div>
                             <div class="wip-kpi-value">${ac.maintType}</div>
                         </div>
                         <div class="wip-kpi-card">
-                            <div class="wip-kpi-title">Date Start</div>
+                            <div class="wip-kpi-title"><span class="stabilo-text-mark">Date Start</span></div>
                             <div class="wip-kpi-value">${ac.dateStart}</div>
                         </div>
                         <div class="wip-kpi-card">
-                            <div class="wip-kpi-title">Plan RTS</div>
+                            <div class="wip-kpi-title"><span class="stabilo-text-mark">Plan RTS</span></div>
                             <div class="wip-kpi-value">${ac.planRts}</div>
                         </div>
                         <div class="wip-kpi-card accent-red">
-                            <div class="wip-kpi-title">Revise RTS</div>
+                            <div class="wip-kpi-title"><span class="stabilo-text-mark">Revise RTS</span></div>
                             <div class="wip-kpi-value">${ac.reviseRts}</div>
                         </div>
                         <div class="wip-kpi-card rem-tat-highlight">
-                            <div class="wip-kpi-title">⚡ Remaining TAT</div>
+                            <div class="wip-kpi-title"><span class="stabilo-text-mark">⚡ Remaining TAT</span></div>
                             <div class="wip-kpi-value">${ac.remainingTat}</div>
                         </div>
                     </div>
@@ -2776,7 +3083,7 @@
                     <div class="wip-mid-row">
                         <div class="wip-box">
                             <div class="wip-box-header">
-                                <span>Material Status Breakdown</span>
+                                <span class="stabilo-text-mark">Material Status Breakdown</span>
                                 <span style="color:#1e40af; font-size:9px; font-weight:800;">Total Item: ${totalMaterialItems} (${ac.materialUpdate})</span>
                             </div>
                             <div class="mat-status-grid">
@@ -2787,7 +3094,7 @@
                         <div class="wip-right-col-stack">
                             <div class="wip-box" style="flex-shrink:0;">
                                 <div class="wip-box-header">
-                                    <span>Fase Barchart &amp; RMS Status</span>
+                                    <span class="stabilo-text-mark">Fase Barchart &amp; RMS Status</span>
                                     <span style="color:#2563eb; font-size:9px; font-weight:700;">${ac.phaseBarchart}</span>
                                 </div>
                                 <div class="wip-rms-row">
@@ -2804,7 +3111,7 @@
 
                             <div class="wip-box" style="flex:1;">
                                 <div class="wip-box-header">
-                                    <span>Today's PCS Highlight</span>
+                                    <span class="stabilo-text-mark">Today's PCS Highlight</span>
                                     <span style="color:#16a34a; font-size:9px; font-weight:800;">Progress: ${ac.progress}</span>
                                 </div>
                                 <div class="wip-highlight-text">${escapeHtmlText(ac.pcsHighlight)}</div>
@@ -2818,7 +3125,7 @@
                         <div class="wip-box">
                             <div>
                                 <div class="wip-box-header">
-                                    <span>JC Status (Done / Progress / Open)</span>
+                                    <span class="stabilo-text-mark">JC Status (Done / Progress / Open)</span>
                                     <span style="color:#475569;">100%</span>
                                 </div>
                                 <div class="hbar-container">
@@ -2834,17 +3141,17 @@
                             </div>
                             <div>
                                 <div class="wip-box-header" style="margin-top:2px;">
-                                    <span>JC Status Open by Skill</span>
+                                    <span class="stabilo-text-mark">JC Status Open by Skill</span>
                                     <span style="color:#dc2626;">Total: ${Object.values(ac.jcOpenBySkill).reduce((a,b)=>a+b,0)}</span>
                                 </div>
                                 <table class="skill-table">
                                     <thead>
                                         <tr>
-                                            <th>A/P</th>
-                                            <th>E/A</th>
-                                            <th>CABIN</th>
-                                            <th>STRUC</th>
-                                            <th>NDT</th>
+                                            <th class="stabilo-skill-th"><span class="stabilo-text-mark">A/P</span></th>
+                                            <th class="stabilo-skill-th"><span class="stabilo-text-mark">E/A</span></th>
+                                            <th class="stabilo-skill-th"><span class="stabilo-text-mark">CABIN</span></th>
+                                            <th class="stabilo-skill-th"><span class="stabilo-text-mark">STRUC</span></th>
+                                            <th class="stabilo-skill-th"><span class="stabilo-text-mark">NDT</span></th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -2864,7 +3171,7 @@
                         <div class="wip-box">
                             <div>
                                 <div class="wip-box-header">
-                                    <span>MDR Status (Done / Progress / Open)</span>
+                                    <span class="stabilo-text-mark">MDR Status (Done / Progress / Open)</span>
                                     <span style="color:#475569;">100%</span>
                                 </div>
                                 <div class="hbar-container">
@@ -2880,17 +3187,17 @@
                             </div>
                             <div>
                                 <div class="wip-box-header" style="margin-top:2px;">
-                                    <span>MDR Status Open by Skill</span>
+                                    <span class="stabilo-text-mark">MDR Status Open by Skill</span>
                                     <span style="color:#dc2626;">Total: ${Object.values(ac.mdrOpenBySkill).reduce((a,b)=>a+b,0)}</span>
                                 </div>
                                 <table class="skill-table">
                                     <thead>
                                         <tr>
-                                            <th>A/P</th>
-                                            <th>E/A</th>
-                                            <th>CABIN</th>
-                                            <th>STRUC</th>
-                                            <th>NDT</th>
+                                            <th class="stabilo-skill-th"><span class="stabilo-text-mark">A/P</span></th>
+                                            <th class="stabilo-skill-th"><span class="stabilo-text-mark">E/A</span></th>
+                                            <th class="stabilo-skill-th"><span class="stabilo-text-mark">CABIN</span></th>
+                                            <th class="stabilo-skill-th"><span class="stabilo-text-mark">STRUC</span></th>
+                                            <th class="stabilo-skill-th"><span class="stabilo-text-mark">NDT</span></th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -2909,83 +3216,74 @@
                 </div>
             `;
 
-            // --- RENDER DETAIL PANE (18 KOLOM) ---
+            // --- RENDER DETAIL PANE (VERTIKAL TABLE 18 FIELD + STABILO HEAD) ---
             wipPaneDetailEl.innerHTML = `
                 <div class="wip-detail-table-wrap">
-                    <table class="wip-table">
-                        <thead>
-                            <tr>
-                                <th style="width:2.5%;">No</th>
-                                <th style="width:7.5%;">Reg &amp; Maint Type</th>
-                                <th style="width:6%;">Customer</th>
-                                <th style="width:6.5%;">Line &amp; LM</th>
-                                <th style="width:4%;">TAT</th>
-                                <th style="width:5.2%;">Date Start</th>
-                                <th style="width:5.2%;">Plan RTS</th>
-                                <th style="width:5.2%;">Date RTS</th>
-                                <th style="width:4.8%;">MHRS Capacity</th>
-                                <th style="width:4.8%;">MHRS Avail D-1</th>
-                                <th style="width:4.8%;">MHRS Burned D-1</th>
-                                <th style="width:5.2%;">MHRS Utilization D-1</th>
-                                <th style="width:4.3%;">Progress</th>
-                                <th style="width:7%;">Phase Barchart</th>
-                                <th style="width:5%;">Remaining Days to RTS</th>
-                                <th style="width:3.8%;">SGAP Open</th>
-                                <th style="width:3.8%;">RMS Open</th>
-                                <th style="width:14.4%;">Today's PCS Highlight</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td><strong>${ac.no}</strong></td>
-                                <td><strong style="color:#0f172a;">${ac.reg}</strong><br><span style="color:#2563eb;font-weight:700;font-size:8.5px;">${ac.maintType}</span></td>
-                                <td>${ac.customer}</td>
-                                <td>${ac.lineLm}</td>
-                                <td>${ac.tat}</td>
-                                <td>${ac.dateStart}</td>
-                                <td>${ac.planRts}</td>
-                                <td style="color:#b45309;font-weight:800;">${ac.dateRts}</td>
-                                <td>${ac.mhrsCapacity}</td>
-                                <td>${ac.mhrsAvailD1}</td>
-                                <td>${ac.mhrsBurnedD1}</td>
-                                <td style="color:#15803d;font-weight:800;">${ac.mhrsUtilD1}</td>
-                                <td style="color:#1d4ed8;font-weight:800;">${ac.progress}</td>
-                                <td>${ac.phaseBarchart}</td>
-                                <td><strong>${ac.remainingDaysRts}</strong></td>
-                                <td style="color:#dc2626;font-weight:800;">${ac.sgapOpen}</td>
-                                <td style="color:#dc2626;font-weight:800;">${ac.rmsOpen}</td>
-                                <td class="left-align">${escapeHtmlText(ac.pcsHighlight)}</td>
-                            </tr>
-                        </tbody>
-                    </table>
+                    <div class="vtable-grid-3">
+                        <!-- KOLOM VERTIKAL 1: IDENTITY & SCHEDULE -->
+                        <table class="vtable">
+                            <tbody>
+                                <tr><th>No</th><td><strong>${ac.no}</strong></td></tr>
+                                <tr><th>Reg &amp; Maint Type</th><td><strong style="color:#0f172a;">${escapeHtmlText(ac.reg)}</strong> — <span style="color:#2563eb;font-weight:700;">${escapeHtmlText(ac.maintType)}</span></td></tr>
+                                <tr><th>Customer</th><td>${escapeHtmlText(ac.customer)}</td></tr>
+                                <tr><th>Line &amp; LM</th><td>${escapeHtmlText(ac.lineLm)}</td></tr>
+                                <tr><th>TAT</th><td>${escapeHtmlText(ac.tat)}</td></tr>
+                                <tr><th>Date Start</th><td>${escapeHtmlText(ac.dateStart)}</td></tr>
+                            </tbody>
+                        </table>
+
+                        <!-- KOLOM VERTIKAL 2: RTS & MANHOURS -->
+                        <table class="vtable">
+                            <tbody>
+                                <tr><th>Plan RTS</th><td>${escapeHtmlText(ac.planRts)}</td></tr>
+                                <tr><th>Date RTS</th><td style="color:#b45309;font-weight:800;">${escapeHtmlText(ac.dateRts)}</td></tr>
+                                <tr><th>MHRS Capacity</th><td>${escapeHtmlText(ac.mhrsCapacity)}</td></tr>
+                                <tr><th>MHRS Avail D-1</th><td>${escapeHtmlText(ac.mhrsAvailD1)}</td></tr>
+                                <tr><th>MHRS Burned D-1</th><td>${escapeHtmlText(ac.mhrsBurnedD1)}</td></tr>
+                                <tr><th>MHRS Utilization D-1</th><td style="color:#15803d;font-weight:800;">${escapeHtmlText(ac.mhrsUtilD1)}</td></tr>
+                            </tbody>
+                        </table>
+
+                        <!-- KOLOM VERTIKAL 3: PROGRESS, OPEN ITEMS & PCS HIGHLIGHT -->
+                        <table class="vtable">
+                            <tbody>
+                                <tr><th>Progress</th><td style="color:#1d4ed8;font-weight:800;">${escapeHtmlText(ac.progress)}</td></tr>
+                                <tr><th>Phase Barchart</th><td>${escapeHtmlText(ac.phaseBarchart)}</td></tr>
+                                <tr><th>Remaining Days to RTS</th><td><strong>${escapeHtmlText(ac.remainingDaysRts)}</strong></td></tr>
+                                <tr><th>SGAP Open</th><td style="color:#dc2626;font-weight:800;">${ac.sgapOpen}</td></tr>
+                                <tr><th>RMS Open</th><td style="color:#dc2626;font-weight:800;">${ac.rmsOpen}</td></tr>
+                                <tr><th>Today's PCS Highlight</th><td class="multiline-val">${escapeHtmlText(ac.pcsHighlight)}</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
 
                     <div class="wip-detail-cards">
                         <div class="wip-mini-panel" style="border-top-color:#16a34a;">
                             <span class="wip-mini-label">MHRS Capacity vs Utilization D-1</span>
                             <span class="wip-mini-val" style="color:#15803d;">${ac.mhrsBurnedD1} / ${ac.mhrsAvailD1} hrs (${ac.mhrsUtilD1})</span>
-                            <span style="font-size:9.5px; color:#64748b;">Total Project Budget: ${ac.mhrsCapacity} MHRS</span>
+                            <span style="font-size:9px; color:#64748b;">Total Project Budget: ${ac.mhrsCapacity} MHRS</span>
                         </div>
                         <div class="wip-mini-panel" style="border-top-color:#d97706;">
                             <span class="wip-mini-label">Schedule &amp; Remaining Days to RTS</span>
                             <span class="wip-mini-val" style="color:#b45309;">${ac.remainingDaysRts} Remaining</span>
-                            <span style="font-size:9.5px; color:#64748b;">Start: ${ac.dateStart} → Date RTS: ${ac.dateRts}</span>
+                            <span style="font-size:9px; color:#64748b;">Start: ${ac.dateStart} → Date RTS: ${ac.dateRts}</span>
                         </div>
                         <div class="wip-mini-panel" style="border-top-color:#dc2626;">
                             <span class="wip-mini-label">Open Items (SGAP &amp; RMS)</span>
                             <span class="wip-mini-val" style="color:#b91c1c;">SGAP: ${ac.sgapOpen} | RMS: ${ac.rmsOpen}</span>
-                            <span style="font-size:9.5px; color:#64748b;">Current Phase: ${ac.phaseBarchart}</span>
+                            <span style="font-size:9px; color:#64748b;">Current Phase: ${ac.phaseBarchart}</span>
                         </div>
                         <div class="wip-mini-panel" style="border-top-color:#2563eb;">
                             <span class="wip-mini-label">Overall Completion Progress</span>
                             <span class="wip-mini-val" style="color:#1d4ed8;">${ac.progress} Completed</span>
-                            <span style="font-size:9.5px; color:#64748b;">Line &amp; LM: ${ac.lineLm}</span>
+                            <span style="font-size:9px; color:#64748b;">Line &amp; LM: ${ac.lineLm}</span>
                         </div>
                     </div>
                 </div>
             `;
         }
 
-        // --- RENDER TAB ON GOING PROJECT (TABLE PER REGISTRASI, 1 LAYAR NO SCROLL KANAN-KIRI) ---
+        // --- RENDER TAB ON GOING PROJECT (TABLE VERTIKAL PER REGISTRASI + STABILO HEAD) ---
         function renderOnGoingProjectContent() {
             const ac = wipAircraftData[selectedWipIndex];
             if (!ac) {
@@ -2998,125 +3296,101 @@
             ogpHeaderRegEl.textContent = `${ac.reg} — ${ac.maintType}`;
             ogpHeaderMetaEl.textContent = `${ac.customer} (${ac.customerGroup}) | ${ac.lineLm} | Next Target: ${ac.nextTarget}`;
 
-            const formatCompBadge = (val) => {
+            const formatCompStatus = (val) => {
                 const up = String(val || '').toUpperCase();
-                if (up === 'INSTALLED') return `<span style="color:#15803d; font-weight:800;">INST</span>`;
-                if (up === 'NOT INSTALLED') return `<span style="color:#dc2626; font-weight:800;">NOT</span>`;
+                if (up === 'INSTALLED') return `<span style="color:#15803d; font-weight:800;">INSTALLED</span>`;
+                if (up === 'NOT INSTALLED') return `<span style="color:#dc2626; font-weight:800;">NOT INSTALLED</span>`;
                 return escapeHtmlText(val || '-');
             };
 
             ogpTableContainerEl.innerHTML = `
-                <div class="ogp-table-wrap">
-                    <table class="ogp-table">
-                        <thead>
-                            <tr>
-                                <th style="width:1.4%;">No</th>
-                                <th style="width:2.3%;">Line</th>
-                                <th style="width:2.5%;">A/C Reg</th>
-                                <th style="width:2.0%;">TAT</th>
-                                <th style="width:2.1%;">Prog JC</th>
-                                <th style="width:2.1%;">Prog MDR</th>
-                                <th style="width:2.1%;">Prog Tot</th>
-                                <th style="width:2.6%;">Date Start</th>
-                                <th style="width:2.6%;">Plan RTS</th>
-                                <th style="width:2.6%;">Rev RTS</th>
-                                <th style="width:2.1%;">Days Maint</th>
-                                <th style="width:2.3%;">Rem Days RTS</th>
-                                <th style="width:2.8%;">Maint</th>
-                                <th style="width:2.3%;">MHRS Wkscp</th>
-                                <th style="width:2.8%;">Customer</th>
-                                <th style="width:1.8%;">Rev</th>
-                                <th style="width:3.2%;">Fase Barchart</th>
-                                <th style="width:3.4%;">Next Target / Milestones</th>
-                                <th style="width:7.2%;">Today's PCS Highlight</th>
-                                <th style="width:2.2%;">Cust Grp</th>
-                                <th style="width:2.0%;">ENG #1 (LH)</th>
-                                <th style="width:2.0%;">ENG #2 (RH)</th>
-                                <th style="width:1.9%;">APU</th>
-                                <th style="width:2.0%;">L/G</th>
-                                <th style="width:3.2%;">Reg &amp; Maint Type</th>
-                                <th style="width:2.3%;">Line Mgr</th>
-                                <th style="width:3.0%;">Line &amp; LM</th>
-                                <th style="width:2.3%;">MHRS Cap</th>
-                                <th style="width:2.1%;">MHRS Avail</th>
-                                <th style="width:2.2%;">MHRS Burn</th>
-                                <th style="width:2.2%;">MHRS Util</th>
-                                <th style="width:2.8%;">PIC Material</th>
-                                <th style="width:2.2%;">% AVAIL [RTN]</th>
-                                <th style="width:2.2%;">% NON [RTN]</th>
-                                <th style="width:2.2%;">% AVAIL [NON RTN]</th>
-                                <th style="width:2.2%;">% NON [NON RTN]</th>
-                                <th style="width:2.3%;">ASDCS Check</th>
-                                <th style="width:2.2%;">LINE</th>
-                                <th style="width:2.8%;">Customer</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td><strong>${ac.no}</strong></td>
-                                <td>${escapeHtmlText(ac.line)}</td>
-                                <td><strong style="color:#1e3a8a;">${escapeHtmlText(ac.reg)}</strong></td>
-                                <td>${escapeHtmlText(ac.tat)}</td>
-                                <td style="color:#15803d; font-weight:700;">${ac.jcStatus.done}%</td>
-                                <td style="color:#15803d; font-weight:700;">${ac.mdrStatus.done}%</td>
-                                <td style="color:#1d4ed8; font-weight:800;">${escapeHtmlText(ac.progress)}</td>
-                                <td>${escapeHtmlText(ac.dateStart)}</td>
-                                <td>${escapeHtmlText(ac.planRts)}</td>
-                                <td style="color:#b45309; font-weight:800;">${escapeHtmlText(ac.reviseRts)}</td>
-                                <td>${escapeHtmlText(ac.daysMaintenance)}</td>
-                                <td style="background:#fef9c3; color:#92400e; font-weight:800;">${escapeHtmlText(ac.remainingDaysRts)}</td>
-                                <td>${escapeHtmlText(ac.maintType)}</td>
-                                <td>${escapeHtmlText(ac.mhrsWorkscope)}</td>
-                                <td>${escapeHtmlText(ac.customer)}</td>
-                                <td>${escapeHtmlText(ac.revision)}</td>
-                                <td>${escapeHtmlText(ac.phaseBarchart)}</td>
-                                <td>${escapeHtmlText(ac.nextTarget)}</td>
-                                <td class="ogp-multiline">${escapeHtmlText(ac.pcsHighlight)}</td>
-                                <td>${escapeHtmlText(ac.customerGroup)}</td>
-                                <td title="${escapeHtmlText(ac.eng1)}">${formatCompBadge(ac.eng1)}</td>
-                                <td title="${escapeHtmlText(ac.eng2)}">${formatCompBadge(ac.eng2)}</td>
-                                <td title="${escapeHtmlText(ac.apu)}">${formatCompBadge(ac.apu)}</td>
-                                <td title="${escapeHtmlText(ac.lg)}">${formatCompBadge(ac.lg)}</td>
-                                <td><strong>${escapeHtmlText(ac.reg)}</strong><br>${escapeHtmlText(ac.maintType)}</td>
-                                <td>${escapeHtmlText(ac.lineManager)}</td>
-                                <td>${escapeHtmlText(ac.lineLm)}</td>
-                                <td>${escapeHtmlText(ac.mhrsCapacity)}</td>
-                                <td>${escapeHtmlText(ac.mhrsAvailD1)}</td>
-                                <td>${escapeHtmlText(ac.mhrsBurnedD1)}</td>
-                                <td style="color:#15803d; font-weight:800;">${escapeHtmlText(ac.mhrsUtilD1)}</td>
-                                <td>${escapeHtmlText(ac.matCoordinator)}</td>
-                                <td style="color:#15803d; font-weight:700;">${escapeHtmlText(ac.availMaterialRtn)}</td>
-                                <td style="color:#dc2626; font-weight:700;">${escapeHtmlText(ac.nonAvailMaterialRtn)}</td>
-                                <td style="color:#15803d; font-weight:700;">${escapeHtmlText(ac.availMaterialNonRtn)}</td>
-                                <td style="color:#dc2626; font-weight:700;">${escapeHtmlText(ac.nonAvailMaterialNonRtn)}</td>
-                                <td>${escapeHtmlText(ac.asdcsCheck)}</td>
-                                <td>${escapeHtmlText(ac.line)}</td>
-                                <td>${escapeHtmlText(ac.customer)}</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
+                <div class="ogp-vertical-wrap">
+                    <div class="vtable-grid-4">
+                        <!-- KOLOM VERTIKAL 1: IDENTITY & SCHEDULE -->
+                        <table class="vtable ogp-vtable">
+                            <tbody>
+                                <tr><th>No</th><td><strong>${ac.no}</strong></td></tr>
+                                <tr><th>Line</th><td>${escapeHtmlText(ac.line)}</td></tr>
+                                <tr><th>A/C Reg</th><td><strong style="color:#1e3a8a;">${escapeHtmlText(ac.reg)}</strong></td></tr>
+                                <tr><th>TAT</th><td>${escapeHtmlText(ac.tat)}</td></tr>
+                                <tr><th>Progres JC</th><td style="color:#15803d; font-weight:800;">${ac.jcStatus.done}%</td></tr>
+                                <tr><th>Progres MDR</th><td style="color:#15803d; font-weight:800;">${ac.mdrStatus.done}%</td></tr>
+                                <tr><th>Progres Total</th><td style="color:#1d4ed8; font-weight:800;">${escapeHtmlText(ac.progress)}</td></tr>
+                                <tr><th>Date Start</th><td>${escapeHtmlText(ac.dateStart)}</td></tr>
+                                <tr><th>Plan RTS</th><td>${escapeHtmlText(ac.planRts)}</td></tr>
+                                <tr><th>Revised RTS</th><td style="color:#b45309; font-weight:800;">${escapeHtmlText(ac.reviseRts)}</td></tr>
+                            </tbody>
+                        </table>
 
-                <div class="ogp-overview-cards">
-                    <div class="wip-mini-panel" style="border-top-color:#1e3a8a;">
-                        <span class="wip-mini-label">Progres (JC / MDR / Total)</span>
-                        <span class="wip-mini-val" style="color:#1e3a8a;">JC: ${ac.jcStatus.done}% | MDR: ${ac.mdrStatus.done}% | Total: ${ac.progress}</span>
-                        <span style="font-size:9.5px; color:#64748b;">ASDCS Check: ${ac.asdcsCheck} | Rev: ${ac.revision}</span>
+                        <!-- KOLOM VERTIKAL 2: MAINTENANCE & MILESTONES -->
+                        <table class="vtable ogp-vtable">
+                            <tbody>
+                                <tr><th>Days Maintenance</th><td>${escapeHtmlText(ac.daysMaintenance)}</td></tr>
+                                <tr><th>Remaining Days to RTS</th><td style="background:#fef9c3; color:#92400e; font-weight:800;">${escapeHtmlText(ac.remainingDaysRts)}</td></tr>
+                                <tr><th>Maint</th><td>${escapeHtmlText(ac.maintType)}</td></tr>
+                                <tr><th>MHRS Workscope</th><td>${escapeHtmlText(ac.mhrsWorkscope)}</td></tr>
+                                <tr><th>Customer</th><td>${escapeHtmlText(ac.customer)}</td></tr>
+                                <tr><th>Revision</th><td>${escapeHtmlText(ac.revision)}</td></tr>
+                                <tr><th>Fase Barchart</th><td>${escapeHtmlText(ac.phaseBarchart)}</td></tr>
+                                <tr><th>Next Target / Milestones</th><td>${escapeHtmlText(ac.nextTarget)}</td></tr>
+                                <tr><th>Today's PCS Highlight</th><td class="multiline-val">${escapeHtmlText(ac.pcsHighlight)}</td></tr>
+                                <tr><th>Customer Group</th><td>${escapeHtmlText(ac.customerGroup)}</td></tr>
+                            </tbody>
+                        </table>
+
+                        <!-- KOLOM VERTIKAL 3: COMPONENTS & MANHOURS -->
+                        <table class="vtable ogp-vtable">
+                            <tbody>
+                                <tr><th>Engine #1 (LH)</th><td>${formatCompStatus(ac.eng1)}</td></tr>
+                                <tr><th>Engine #2 (RH)</th><td>${formatCompStatus(ac.eng2)}</td></tr>
+                                <tr><th>APU</th><td>${formatCompStatus(ac.apu)}</td></tr>
+                                <tr><th>Landing Gear</th><td>${formatCompStatus(ac.lg)}</td></tr>
+                                <tr><th>Reg &amp; Maint Type</th><td><strong>${escapeHtmlText(ac.reg)}</strong> (${escapeHtmlText(ac.maintType)})</td></tr>
+                                <tr><th>Line Manager</th><td>${escapeHtmlText(ac.lineManager)}</td></tr>
+                                <tr><th>Line &amp; LM</th><td>${escapeHtmlText(ac.lineLm)}</td></tr>
+                                <tr><th>MHRS Capacity</th><td>${escapeHtmlText(ac.mhrsCapacity)}</td></tr>
+                                <tr><th>MHRS Avail D-1</th><td>${escapeHtmlText(ac.mhrsAvailD1)}</td></tr>
+                                <tr><th>MHRS Burned D-1</th><td>${escapeHtmlText(ac.mhrsBurnedD1)}</td></tr>
+                            </tbody>
+                        </table>
+
+                        <!-- KOLOM VERTIKAL 4: UTILIZATION, MATERIAL & ASDCS -->
+                        <table class="vtable ogp-vtable">
+                            <tbody>
+                                <tr><th>MHRS Utilization D-1</th><td style="color:#15803d; font-weight:800;">${escapeHtmlText(ac.mhrsUtilD1)}</td></tr>
+                                <tr><th>Material Coordinator (PIC)</th><td>${escapeHtmlText(ac.matCoordinator)}</td></tr>
+                                <tr><th>% AVAIL MATERIAL [RTN]</th><td style="color:#15803d; font-weight:800;">${escapeHtmlText(ac.availMaterialRtn)}</td></tr>
+                                <tr><th>% NONAVAIL MATERIAL [RTN]</th><td style="color:#dc2626; font-weight:800;">${escapeHtmlText(ac.nonAvailMaterialRtn)}</td></tr>
+                                <tr><th>% AVAIL MATERIAL [NON RTN]</th><td style="color:#15803d; font-weight:800;">${escapeHtmlText(ac.availMaterialNonRtn)}</td></tr>
+                                <tr><th>% NONAVAIL MATERIAL [NON RTN]</th><td style="color:#dc2626; font-weight:800;">${escapeHtmlText(ac.nonAvailMaterialNonRtn)}</td></tr>
+                                <tr><th>ASDCS Check</th><td>${escapeHtmlText(ac.asdcsCheck)}</td></tr>
+                                <tr><th>LINE</th><td>${escapeHtmlText(ac.line)}</td></tr>
+                                <tr><th>Customer</th><td>${escapeHtmlText(ac.customer)}</td></tr>
+                            </tbody>
+                        </table>
                     </div>
-                    <div class="wip-mini-panel" style="border-top-color:#d97706;">
-                        <span class="wip-mini-label">Remaining TAT &amp; RTS</span>
-                        <span class="wip-mini-val" style="color:#b45309;">${ac.remainingTat}</span>
-                        <span style="font-size:9.5px; color:#64748b;">Plan RTS: ${ac.planRts} → Revised: ${ac.reviseRts}</span>
-                    </div>
-                    <div class="wip-mini-panel" style="border-top-color:#16a34a;">
-                        <span class="wip-mini-label">Material Availability (RTN / NON RTN)</span>
-                        <span class="wip-mini-val" style="color:#15803d;">RTN: ${ac.availMaterialRtn} | NON-RTN: ${ac.availMaterialNonRtn}</span>
-                        <span style="font-size:9.5px; color:#64748b;">PIC Material: ${ac.matCoordinator}</span>
-                    </div>
-                    <div class="wip-mini-panel" style="border-top-color:#2563eb;">
-                        <span class="wip-mini-label">Next Target / Milestones</span>
-                        <span class="wip-mini-val" style="font-size:11.5px; color:#0f172a;">${escapeHtmlText(ac.nextTarget)}</span>
-                        <span style="font-size:9.5px; color:#64748b;">Phase: ${ac.phaseBarchart}</span>
+
+                    <div class="ogp-overview-cards">
+                        <div class="wip-mini-panel" style="border-top-color:#1e3a8a;">
+                            <span class="wip-mini-label">Progres (JC / MDR / Total)</span>
+                            <span class="wip-mini-val" style="color:#1e3a8a;">JC: ${ac.jcStatus.done}% | MDR: ${ac.mdrStatus.done}% | Total: ${ac.progress}</span>
+                            <span style="font-size:9px; color:#64748b;">ASDCS Check: ${ac.asdcsCheck} | Rev: ${ac.revision}</span>
+                        </div>
+                        <div class="wip-mini-panel" style="border-top-color:#d97706;">
+                            <span class="wip-mini-label">Remaining TAT &amp; RTS</span>
+                            <span class="wip-mini-val" style="color:#b45309;">${ac.remainingTat}</span>
+                            <span style="font-size:9px; color:#64748b;">Plan RTS: ${ac.planRts} → Revised: ${ac.reviseRts}</span>
+                        </div>
+                        <div class="wip-mini-panel" style="border-top-color:#16a34a;">
+                            <span class="wip-mini-label">Material Availability (RTN / NON RTN)</span>
+                            <span class="wip-mini-val" style="color:#15803d;">RTN: ${ac.availMaterialRtn} | NON-RTN: ${ac.availMaterialNonRtn}</span>
+                            <span style="font-size:9px; color:#64748b;">PIC Material: ${ac.matCoordinator}</span>
+                        </div>
+                        <div class="wip-mini-panel" style="border-top-color:#2563eb;">
+                            <span class="wip-mini-label">Next Target / Milestones</span>
+                            <span class="wip-mini-val" style="font-size:11px; color:#0f172a;">${escapeHtmlText(ac.nextTarget)}</span>
+                            <span style="font-size:9px; color:#64748b;">Phase: ${ac.phaseBarchart}</span>
+                        </div>
                     </div>
                 </div>
             `;
