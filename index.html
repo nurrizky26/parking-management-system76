@@ -66,8 +66,8 @@
         }
 
         .hamburger-btn:hover {
-            background-color: rgba(255, 255, 255, 0.15);
-            border-color: #f39c12;
+            background-color: rgba(147, 197, 253, 0.25);
+            border-color: #60a5fa;
         }
 
         .hamburger-btn span {
@@ -78,20 +78,21 @@
             border-radius: 2px;
         }
 
-        /* --- DROPDOWN MENU TAB --- */
+        /* --- DROPDOWN MENU TAB (HORIZONTAL & ABU-ABU + SOROTAN BIRU MUDA) --- */
         .nav-dropdown {
             display: none;
             position: absolute;
-            top: 44px;
-            right: 15px;
-            background-color: rgba(20, 25, 30, 0.96);
-            border: 1px solid #444;
+            top: 50%;
+            right: 56px;
+            transform: translateY(-50%);
+            background-color: #64748b;
+            border: 1px solid #94a3b8;
             border-radius: 6px;
-            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.7);
+            box-shadow: 0 6px 18px rgba(15, 23, 42, 0.35);
             z-index: 250;
-            min-width: 210px;
             overflow: hidden;
-            flex-direction: column;
+            flex-direction: row;
+            white-space: nowrap;
         }
 
         .nav-dropdown.open {
@@ -101,11 +102,11 @@
         .nav-tab-item {
             background: transparent;
             border: none;
-            border-bottom: 1px solid #333;
-            color: #ecf0f1;
-            padding: 11px 15px;
-            text-align: left;
-            font-size: 12px;
+            border-right: 1px solid #94a3b8;
+            color: #f8fafc;
+            padding: 7px 14px;
+            text-align: center;
+            font-size: 11px;
             font-weight: bold;
             letter-spacing: 0.5px;
             cursor: pointer;
@@ -114,17 +115,17 @@
         }
 
         .nav-tab-item:last-child {
-            border-bottom: none;
+            border-right: none;
         }
 
         .nav-tab-item:hover {
-            background-color: rgba(52, 152, 219, 0.25);
-            color: #fff;
+            background-color: #bae6fd;
+            color: #0c4a6e;
         }
 
         .nav-tab-item.active {
-            background-color: #e67e22;
-            color: #fff;
+            background-color: #7dd3fc;
+            color: #0c4a6e;
         }
 
         /* --- LAYAR KONTEN TAB --- */
@@ -213,9 +214,9 @@
         }
 
         .wip-reg-btn {
-            background-color: #f8fafc;
-            border: 1px solid #e2e8f0;
-            border-left: 3px solid #2563eb;
+            background-color: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-left: 3px solid #94a3b8;
             border-radius: 4px;
             color: #1e293b;
             padding: 6px 8px;
@@ -228,16 +229,47 @@
             flex-shrink: 0;
         }
 
-        .wip-reg-btn:hover {
-            background-color: #eff6ff;
-            border-color: #93c5fd;
+        /* WARNA KOTAK A/C REGISTRASI BERDASARKAN PLAN RTS */
+        .wip-reg-btn.rts-white {
+            background-color: #ffffff;
+            border-color: #cbd5e1;
+            border-left: 4px solid #64748b;
+        }
+        .wip-reg-btn.rts-white:hover {
+            background-color: #f8fafc;
+        }
+
+        .wip-reg-btn.rts-green {
+            background-color: #dcfce7;
+            border-color: #86efac;
+            border-left: 4px solid #16a34a;
+        }
+        .wip-reg-btn.rts-green:hover {
+            background-color: #bbf7d0;
+        }
+
+        .wip-reg-btn.rts-yellow {
+            background-color: #fef9c3;
+            border-color: #fde047;
+            border-left: 4px solid #eab308;
+        }
+        .wip-reg-btn.rts-yellow:hover {
+            background-color: #fef08a;
+        }
+
+        .wip-reg-btn.rts-red {
+            background-color: #fee2e2;
+            border-color: #fca5a5;
+            border-left: 4px solid #dc2626;
+        }
+        .wip-reg-btn.rts-red:hover {
+            background-color: #fecaca;
         }
 
         .wip-reg-btn.active {
-            background-color: #eff6ff;
             border-color: #2563eb;
-            border-left: 4px solid #d97706;
-            box-shadow: 0 2px 6px rgba(37, 99, 235, 0.12);
+            box-shadow: 0 2px 6px rgba(37, 99, 235, 0.25);
+            outline: 1.5px solid #2563eb;
         }
 
         .wip-reg-top {
@@ -251,8 +283,9 @@
 
         .wip-reg-badge {
             font-size: 9px;
-            background-color: #dbeafe;
-            color: #1d4ed8;
+            background-color: rgba(255, 255, 255, 0.85);
+            color: #1e3a8a;
+            border: 1px solid rgba(30, 58, 138, 0.2);
             font-weight: 700;
             padding: 1px 5px;
             border-radius: 3px;
@@ -260,7 +293,8 @@
 
         .wip-reg-sub {
             font-size: 9px;
-            color: #64748b;
+            color: #334155;
+            font-weight: 600;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
@@ -594,7 +628,7 @@
             display: flex;
         }
 
-        /* --- VERTICAL TABLE STYLES DENGAN STABILO MARKING HEAD (WIP DETAIL & ON GOING PROJECT) --- */
+        /* --- VERTICAL TABLE STYLES DENGAN STABILO BIRU MUDA (WIP DETAIL & ON GOING PROJECT) --- */
         .vtable-grid-3 {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -622,22 +656,22 @@
             border: 1px solid #cbd5e1;
         }
 
-        /* STABILO MARKING UNTUK SETIAP JUDUL TABLE HEAD */
+        /* STABILO BIRU MUDA UNTUK SETIAP JUDUL TABLE HEAD */
         .vtable th {
             width: 46%;
-            background: linear-gradient(90deg, #fef08a 0%, #fef9c3 100%);
-            color: #78350f;
+            background: linear-gradient(90deg, #bae6fd 0%, #e0f2fe 100%);
+            color: #0c4a6e;
             font-size: 8.8px;
             font-weight: 800;
             text-transform: uppercase;
             padding: 3px 6px;
             border: 1px solid #cbd5e1;
-            border-left: 3.5px solid #eab308;
+            border-left: 3.5px solid #0284c7;
             text-align: left;
             vertical-align: middle;
             line-height: 1.15;
             word-wrap: break-word;
-            box-shadow: inset 0 -1px 0 rgba(234, 179, 8, 0.25);
+            box-shadow: inset 0 -1px 0 rgba(2, 132, 199, 0.25);
         }
 
         .vtable td {
@@ -663,20 +697,20 @@
             padding-top: 4px;
         }
 
-        /* STABILO MARKING UNTUK HEADER BOX / TABLE DI WIP SUMMARY */
+        /* STABILO BIRU MUDA UNTUK HEADER BOX / TABLE DI WIP SUMMARY */
         .stabilo-header {
-            background: linear-gradient(90deg, #fef08a 0%, #fef9c3 100%) !important;
-            color: #78350f !important;
-            border-left: 3.5px solid #eab308 !important;
+            background: linear-gradient(90deg, #bae6fd 0%, #e0f2fe 100%) !important;
+            color: #0c4a6e !important;
+            border-left: 3.5px solid #0284c7 !important;
             padding: 3px 6px !important;
             border-radius: 3px;
-            box-shadow: inset 0 -1px 0 rgba(234, 179, 8, 0.25);
+            box-shadow: inset 0 -1px 0 rgba(2, 132, 199, 0.25);
         }
 
-        /* STABILO TEKS JUDUL TABLE HEAD & SECTION TITLE DI SUMMARY */
+        /* STABILO BIRU MUDA TEKS JUDUL TABLE HEAD & SECTION TITLE DI SUMMARY */
         .stabilo-text-mark {
-            background: linear-gradient(180deg, transparent 35%, #fde047 35%, #fef08a 95%, transparent 95%);
-            color: #78350f;
+            background: linear-gradient(180deg, transparent 35%, #7dd3fc 35%, #bae6fd 95%, transparent 95%);
+            color: #0c4a6e;
             font-weight: 900;
             padding: 0 4px;
             border-radius: 2px;
@@ -684,9 +718,9 @@
         }
 
         .skill-table th.stabilo-skill-th {
-            background: linear-gradient(180deg, #fef08a 0%, #fef9c3 100%);
-            color: #78350f;
-            border-bottom: 2px solid #eab308;
+            background: linear-gradient(180deg, #bae6fd 0%, #e0f2fe 100%);
+            color: #0c4a6e;
+            border-bottom: 2px solid #0284c7;
         }
 
         /* DETAIL TABLE STYLES (LIGHT THEME) */
@@ -721,9 +755,9 @@
 
         .wip-mini-label {
             font-size: 8.5px;
-            color: #78350f;
-            background: linear-gradient(90deg, #fef08a 0%, #fef9c3 100%);
-            border-left: 3px solid #eab308;
+            color: #0c4a6e;
+            background: linear-gradient(90deg, #bae6fd 0%, #e0f2fe 100%);
+            border-left: 3px solid #0284c7;
             padding: 2px 5px;
             border-radius: 2px;
             text-transform: uppercase;
@@ -767,16 +801,16 @@
         .wip-kpi-card.accent-orange { border-left-color: #d97706; }
         .wip-kpi-card.accent-red { border-left-color: #dc2626; }
 
-        /* HIGHLIGHT MENCOLOK UNTUK REMAINING TAT */
+        /* HIGHLIGHT BIRU MUDA UNTUK REMAINING TAT */
         .wip-kpi-card.rem-tat-highlight {
-            background: linear-gradient(135deg, #fef08a 0%, #fde047 100%);
-            border: 1.5px solid #d97706;
-            border-left: 5px solid #b45309;
-            box-shadow: 0 2px 6px rgba(217, 119, 6, 0.25);
+            background: linear-gradient(135deg, #bae6fd 0%, #7dd3fc 100%);
+            border: 1.5px solid #0284c7;
+            border-left: 5px solid #0369a1;
+            box-shadow: 0 2px 6px rgba(2, 132, 199, 0.25);
         }
 
         .wip-kpi-card.rem-tat-highlight .wip-kpi-title {
-            color: #92400e;
+            color: #0c4a6e;
             font-weight: 800;
             background: transparent;
             border-left: none;
@@ -784,16 +818,16 @@
         }
 
         .wip-kpi-card.rem-tat-highlight .wip-kpi-value {
-            color: #78350f;
+            color: #082f49;
             font-size: 12px;
             font-weight: 900;
         }
 
         .wip-kpi-title {
             font-size: 8.5px;
-            color: #78350f;
-            background: linear-gradient(90deg, #fef08a 0%, #fef9c3 100%);
-            border-left: 3px solid #eab308;
+            color: #0c4a6e;
+            background: linear-gradient(90deg, #bae6fd 0%, #e0f2fe 100%);
+            border-left: 3px solid #0284c7;
             padding: 1.5px 5px;
             border-radius: 2px;
             text-transform: uppercase;
@@ -833,10 +867,10 @@
         .wip-box-header {
             font-size: 9.5px;
             font-weight: 800;
-            color: #78350f;
-            background: linear-gradient(90deg, #fef08a 0%, #fef9c3 100%);
-            border: 1px solid #fde047;
-            border-left: 3.5px solid #eab308;
+            color: #0c4a6e;
+            background: linear-gradient(90deg, #bae6fd 0%, #e0f2fe 100%);
+            border: 1px solid #7dd3fc;
+            border-left: 3.5px solid #0284c7;
             border-radius: 3px;
             text-transform: uppercase;
             letter-spacing: 0.4px;
@@ -846,7 +880,7 @@
             justify-content: space-between;
             align-items: center;
             flex-shrink: 0;
-            box-shadow: inset 0 -1px 0 rgba(234, 179, 8, 0.25);
+            box-shadow: inset 0 -1px 0 rgba(2, 132, 199, 0.25);
         }
 
         /* MATERIAL STATUS LIST (13 ITEMS COMPACT GRID) */
@@ -921,9 +955,9 @@
 
         .wip-rms-pill span {
             font-size: 8.5px;
-            color: #78350f;
-            background: linear-gradient(90deg, #fef08a 0%, #fef9c3 100%);
-            border-left: 2.5px solid #eab308;
+            color: #0c4a6e;
+            background: linear-gradient(90deg, #bae6fd 0%, #e0f2fe 100%);
+            border-left: 2.5px solid #0284c7;
             padding: 1px 5px;
             border-radius: 2px;
             font-weight: 800;
@@ -941,7 +975,7 @@
             line-height: 1.35;
             background-color: #f8fafc;
             border: 1px solid #e2e8f0;
-            border-left: 3px solid #d97706;
+            border-left: 3px solid #0284c7;
             padding: 5px 8px;
             border-radius: 4px;
             white-space: pre-line;
@@ -1009,12 +1043,12 @@
         }
 
         .skill-table th {
-            background: linear-gradient(180deg, #fef08a 0%, #fef9c3 100%);
-            color: #78350f;
+            background: linear-gradient(180deg, #bae6fd 0%, #e0f2fe 100%);
+            color: #0c4a6e;
             font-weight: 800;
             padding: 2px 4px;
             border: 1px solid #e2e8f0;
-            border-bottom: 2px solid #eab308;
+            border-bottom: 2px solid #0284c7;
             text-align: center;
             font-size: 8px;
         }
@@ -1394,7 +1428,7 @@
             <span></span>
         </button>
 
-        <!-- MENU DROPDOWN TAB -->
+        <!-- MENU DROPDOWN TAB (HORIZONTAL) -->
         <div class="nav-dropdown" id="navDropdown">
             <button class="nav-tab-item active" data-tab="parking">AIRCARAFT PARKING</button>
             <button class="nav-tab-item" data-tab="wip">WIP DASHBOARD TJ</button>
@@ -2236,6 +2270,100 @@
             return obj;
         }
 
+        // HELPER: EKSTRAK ANGKA LINE UNTUK PENGURUTAN BERDASARKAN HANDLE BY LINE BERAPA
+        function extractLineSortKey(lineStr) {
+            const str = String(lineStr || '').trim().toUpperCase();
+            if (!str || str === '-') return { hangar: 999999, line: 999999, raw: str };
+            const nums = str.match(/\d+/g);
+            if (nums && nums.length >= 2) {
+                return { hangar: parseInt(nums[0], 10), line: parseInt(nums[1], 10), raw: str };
+            } else if (nums && nums.length === 1) {
+                return { hangar: 0, line: parseInt(nums[0], 10), raw: str };
+            }
+            return { hangar: 999999, line: 999999, raw: str };
+        }
+
+        function sortAircraftByLine(dataList) {
+            dataList.sort((a, b) => {
+                const ka = extractLineSortKey(a.line);
+                const kb = extractLineSortKey(b.line);
+                if (ka.hangar !== kb.hangar) return ka.hangar - kb.hangar;
+                if (ka.line !== kb.line) return ka.line - kb.line;
+                return ka.raw.localeCompare(kb.raw);
+            });
+            dataList.forEach((item, idx) => { item.no = idx + 1; });
+        }
+
+        // HELPER: PARSE TANGGAL PLAN RTS & TENTUKAN CLASS WARNA KOTAK REGISTRASI
+        function parseFlexibleDate(dateStr) {
+            if (!dateStr) return null;
+            const s = String(dateStr).trim();
+            if (!s || s === '-') return null;
+
+            const monthMap = {
+                jan: 0, january: 0, januari: 0,
+                feb: 1, february: 1, februari: 1,
+                mar: 2, march: 2, maret: 2,
+                apr: 3, april: 3,
+                may: 4, mei: 4,
+                jun: 5, june: 5, juni: 5,
+                jul: 6, july: 6, juli: 6,
+                aug: 7, august: 7, agustus: 7, agu: 7,
+                sep: 8, sept: 8, september: 8,
+                oct: 9, october: 9, okt: 9, oktober: 9,
+                nov: 10, november: 10,
+                dec: 11, december: 11, des: 11, desember: 11
+            };
+
+            // Format: DD MMM YYYY atau DD-MMM-YYYY atau DD/MMM/YYYY
+            const dmyText = s.match(/^(\d{1,2})[\s\-\/\.]+([A-Za-z]+)[\s\-\/\.]+(\d{2,4})$/);
+            if (dmyText) {
+                const day = parseInt(dmyText[1], 10);
+                const mKey = dmyText[2].toLowerCase();
+                let year = parseInt(dmyText[3], 10);
+                if (year < 100) year += 2000;
+                if (monthMap.hasOwnProperty(mKey)) {
+                    return new Date(year, monthMap[mKey], day);
+                }
+            }
+
+            // Format: YYYY-MM-DD atau YYYY/MM/DD
+            const ymdNum = s.match(/^(\d{4})[\-\/](\d{1,2})[\-\/](\d{1,2})$/);
+            if (ymdNum) {
+                return new Date(parseInt(ymdNum[1], 10), parseInt(ymdNum[2], 10) - 1, parseInt(ymdNum[3], 10));
+            }
+
+            // Format: DD/MM/YYYY atau DD-MM-YYYY
+            const dmyNum = s.match(/^(\d{1,2})[\-\/](\d{1,2})[\-\/](\d{4})$/);
+            if (dmyNum) {
+                return new Date(parseInt(dmyNum[3], 10), parseInt(dmyNum[2], 10) - 1, parseInt(dmyNum[1], 10));
+            }
+
+            const parsed = new Date(s);
+            return isNaN(parsed.getTime()) ? null : parsed;
+        }
+
+        function getPlanRtsColorClass(planRtsStr) {
+            const targetDate = parseFlexibleDate(planRtsStr);
+            if (!targetDate) return 'rts-white';
+
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+            targetDate.setHours(0, 0, 0, 0);
+
+            const diffDays = Math.ceil((targetDate.getTime() - today.getTime()) / (1000 * 60 * 60 * 24));
+
+            if (diffDays > 60) {
+                return 'rts-white';  // Di atas 2 bulan -> Putih
+            } else if (diffDays > 14) {
+                return 'rts-green';  // Jangka 1 bulan (15 - 60 hari) -> Hijau
+            } else if (diffDays > 7) {
+                return 'rts-yellow'; // Jangka 2 minggu (8 - 14 hari) -> Kuning
+            } else {
+                return 'rts-red';    // Jangka 1 minggu (<= 7 hari) -> Merah
+            }
+        }
+
         function normalizeAircraftRecord(ac, idx) {
             const breakdown = createEmptyMaterialBreakdown();
             if (ac.materialBreakdown && typeof ac.materialBreakdown === 'object') {
@@ -2316,6 +2444,7 @@
         }
 
         let wipAircraftData = defaultWipAircraftData.map((item, idx) => normalizeAircraftRecord(item, idx));
+        sortAircraftByLine(wipAircraftData);
         let selectedWipIndex = 0;
         let currentWipMode = 'summary'; // 'summary' atau 'detail'
         let wipModalMode = 'edit'; // 'edit' atau 'add'
@@ -2381,6 +2510,7 @@
                 const { data } = await supabaseClient.from('parking_state').select('layout_data').eq('id', 2).maybeSingle();
                 if (data && Array.isArray(data.layout_data) && data.layout_data.length > 0) {
                     wipAircraftData = data.layout_data.map((item, idx) => normalizeAircraftRecord(item, idx));
+                    sortAircraftByLine(wipAircraftData);
                     if (selectedWipIndex >= wipAircraftData.length) selectedWipIndex = 0;
                     renderAllSyncedDashboards();
                 }
@@ -2398,9 +2528,8 @@
                 return;
             }
 
-            const rows = wipAircraftData.map((ac, idx) => {
+            const rows = wipAircraftData.map((ac) => {
                 const rowObj = {
-                    "No": idx + 1,
                     "Line": ac.line,
                     "A/C Reg": ac.reg,
                     "Maint / Maintenance Type": ac.maintType,
@@ -2596,6 +2725,7 @@
                     }
 
                     if (confirm(`Ditemukan ${importedRecords.length} data pesawat dari Excel.\nGanti dan sinkronkan seluruh data WIP Dashboard TJ & On Going Project dengan file ini?`)) {
+                        sortAircraftByLine(importedRecords);
                         wipAircraftData = importedRecords;
                         selectedWipIndex = 0;
                         renderAllSyncedDashboards();
@@ -2856,7 +2986,7 @@
             const target = wipAircraftData[selectedWipIndex];
             if (confirm(`Hapus data untuk pesawat ${target.reg}? (Akan terhapus di WIP Dashboard TJ & On Going Project)`)) {
                 wipAircraftData.splice(selectedWipIndex, 1);
-                wipAircraftData.forEach((item, i) => item.no = i + 1);
+                sortAircraftByLine(wipAircraftData);
                 if (selectedWipIndex >= wipAircraftData.length) {
                     selectedWipIndex = Math.max(0, wipAircraftData.length - 1);
                 }
@@ -2967,8 +3097,11 @@
                 wipAircraftData[selectedWipIndex] = entryObj;
             } else {
                 wipAircraftData.push(entryObj);
-                selectedWipIndex = wipAircraftData.length - 1;
             }
+
+            sortAircraftByLine(wipAircraftData);
+            const newIdx = wipAircraftData.indexOf(entryObj);
+            selectedWipIndex = newIdx >= 0 ? newIdx : 0;
 
             wipModalOverlay.style.display = 'none';
             renderAllSyncedDashboards();
@@ -2983,13 +3116,14 @@
             wipAircraftData.forEach((ac, idx) => {
                 const btn = document.createElement('button');
                 btn.type = 'button';
-                btn.className = `wip-reg-btn ${idx === selectedWipIndex ? 'active' : ''}`;
+                const rtsColorClass = getPlanRtsColorClass(ac.planRts);
+                btn.className = `wip-reg-btn ${rtsColorClass} ${idx === selectedWipIndex ? 'active' : ''}`;
                 btn.innerHTML = `
                     <div class="wip-reg-top">
                         <span>${ac.reg}</span>
-                        <span class="wip-reg-badge">${ac.progress}</span>
+                        <span class="wip-reg-badge">${ac.line}</span>
                     </div>
-                    <div class="wip-reg-sub">${ac.maintType}</div>
+                    <div class="wip-reg-sub">${ac.maintType} • RTS: ${ac.planRts}</div>
                 `;
                 btn.addEventListener('click', () => {
                     selectedWipIndex = idx;
@@ -3048,7 +3182,7 @@
                 `;
             }).join('');
 
-            // --- RENDER SUMMARY PANE (DENGAN STABILO PADA TULISAN TABLE HEAD JUDUL) ---
+            // --- RENDER SUMMARY PANE (DENGAN STABILO BIRU MUDA PADA TULISAN TABLE HEAD JUDUL) ---
             wipPaneSummaryEl.innerHTML = `
                 <div class="wip-summary-grid">
                     <!-- ROW 1: CORE IDENTIFIERS & DATES -->
@@ -3216,38 +3350,37 @@
                 </div>
             `;
 
-            // --- RENDER DETAIL PANE (VERTIKAL TABLE 18 FIELD + STABILO HEAD) ---
+            // --- RENDER DETAIL PANE (VERTIKAL TABLE TANPA NO + STABILO BIRU MUDA) ---
             wipPaneDetailEl.innerHTML = `
                 <div class="wip-detail-table-wrap">
                     <div class="vtable-grid-3">
                         <!-- KOLOM VERTIKAL 1: IDENTITY & SCHEDULE -->
                         <table class="vtable">
                             <tbody>
-                                <tr><th>No</th><td><strong>${ac.no}</strong></td></tr>
                                 <tr><th>Reg &amp; Maint Type</th><td><strong style="color:#0f172a;">${escapeHtmlText(ac.reg)}</strong> — <span style="color:#2563eb;font-weight:700;">${escapeHtmlText(ac.maintType)}</span></td></tr>
                                 <tr><th>Customer</th><td>${escapeHtmlText(ac.customer)}</td></tr>
                                 <tr><th>Line &amp; LM</th><td>${escapeHtmlText(ac.lineLm)}</td></tr>
                                 <tr><th>TAT</th><td>${escapeHtmlText(ac.tat)}</td></tr>
                                 <tr><th>Date Start</th><td>${escapeHtmlText(ac.dateStart)}</td></tr>
+                                <tr><th>Plan RTS</th><td>${escapeHtmlText(ac.planRts)}</td></tr>
                             </tbody>
                         </table>
 
                         <!-- KOLOM VERTIKAL 2: RTS & MANHOURS -->
                         <table class="vtable">
                             <tbody>
-                                <tr><th>Plan RTS</th><td>${escapeHtmlText(ac.planRts)}</td></tr>
-                                <tr><th>Date RTS</th><td style="color:#b45309;font-weight:800;">${escapeHtmlText(ac.dateRts)}</td></tr>
+                                <tr><th>Date RTS</th><td style="color:#0369a1;font-weight:800;">${escapeHtmlText(ac.dateRts)}</td></tr>
                                 <tr><th>MHRS Capacity</th><td>${escapeHtmlText(ac.mhrsCapacity)}</td></tr>
                                 <tr><th>MHRS Avail D-1</th><td>${escapeHtmlText(ac.mhrsAvailD1)}</td></tr>
                                 <tr><th>MHRS Burned D-1</th><td>${escapeHtmlText(ac.mhrsBurnedD1)}</td></tr>
                                 <tr><th>MHRS Utilization D-1</th><td style="color:#15803d;font-weight:800;">${escapeHtmlText(ac.mhrsUtilD1)}</td></tr>
+                                <tr><th>Progress</th><td style="color:#1d4ed8;font-weight:800;">${escapeHtmlText(ac.progress)}</td></tr>
                             </tbody>
                         </table>
 
-                        <!-- KOLOM VERTIKAL 3: PROGRESS, OPEN ITEMS & PCS HIGHLIGHT -->
+                        <!-- KOLOM VERTIKAL 3: PHASE, OPEN ITEMS & PCS HIGHLIGHT -->
                         <table class="vtable">
                             <tbody>
-                                <tr><th>Progress</th><td style="color:#1d4ed8;font-weight:800;">${escapeHtmlText(ac.progress)}</td></tr>
                                 <tr><th>Phase Barchart</th><td>${escapeHtmlText(ac.phaseBarchart)}</td></tr>
                                 <tr><th>Remaining Days to RTS</th><td><strong>${escapeHtmlText(ac.remainingDaysRts)}</strong></td></tr>
                                 <tr><th>SGAP Open</th><td style="color:#dc2626;font-weight:800;">${ac.sgapOpen}</td></tr>
@@ -3263,9 +3396,9 @@
                             <span class="wip-mini-val" style="color:#15803d;">${ac.mhrsBurnedD1} / ${ac.mhrsAvailD1} hrs (${ac.mhrsUtilD1})</span>
                             <span style="font-size:9px; color:#64748b;">Total Project Budget: ${ac.mhrsCapacity} MHRS</span>
                         </div>
-                        <div class="wip-mini-panel" style="border-top-color:#d97706;">
+                        <div class="wip-mini-panel" style="border-top-color:#0284c7;">
                             <span class="wip-mini-label">Schedule &amp; Remaining Days to RTS</span>
-                            <span class="wip-mini-val" style="color:#b45309;">${ac.remainingDaysRts} Remaining</span>
+                            <span class="wip-mini-val" style="color:#0369a1;">${ac.remainingDaysRts} Remaining</span>
                             <span style="font-size:9px; color:#64748b;">Start: ${ac.dateStart} → Date RTS: ${ac.dateRts}</span>
                         </div>
                         <div class="wip-mini-panel" style="border-top-color:#dc2626;">
@@ -3283,7 +3416,7 @@
             `;
         }
 
-        // --- RENDER TAB ON GOING PROJECT (TABLE VERTIKAL PER REGISTRASI + STABILO HEAD) ---
+        // --- RENDER TAB ON GOING PROJECT (TABLE VERTIKAL PER REGISTRASI TANPA NO + STABILO BIRU MUDA) ---
         function renderOnGoingProjectContent() {
             const ac = wipAircraftData[selectedWipIndex];
             if (!ac) {
@@ -3306,10 +3439,9 @@
             ogpTableContainerEl.innerHTML = `
                 <div class="ogp-vertical-wrap">
                     <div class="vtable-grid-4">
-                        <!-- KOLOM VERTIKAL 1: IDENTITY & SCHEDULE -->
+                        <!-- KOLOM VERTIKAL 1: IDENTITY & SCHEDULE (TANPA NO) -->
                         <table class="vtable ogp-vtable">
                             <tbody>
-                                <tr><th>No</th><td><strong>${ac.no}</strong></td></tr>
                                 <tr><th>Line</th><td>${escapeHtmlText(ac.line)}</td></tr>
                                 <tr><th>A/C Reg</th><td><strong style="color:#1e3a8a;">${escapeHtmlText(ac.reg)}</strong></td></tr>
                                 <tr><th>TAT</th><td>${escapeHtmlText(ac.tat)}</td></tr>
@@ -3318,7 +3450,7 @@
                                 <tr><th>Progres Total</th><td style="color:#1d4ed8; font-weight:800;">${escapeHtmlText(ac.progress)}</td></tr>
                                 <tr><th>Date Start</th><td>${escapeHtmlText(ac.dateStart)}</td></tr>
                                 <tr><th>Plan RTS</th><td>${escapeHtmlText(ac.planRts)}</td></tr>
-                                <tr><th>Revised RTS</th><td style="color:#b45309; font-weight:800;">${escapeHtmlText(ac.reviseRts)}</td></tr>
+                                <tr><th>Revised RTS</th><td style="color:#0369a1; font-weight:800;">${escapeHtmlText(ac.reviseRts)}</td></tr>
                             </tbody>
                         </table>
 
@@ -3326,7 +3458,7 @@
                         <table class="vtable ogp-vtable">
                             <tbody>
                                 <tr><th>Days Maintenance</th><td>${escapeHtmlText(ac.daysMaintenance)}</td></tr>
-                                <tr><th>Remaining Days to RTS</th><td style="background:#fef9c3; color:#92400e; font-weight:800;">${escapeHtmlText(ac.remainingDaysRts)}</td></tr>
+                                <tr><th>Remaining Days to RTS</th><td style="background:#e0f2fe; color:#0c4a6e; font-weight:800;">${escapeHtmlText(ac.remainingDaysRts)}</td></tr>
                                 <tr><th>Maint</th><td>${escapeHtmlText(ac.maintType)}</td></tr>
                                 <tr><th>MHRS Workscope</th><td>${escapeHtmlText(ac.mhrsWorkscope)}</td></tr>
                                 <tr><th>Customer</th><td>${escapeHtmlText(ac.customer)}</td></tr>
@@ -3376,9 +3508,9 @@
                             <span class="wip-mini-val" style="color:#1e3a8a;">JC: ${ac.jcStatus.done}% | MDR: ${ac.mdrStatus.done}% | Total: ${ac.progress}</span>
                             <span style="font-size:9px; color:#64748b;">ASDCS Check: ${ac.asdcsCheck} | Rev: ${ac.revision}</span>
                         </div>
-                        <div class="wip-mini-panel" style="border-top-color:#d97706;">
+                        <div class="wip-mini-panel" style="border-top-color:#0284c7;">
                             <span class="wip-mini-label">Remaining TAT &amp; RTS</span>
-                            <span class="wip-mini-val" style="color:#b45309;">${ac.remainingTat}</span>
+                            <span class="wip-mini-val" style="color:#0369a1;">${ac.remainingTat}</span>
                             <span style="font-size:9px; color:#64748b;">Plan RTS: ${ac.planRts} → Revised: ${ac.reviseRts}</span>
                         </div>
                         <div class="wip-mini-panel" style="border-top-color:#16a34a;">
