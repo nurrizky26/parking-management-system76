@@ -137,7 +137,7 @@
             left: 0;
         }
 
-        /* --- WIP DASHBOARD TJ & ON GOING PROJECT (LIGHT WHITE ELEGANT THEME, SINGLE SCREEN) --- */
+        /* --- WIP DASHBOARD TJ, ON GOING PROJECT & PROJECT PREPARATION (LIGHT WHITE ELEGANT THEME, SINGLE SCREEN) --- */
         .wip-dashboard-screen {
             display: none;
             width: 100vw;
@@ -157,8 +157,8 @@
         }
 
         .wip-sidebar {
-            width: 165px;
-            min-width: 165px;
+            width: 175px;
+            min-width: 175px;
             height: 100%;
             background-color: #ffffff;
             border: 1px solid #cbd5e1;
@@ -172,11 +172,11 @@
         }
 
         .wip-sidebar-title {
-            font-size: 11px;
+            font-size: 10.5px;
             font-weight: 800;
             color: #0f172a;
             text-transform: uppercase;
-            letter-spacing: 0.6px;
+            letter-spacing: 0.4px;
             padding-bottom: 6px;
             margin-bottom: 6px;
             border-bottom: 1px solid #e2e8f0;
@@ -184,6 +184,7 @@
             justify-content: space-between;
             align-items: center;
             flex-shrink: 0;
+            gap: 4px;
         }
 
         .wip-reg-list {
@@ -334,12 +335,19 @@
             flex: 1;
         }
 
+        /* JUDUL A/C REGISTRASI DI ATAS DIBERI BOLD & WARNA BACKGROUND AGAR TERLIHAT JELAS */
         .wip-selected-reg {
-            font-size: 14px;
-            font-weight: 800;
-            color: #0f172a;
+            font-size: 13px;
+            font-weight: 900;
+            color: #0c4a6e;
+            background: linear-gradient(90deg, #bae6fd 0%, #e0f2fe 100%);
+            border: 1px solid #7dd3fc;
+            border-left: 4px solid #0284c7;
+            padding: 3px 10px;
+            border-radius: 4px;
             letter-spacing: 0.5px;
             white-space: nowrap;
+            box-shadow: 0 1px 2px rgba(2, 132, 199, 0.15);
         }
 
         .wip-selected-meta {
@@ -347,7 +355,7 @@
             color: #475569;
             font-weight: 600;
             background-color: #f1f5f9;
-            padding: 2px 8px;
+            padding: 3px 8px;
             border-radius: 4px;
             border: 1px solid #cbd5e1;
             white-space: nowrap;
@@ -358,7 +366,7 @@
         .wip-mode-switcher {
             display: flex;
             align-items: center;
-            gap: 5px;
+            gap: 6px;
             flex-shrink: 0;
         }
 
@@ -388,14 +396,13 @@
             box-shadow: 0 1px 3px rgba(30, 58, 138, 0.25);
         }
 
-        /* --- KONTROL MODE VIEW / EDIT DI WIP DASHBOARD TJ & ON GOING PROJECT --- */
+        /* --- KONTROL MODE VIEW / EDIT DI KANAN --- */
         .wip-edit-toolbar {
             display: flex;
             align-items: center;
             gap: 5px;
-            margin-right: 4px;
-            padding-right: 6px;
-            border-right: 1px solid #cbd5e1;
+            padding-left: 6px;
+            border-left: 1px solid #cbd5e1;
         }
 
         .wip-status-badge {
@@ -628,16 +635,7 @@
             display: flex;
         }
 
-        /* --- VERTICAL TABLE STYLES DENGAN STABILO BIRU MUDA (WIP DETAIL & ON GOING PROJECT) --- */
-        .vtable-grid-3 {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 6px;
-            flex: 1;
-            min-height: 0;
-            overflow: hidden;
-        }
-
+        /* --- VERTICAL TABLE STYLES DENGAN STABILO BIRU MUDA (ON GOING PROJECT) --- */
         .vtable-grid-4 {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
@@ -697,14 +695,55 @@
             padding-top: 4px;
         }
 
-        /* STABILO BIRU MUDA UNTUK HEADER BOX / TABLE DI WIP SUMMARY */
-        .stabilo-header {
-            background: linear-gradient(90deg, #bae6fd 0%, #e0f2fe 100%) !important;
-            color: #0c4a6e !important;
-            border-left: 3.5px solid #0284c7 !important;
-            padding: 3px 6px !important;
-            border-radius: 3px;
-            box-shadow: inset 0 -1px 0 rgba(2, 132, 199, 0.25);
+        /* --- HORIZONTAL TABLE STYLES UNTUK PROJECT PREPARATION --- */
+        .prep-table-wrap {
+            flex: 1;
+            width: 100%;
+            overflow: auto;
+            border: 1px solid #cbd5e1;
+            border-radius: 5px;
+            background-color: #ffffff;
+        }
+
+        .htable-prep {
+            width: 100%;
+            border-collapse: collapse;
+            table-layout: auto;
+            background-color: #ffffff;
+        }
+
+        .htable-prep thead th {
+            position: sticky;
+            top: 0;
+            z-index: 5;
+            background: linear-gradient(180deg, #bae6fd 0%, #e0f2fe 100%);
+            color: #0c4a6e;
+            font-size: 10px;
+            font-weight: 800;
+            text-transform: uppercase;
+            padding: 8px 10px;
+            border: 1px solid #cbd5e1;
+            border-bottom: 2px solid #0284c7;
+            text-align: left;
+            white-space: nowrap;
+        }
+
+        .htable-prep tbody td {
+            font-size: 10.5px;
+            font-weight: 600;
+            color: #0f172a;
+            padding: 7px 10px;
+            border: 1px solid #e2e8f0;
+            vertical-align: middle;
+            line-height: 1.3;
+        }
+
+        .htable-prep tbody tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+
+        .htable-prep tbody tr:hover {
+            background-color: #eff6ff;
         }
 
         /* STABILO BIRU MUDA TEKS JUDUL TABLE HEAD & SECTION TITLE DI SUMMARY */
@@ -721,24 +760,6 @@
             background: linear-gradient(180deg, #bae6fd 0%, #e0f2fe 100%);
             color: #0c4a6e;
             border-bottom: 2px solid #0284c7;
-        }
-
-        /* DETAIL TABLE STYLES (LIGHT THEME) */
-        .wip-detail-table-wrap {
-            width: 100%;
-            height: 100%;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            overflow: hidden;
-            gap: 6px;
-        }
-
-        .wip-detail-cards {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 6px;
-            flex-shrink: 0;
         }
 
         .wip-mini-panel {
@@ -801,24 +822,75 @@
         .wip-kpi-card.accent-orange { border-left-color: #d97706; }
         .wip-kpi-card.accent-red { border-left-color: #dc2626; }
 
-        /* HIGHLIGHT BIRU MUDA UNTUK REMAINING TAT */
-        .wip-kpi-card.rem-tat-highlight {
-            background: linear-gradient(135deg, #bae6fd 0%, #7dd3fc 100%);
-            border: 1.5px solid #0284c7;
-            border-left: 5px solid #0369a1;
-            box-shadow: 0 2px 6px rgba(2, 132, 199, 0.25);
+        /* WARNA KOTAK REMAINING TAT SESUAI WARNA LIST A/C REGISTRASI (PLAN RTS) */
+        .wip-kpi-card.rem-tat-rts-white {
+            background-color: #ffffff;
+            border: 1.5px solid #94a3b8;
+            border-left: 5px solid #64748b;
+            box-shadow: 0 2px 5px rgba(100, 116, 139, 0.15);
         }
-
-        .wip-kpi-card.rem-tat-highlight .wip-kpi-title {
-            color: #0c4a6e;
-            font-weight: 800;
+        .wip-kpi-card.rem-tat-rts-white .wip-kpi-title {
+            color: #334155;
             background: transparent;
             border-left: none;
             padding: 0;
         }
+        .wip-kpi-card.rem-tat-rts-white .wip-kpi-value {
+            color: #0f172a;
+            font-size: 12px;
+            font-weight: 900;
+        }
 
-        .wip-kpi-card.rem-tat-highlight .wip-kpi-value {
-            color: #082f49;
+        .wip-kpi-card.rem-tat-rts-green {
+            background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%);
+            border: 1.5px solid #16a34a;
+            border-left: 5px solid #15803d;
+            box-shadow: 0 2px 6px rgba(22, 163, 74, 0.22);
+        }
+        .wip-kpi-card.rem-tat-rts-green .wip-kpi-title {
+            color: #14532d;
+            background: transparent;
+            border-left: none;
+            padding: 0;
+        }
+        .wip-kpi-card.rem-tat-rts-green .wip-kpi-value {
+            color: #052e16;
+            font-size: 12px;
+            font-weight: 900;
+        }
+
+        .wip-kpi-card.rem-tat-rts-yellow {
+            background: linear-gradient(135deg, #fef9c3 0%, #fef08a 100%);
+            border: 1.5px solid #eab308;
+            border-left: 5px solid #ca8a04;
+            box-shadow: 0 2px 6px rgba(234, 179, 8, 0.25);
+        }
+        .wip-kpi-card.rem-tat-rts-yellow .wip-kpi-title {
+            color: #713f12;
+            background: transparent;
+            border-left: none;
+            padding: 0;
+        }
+        .wip-kpi-card.rem-tat-rts-yellow .wip-kpi-value {
+            color: #422006;
+            font-size: 12px;
+            font-weight: 900;
+        }
+
+        .wip-kpi-card.rem-tat-rts-red {
+            background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+            border: 1.5px solid #dc2626;
+            border-left: 5px solid #b91c1c;
+            box-shadow: 0 2px 6px rgba(220, 38, 38, 0.25);
+        }
+        .wip-kpi-card.rem-tat-rts-red .wip-kpi-title {
+            color: #7f1d1d;
+            background: transparent;
+            border-left: none;
+            padding: 0;
+        }
+        .wip-kpi-card.rem-tat-rts-red .wip-kpi-value {
+            color: #450a0a;
             font-size: 12px;
             font-weight: 900;
         }
@@ -1433,11 +1505,13 @@
             <button class="nav-tab-item active" data-tab="parking">AIRCARAFT PARKING</button>
             <button class="nav-tab-item" data-tab="wip">WIP DASHBOARD TJ</button>
             <button class="nav-tab-item" data-tab="project">ON GOING PROJECT</button>
+            <button class="nav-tab-item" data-tab="preparation">PROJECT PREPARATION</button>
         </div>
     </div>
 
     <!-- HIDDEN FILE INPUT UNTUK IMPORT EXCEL (.XLSX) -->
     <input type="file" id="excelImportInput" accept=".xlsx, .xls" style="display:none;">
+    <input type="file" id="prepExcelImportInput" accept=".xlsx, .xls" style="display:none;">
 
     <!-- TAB 1: AIRCARAFT PARKING (KONTEN UTAMA ASLI) -->
     <div id="tab-parking" class="tab-view">
@@ -1524,12 +1598,12 @@
         <div class="wip-sidebar">
             <div class="wip-sidebar-title">
                 <span>A/C Registration</span>
-                <span id="wipTotalCount" style="color:#2563eb; background:#dbeafe; padding:1px 6px; border-radius:4px; font-size:10px;">0 A/C</span>
+                <span id="wipTotalCount" style="color:#2563eb; background:#dbeafe; padding:1px 6px; border-radius:4px; font-size:9.5px; white-space:nowrap;">A/C Total : 0</span>
             </div>
             <div class="wip-reg-list" id="wipRegList"></div>
         </div>
 
-        <!-- KANAN: KONTEN DETAIL / SUMMARY (SALING TIMPA) -->
+        <!-- KANAN: KONTEN SUMMARY (TANPA SHEET DETAIL) -->
         <div class="wip-main">
             <div class="wip-topbar">
                 <div class="wip-selected-info">
@@ -1537,7 +1611,9 @@
                     <span class="wip-selected-meta" id="wipHeaderMeta">-</span>
                 </div>
                 <div class="wip-mode-switcher">
-                    <!-- KONTROL MODE VIEW / EDIT (SAMA DENGAN AIRCRAFT PARKING) -->
+                    <button type="button" class="wip-option-btn active" id="btnOptionSummary" data-mode="summary">Summary</button>
+
+                    <!-- KONTROL MODE VIEW / EDIT DI PALING KANAN -->
                     <div class="wip-edit-toolbar">
                         <span class="wip-status-badge" id="wipStatusIndicator">Mode: Terkunci (Hanya Lihat)</span>
                         <button type="button" class="wip-action-btn wip-btn-export" id="wipExportBtn" title="Export Semua Data ke Excel (.xlsx)">📤 Export Excel</button>
@@ -1547,18 +1623,12 @@
                         <button type="button" class="wip-action-btn wip-btn-del" id="wipDeleteBtn" title="Hapus Data Pesawat Ini">🗑️ Hapus</button>
                         <button type="button" class="wip-lock-btn" id="wipLockUnlockBtn" title="Buka Kunci Edit WIP">🔒</button>
                     </div>
-
-                    <button type="button" class="wip-option-btn active" id="btnOptionSummary" data-mode="summary">Summary</button>
-                    <button type="button" class="wip-option-btn" id="btnOptionDetail" data-mode="detail">Detail</button>
                 </div>
             </div>
 
             <div class="wip-content-area">
-                <!-- OPTION 1: SUMMARY -->
+                <!-- OPTION: SUMMARY -->
                 <div id="wipPaneSummary" class="wip-pane active"></div>
-
-                <!-- OPTION 2: DETAIL -->
-                <div id="wipPaneDetail" class="wip-pane"></div>
             </div>
         </div>
     </div>
@@ -1569,7 +1639,7 @@
         <div class="wip-sidebar">
             <div class="wip-sidebar-title">
                 <span>A/C Registration</span>
-                <span id="ogpTotalCount" style="color:#2563eb; background:#dbeafe; padding:1px 6px; border-radius:4px; font-size:10px;">0 A/C</span>
+                <span id="ogpTotalCount" style="color:#2563eb; background:#dbeafe; padding:1px 6px; border-radius:4px; font-size:9.5px; white-space:nowrap;">A/C Total : 0</span>
             </div>
             <div class="wip-reg-list" id="ogpRegList"></div>
         </div>
@@ -1582,7 +1652,7 @@
                     <span class="wip-selected-meta" id="ogpHeaderMeta">-</span>
                 </div>
                 <div class="wip-mode-switcher">
-                    <div class="wip-edit-toolbar" style="border-right:none; margin-right:0; padding-right:0;">
+                    <div class="wip-edit-toolbar" style="border-left:none; padding-left:0;">
                         <span class="wip-status-badge" id="ogpStatusIndicator">Mode: Terkunci (Hanya Lihat)</span>
                         <button type="button" class="wip-action-btn wip-btn-export" id="ogpExportBtn" title="Export Semua Data ke Excel (.xlsx)">📤 Export Excel</button>
                         <button type="button" class="wip-action-btn wip-btn-import" id="ogpImportBtn" title="Import Data dari Excel (.xlsx)">📥 Import Excel</button>
@@ -1595,6 +1665,78 @@
             </div>
 
             <div class="wip-content-area" id="ogpTableContainer"></div>
+        </div>
+    </div>
+
+    <!-- TAB 4: PROJECT PREPARATION (TANPA LIST A/C REGISTRASI, MODEL TABLE HORIZONTAL) -->
+    <div id="tab-preparation" class="wip-dashboard-screen">
+        <div class="wip-main">
+            <div class="wip-topbar">
+                <div class="wip-selected-info">
+                    <span class="wip-selected-reg">PROJECT PREPARATION</span>
+                    <span class="wip-selected-meta" id="prepTotalMeta">Total Preparation Aircraft: 0</span>
+                </div>
+                <div class="wip-mode-switcher">
+                    <div class="wip-edit-toolbar" style="border-left:none; padding-left:0;">
+                        <span class="wip-status-badge" id="prepStatusIndicator">Mode: Terkunci (Hanya Lihat)</span>
+                        <button type="button" class="wip-action-btn wip-btn-export" id="prepExportBtn" title="Export Project Preparation ke Excel (.xlsx)">📤 Export Excel</button>
+                        <button type="button" class="wip-action-btn wip-btn-import" id="prepImportBtn" title="Import Project Preparation dari Excel (.xlsx)">📥 Import Excel</button>
+                        <button type="button" class="wip-action-btn wip-btn-add" id="prepAddBtn" title="Tambah Data Preparation">+ Tambah Data</button>
+                        <button type="button" class="wip-lock-btn" id="prepLockUnlockBtn" title="Buka Kunci Edit">🔒</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="wip-content-area" id="prepTableContainer"></div>
+        </div>
+    </div>
+
+    <!-- MODAL FORM EDIT / TAMBAH DATA (PROJECT PREPARATION) -->
+    <div class="wip-modal-overlay" id="prepModalOverlay">
+        <div class="wip-modal-box" style="width: 720px;">
+            <div class="wip-modal-header">
+                <h3 id="prepModalTitle">Update Project Preparation Data</h3>
+            </div>
+            <div class="wip-form-grid">
+                <div class="wip-field">
+                    <label>Line</label>
+                    <input type="text" id="prepInLine" placeholder="H4 Line 01">
+                </div>
+                <div class="wip-field">
+                    <label>A/C Reg</label>
+                    <input type="text" id="prepInReg" placeholder="PK-XXX">
+                </div>
+                <div class="wip-field">
+                    <label>Customer Group</label>
+                    <input type="text" id="prepInCustGroup" placeholder="GA Group / Non-GA">
+                </div>
+                <div class="wip-field">
+                    <label>Maint Type</label>
+                    <input type="text" id="prepInMaintType" placeholder="C04-Check">
+                </div>
+
+                <div class="wip-field">
+                    <label>Plan Date Start</label>
+                    <input type="text" id="prepInPlanStart" placeholder="15 Dec 2026">
+                </div>
+                <div class="wip-field">
+                    <label>Plan RTS</label>
+                    <input type="text" id="prepInPlanRts" placeholder="10 Jan 2027">
+                </div>
+                <div class="wip-field span-2">
+                    <label>Remaining Day To Hangar in</label>
+                    <input type="text" id="prepInRemHangarIn" placeholder="14 Days">
+                </div>
+
+                <div class="wip-field span-4">
+                    <label>Update Planning Gate</label>
+                    <textarea id="prepInPlanningGate" placeholder="Update status planning gate..."></textarea>
+                </div>
+            </div>
+            <div class="wip-modal-footer">
+                <button type="button" style="background-color:#64748b;" id="prepModalCancelBtn">Cancel</button>
+                <button type="button" style="background-color:#16a34a;" id="prepModalSaveBtn">Save &amp; Update</button>
+            </div>
         </div>
     </div>
 
@@ -1828,13 +1970,15 @@
         const tabViews = {
             parking: document.getElementById('tab-parking'),
             wip: document.getElementById('tab-wip'),
-            project: document.getElementById('tab-project')
+            project: document.getElementById('tab-project'),
+            preparation: document.getElementById('tab-preparation')
         };
 
         const tabTitles = {
             parking: 'Aircraft Parking Management',
             wip: 'WIP Dashboard TJ',
-            project: 'On Going Project'
+            project: 'On Going Project',
+            preparation: 'Project Preparation'
         };
 
         hamburgerBtn.addEventListener('click', function(e) {
@@ -1873,7 +2017,7 @@
         const SUPABASE_ANON_KEY = "sb_publishable_aXbq9WihrfTM968QFScX7w_V1m-LGZb";
         const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-        // SISTEM PASSWORD & LOCK (BERSAMAAN UNTUK PARKING, WIP DASHBOARD TJ & ON GOING PROJECT)
+        // SISTEM PASSWORD & LOCK (BERSAMAAN UNTUK SEMUA TAB)
         const EDIT_PASSWORD = "papagolda76";
         let isEditAllowed = false; // Default: Terkunci
 
@@ -2264,6 +2408,40 @@
             }
         ];
 
+        // --- DATA DEFAULT UNTUK PROJECT PREPARATION ---
+        const defaultPrepAircraftData = [
+            {
+                line: "H4 Line 01",
+                reg: "PK-GFA",
+                customerGroup: "GA Group",
+                planDateStart: "10 Dec 2026",
+                planRts: "28 Dec 2026",
+                remainingDayToHangarIn: "9 Days",
+                maintType: "C04-Check",
+                updatePlanningGate: "Gate 1 & Gate 2 Completed — Material Readiness 92%"
+            },
+            {
+                line: "H4 Line 05",
+                reg: "PK-GQI",
+                customerGroup: "GA Group",
+                planDateStart: "14 Dec 2026",
+                planRts: "05 Jan 2027",
+                remainingDayToHangarIn: "13 Days",
+                maintType: "C02-Check + Cabin Mod",
+                updatePlanningGate: "Gate 2 In Progress — Workpackage & Eng Order Finalized"
+            },
+            {
+                line: "H4 Line 09",
+                reg: "PK-SJV",
+                customerGroup: "Non-GA",
+                planDateStart: "20 Dec 2026",
+                planRts: "18 Jan 2027",
+                remainingDayToHangarIn: "19 Days",
+                maintType: "C06-Check + LDG",
+                updatePlanningGate: "Gate 1 Review — Waiting Customer Workscope Sign-Off"
+            }
+        ];
+
         function createEmptyMaterialBreakdown() {
             const obj = {};
             MATERIAL_STATUS_LIST.forEach(status => { obj[status] = 0; });
@@ -2315,7 +2493,6 @@
                 dec: 11, december: 11, des: 11, desember: 11
             };
 
-            // Format: DD MMM YYYY atau DD-MMM-YYYY atau DD/MMM/YYYY
             const dmyText = s.match(/^(\d{1,2})[\s\-\/\.]+([A-Za-z]+)[\s\-\/\.]+(\d{2,4})$/);
             if (dmyText) {
                 const day = parseInt(dmyText[1], 10);
@@ -2327,13 +2504,11 @@
                 }
             }
 
-            // Format: YYYY-MM-DD atau YYYY/MM/DD
             const ymdNum = s.match(/^(\d{4})[\-\/](\d{1,2})[\-\/](\d{1,2})$/);
             if (ymdNum) {
                 return new Date(parseInt(ymdNum[1], 10), parseInt(ymdNum[2], 10) - 1, parseInt(ymdNum[3], 10));
             }
 
-            // Format: DD/MM/YYYY atau DD-MM-YYYY
             const dmyNum = s.match(/^(\d{1,2})[\-\/](\d{1,2})[\-\/](\d{4})$/);
             if (dmyNum) {
                 return new Date(parseInt(dmyNum[3], 10), parseInt(dmyNum[2], 10) - 1, parseInt(dmyNum[1], 10));
@@ -2446,8 +2621,11 @@
         let wipAircraftData = defaultWipAircraftData.map((item, idx) => normalizeAircraftRecord(item, idx));
         sortAircraftByLine(wipAircraftData);
         let selectedWipIndex = 0;
-        let currentWipMode = 'summary'; // 'summary' atau 'detail'
         let wipModalMode = 'edit'; // 'edit' atau 'add'
+
+        let prepAircraftData = defaultPrepAircraftData.map(item => ({ ...item }));
+        sortAircraftByLine(prepAircraftData);
+        let prepEditIndex = -1;
 
         // ELEMEN WIP DASHBOARD TJ
         const wipRegListEl = document.getElementById('wipRegList');
@@ -2455,9 +2633,6 @@
         const wipHeaderRegEl = document.getElementById('wipHeaderReg');
         const wipHeaderMetaEl = document.getElementById('wipHeaderMeta');
         const wipPaneSummaryEl = document.getElementById('wipPaneSummary');
-        const wipPaneDetailEl = document.getElementById('wipPaneDetail');
-        const btnOptionSummary = document.getElementById('btnOptionSummary');
-        const btnOptionDetail = document.getElementById('btnOptionDetail');
 
         const wipLockUnlockBtn = document.getElementById('wipLockUnlockBtn');
         const wipStatusIndicator = document.getElementById('wipStatusIndicator');
@@ -2483,7 +2658,18 @@
         const ogpEditBtn = document.getElementById('ogpEditBtn');
         const ogpDeleteBtn = document.getElementById('ogpDeleteBtn');
 
+        // ELEMEN PROJECT PREPARATION
+        const prepTotalMetaEl = document.getElementById('prepTotalMeta');
+        const prepTableContainerEl = document.getElementById('prepTableContainer');
+        const prepLockUnlockBtn = document.getElementById('prepLockUnlockBtn');
+        const prepStatusIndicator = document.getElementById('prepStatusIndicator');
+        const prepExportBtn = document.getElementById('prepExportBtn');
+        const prepImportBtn = document.getElementById('prepImportBtn');
+        const prepAddBtn = document.getElementById('prepAddBtn');
+        const prepModalOverlay = document.getElementById('prepModalOverlay');
+
         const excelImportInput = document.getElementById('excelImportInput');
+        const prepExcelImportInput = document.getElementById('prepExcelImportInput');
 
         // BUILD 13 MATERIAL STATUS INPUTS IN MODAL
         const wipMatFormGrid = document.getElementById('wipMatFormGrid');
@@ -2513,6 +2699,25 @@
                     sortAircraftByLine(wipAircraftData);
                     if (selectedWipIndex >= wipAircraftData.length) selectedWipIndex = 0;
                     renderAllSyncedDashboards();
+                }
+            } catch (err) {}
+        }
+
+        async function savePrepToSupabase() {
+            try {
+                await supabaseClient.from('parking_state').upsert({ id: 3, layout_data: prepAircraftData });
+            } catch (err) {
+                console.error("Gagal menyimpan Project Preparation:", err.message);
+            }
+        }
+
+        async function loadPrepFromSupabase() {
+            try {
+                const { data } = await supabaseClient.from('parking_state').select('layout_data').eq('id', 3).maybeSingle();
+                if (data && Array.isArray(data.layout_data) && data.layout_data.length > 0) {
+                    prepAircraftData = data.layout_data;
+                    sortAircraftByLine(prepAircraftData);
+                    renderProjectPreparationTable();
                 }
             } catch (err) {}
         }
@@ -2746,10 +2951,88 @@
         wipImportBtn.addEventListener('click', triggerExcelImport);
         ogpImportBtn.addEventListener('click', triggerExcelImport);
 
+        // --- EXPORT & IMPORT EXCEL PROJECT PREPARATION ---
+        prepExportBtn.addEventListener('click', () => {
+            if (typeof XLSX === 'undefined') {
+                alert("Library Excel (SheetJS) gagal dimuat.");
+                return;
+            }
+            const rows = prepAircraftData.map(item => ({
+                "Line": item.line || '-',
+                "A/C Reg": item.reg || '-',
+                "Customer Group": item.customerGroup || '-',
+                "Plan Date Start": item.planDateStart || '-',
+                "Plan RTS": item.planRts || '-',
+                "Remaining Day To Hangar in": item.remainingDayToHangarIn || '-',
+                "Maint Type": item.maintType || '-',
+                "Update Planning Gate": item.updatePlanningGate || '-'
+            }));
+            const ws = XLSX.utils.json_to_sheet(rows);
+            const wb = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(wb, ws, "Project_Preparation");
+            const now = new Date();
+            const dateTag = `${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, '0')}${String(now.getDate()).padStart(2, '0')}`;
+            XLSX.writeFile(wb, `Project_Preparation_${dateTag}.xlsx`);
+        });
+
+        prepImportBtn.addEventListener('click', () => {
+            if (!isEditAllowed) {
+                alert("Akses ditolak! Silakan buka kunci edit terlebih dahulu.");
+                return;
+            }
+            prepExcelImportInput.value = '';
+            prepExcelImportInput.click();
+        });
+
+        prepExcelImportInput.addEventListener('change', function(e) {
+            if (!isEditAllowed) return;
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = async function(evt) {
+                try {
+                    const data = new Uint8Array(evt.target.result);
+                    const workbook = XLSX.read(data, { type: 'array' });
+                    const worksheet = workbook.Sheets[workbook.SheetNames[0]];
+                    const rawRows = XLSX.utils.sheet_to_json(worksheet, { defval: "" });
+                    const imported = [];
+                    rawRows.forEach(r => {
+                        const regVal = String(r["A/C Reg"] || r["Reg"] || "").trim().toUpperCase();
+                        if (!regVal) return;
+                        imported.push({
+                            line: String(r["Line"] || "-").trim(),
+                            reg: regVal,
+                            customerGroup: String(r["Customer Group"] || "-").trim(),
+                            planDateStart: String(r["Plan Date Start"] || "-").trim(),
+                            planRts: String(r["Plan RTS"] || "-").trim(),
+                            remainingDayToHangarIn: String(r["Remaining Day To Hangar in"] || "-").trim(),
+                            maintType: String(r["Maint Type"] || "-").trim(),
+                            updatePlanningGate: String(r["Update Planning Gate"] || "-").trim()
+                        });
+                    });
+                    if (imported.length === 0) {
+                        alert("Tidak ditemukan kolom 'A/C Reg' yang valid di dalam file Excel.");
+                        return;
+                    }
+                    if (confirm(`Ditemukan ${imported.length} data Project Preparation. Ganti seluruh data saat ini?`)) {
+                        sortAircraftByLine(imported);
+                        prepAircraftData = imported;
+                        renderProjectPreparationTable();
+                        await savePrepToSupabase();
+                        alert("Import Project Preparation berhasil!");
+                    }
+                } catch (err) {
+                    alert("Gagal membaca file Excel: " + err.message);
+                }
+            };
+            reader.readAsArrayBuffer(file);
+        });
+
         function syncAllLockUI() {
             // Export selalu aktif untuk user manapun
             wipExportBtn.style.display = "inline-flex";
             ogpExportBtn.style.display = "inline-flex";
+            prepExportBtn.style.display = "inline-flex";
 
             if (isEditAllowed) {
                 // Aircraft Parking UI
@@ -2778,6 +3061,14 @@
                 ogpAddBtn.style.display = "inline-flex";
                 ogpEditBtn.style.display = wipAircraftData.length > 0 ? "inline-flex" : "none";
                 ogpDeleteBtn.style.display = wipAircraftData.length > 0 ? "inline-flex" : "none";
+
+                // Project Preparation UI
+                prepLockUnlockBtn.innerHTML = "🔓";
+                prepLockUnlockBtn.style.backgroundColor = "#16a34a";
+                prepStatusIndicator.textContent = "Mode: Normal / Edit";
+                prepStatusIndicator.style.backgroundColor = "#16a34a";
+                prepImportBtn.style.display = "inline-flex";
+                prepAddBtn.style.display = "inline-flex";
             } else {
                 // Aircraft Parking UI
                 lockUnlockBtn.innerHTML = "🔒";
@@ -2809,9 +3100,19 @@
                 ogpEditBtn.style.display = "none";
                 ogpDeleteBtn.style.display = "none";
 
+                // Project Preparation UI
+                prepLockUnlockBtn.innerHTML = "🔒";
+                prepLockUnlockBtn.style.backgroundColor = "#c0392b";
+                prepStatusIndicator.textContent = "Mode: Terkunci (Hanya Lihat)";
+                prepStatusIndicator.style.backgroundColor = "#64748b";
+                prepImportBtn.style.display = "none";
+                prepAddBtn.style.display = "none";
+
                 wipModalOverlay.style.display = "none";
+                prepModalOverlay.style.display = "none";
             }
             updateEditableClasses();
+            renderProjectPreparationTable();
         }
 
         function toggleGlobalEditLock() {
@@ -2831,6 +3132,78 @@
 
         wipLockUnlockBtn.addEventListener('click', toggleGlobalEditLock);
         ogpLockUnlockBtn.addEventListener('click', toggleGlobalEditLock);
+        prepLockUnlockBtn.addEventListener('click', toggleGlobalEditLock);
+
+        // --- LOGIKA MODAL PROJECT PREPARATION ---
+        function openPrepModal(index) {
+            if (!isEditAllowed) return;
+            prepEditIndex = index;
+            if (index >= 0 && prepAircraftData[index]) {
+                const item = prepAircraftData[index];
+                document.getElementById('prepModalTitle').textContent = `Edit Project Preparation — ${item.reg}`;
+                document.getElementById('prepInLine').value = item.line || '';
+                document.getElementById('prepInReg').value = item.reg || '';
+                document.getElementById('prepInCustGroup').value = item.customerGroup || '';
+                document.getElementById('prepInPlanStart').value = item.planDateStart || '';
+                document.getElementById('prepInPlanRts').value = item.planRts || '';
+                document.getElementById('prepInRemHangarIn').value = item.remainingDayToHangarIn || '';
+                document.getElementById('prepInMaintType').value = item.maintType || '';
+                document.getElementById('prepInPlanningGate').value = item.updatePlanningGate || '';
+            } else {
+                document.getElementById('prepModalTitle').textContent = "Tambah Project Preparation Baru";
+                document.getElementById('prepInLine').value = 'H4 Line 01';
+                document.getElementById('prepInReg').value = '';
+                document.getElementById('prepInCustGroup').value = 'GA Group';
+                document.getElementById('prepInPlanStart').value = '15 Dec 2026';
+                document.getElementById('prepInPlanRts').value = '10 Jan 2027';
+                document.getElementById('prepInRemHangarIn').value = '14 Days';
+                document.getElementById('prepInMaintType').value = 'C02-Check';
+                document.getElementById('prepInPlanningGate').value = 'Gate 1 Preparation';
+            }
+            prepModalOverlay.style.display = 'flex';
+        }
+
+        async function deletePrepRecord(index) {
+            if (!isEditAllowed || !prepAircraftData[index]) return;
+            if (confirm(`Hapus data Project Preparation untuk ${prepAircraftData[index].reg}?`)) {
+                prepAircraftData.splice(index, 1);
+                renderProjectPreparationTable();
+                await savePrepToSupabase();
+            }
+        }
+
+        prepAddBtn.addEventListener('click', () => openPrepModal(-1));
+        document.getElementById('prepModalCancelBtn').addEventListener('click', () => {
+            prepModalOverlay.style.display = 'none';
+        });
+
+        document.getElementById('prepModalSaveBtn').addEventListener('click', async () => {
+            if (!isEditAllowed) return;
+            const regVal = document.getElementById('prepInReg').value.trim().toUpperCase();
+            if (!regVal) {
+                alert("A/C Reg wajib diisi!");
+                return;
+            }
+            const obj = {
+                line: document.getElementById('prepInLine').value.trim() || '-',
+                reg: regVal,
+                customerGroup: document.getElementById('prepInCustGroup').value.trim() || '-',
+                planDateStart: document.getElementById('prepInPlanStart').value.trim() || '-',
+                planRts: document.getElementById('prepInPlanRts').value.trim() || '-',
+                remainingDayToHangarIn: document.getElementById('prepInRemHangarIn').value.trim() || '-',
+                maintType: document.getElementById('prepInMaintType').value.trim() || '-',
+                updatePlanningGate: document.getElementById('prepInPlanningGate').value.trim() || '-'
+            };
+            if (prepEditIndex >= 0) {
+                prepAircraftData[prepEditIndex] = obj;
+            } else {
+                prepAircraftData.push(obj);
+            }
+            sortAircraftByLine(prepAircraftData);
+            prepModalOverlay.style.display = 'none';
+            renderProjectPreparationTable();
+            await savePrepToSupabase();
+        });
 
         function openWipModal(mode) {
             if (!isEditAllowed) return;
@@ -3110,7 +3483,7 @@
         });
 
         function renderRegListInto(listContainerEl, countBadgeEl) {
-            countBadgeEl.textContent = `${wipAircraftData.length} A/C`;
+            countBadgeEl.textContent = `A/C Total : ${wipAircraftData.length}`;
             listContainerEl.innerHTML = '';
 
             wipAircraftData.forEach((ac, idx) => {
@@ -3133,24 +3506,6 @@
             });
         }
 
-        function switchWipOption(mode) {
-            currentWipMode = mode;
-            if (mode === 'summary') {
-                btnOptionSummary.classList.add('active');
-                btnOptionDetail.classList.remove('active');
-                wipPaneSummaryEl.classList.add('active');
-                wipPaneDetailEl.classList.remove('active');
-            } else {
-                btnOptionDetail.classList.add('active');
-                btnOptionSummary.classList.remove('active');
-                wipPaneDetailEl.classList.add('active');
-                wipPaneSummaryEl.classList.remove('active');
-            }
-        }
-
-        btnOptionSummary.addEventListener('click', () => switchWipOption('summary'));
-        btnOptionDetail.addEventListener('click', () => switchWipOption('detail'));
-
         function escapeHtmlText(str) {
             return String(str ?? '')
                 .replace(/&/g, '&amp;')
@@ -3164,12 +3519,14 @@
                 wipHeaderRegEl.textContent = 'Tidak ada data pesawat';
                 wipHeaderMetaEl.textContent = 'Buka kunci edit untuk menambah registrasi pesawat baru';
                 wipPaneSummaryEl.innerHTML = '';
-                wipPaneDetailEl.innerHTML = '';
                 return;
             }
 
             wipHeaderRegEl.textContent = `${ac.reg} — ${ac.maintType}`;
             wipHeaderMetaEl.textContent = `${ac.customer} | ${ac.lineLm} | Phase: ${ac.phaseBarchart}`;
+
+            const rtsColorClass = getPlanRtsColorClass(ac.planRts);
+            const remTatColorClass = `rem-tat-${rtsColorClass}`;
 
             const totalMaterialItems = MATERIAL_STATUS_LIST.reduce((acc, s) => acc + (parseInt(ac.materialBreakdown?.[s]) || 0), 0);
             const matItemsHtml = MATERIAL_STATUS_LIST.map(statusName => {
@@ -3182,7 +3539,7 @@
                 `;
             }).join('');
 
-            // --- RENDER SUMMARY PANE (DENGAN STABILO BIRU MUDA PADA TULISAN TABLE HEAD JUDUL) ---
+            // --- RENDER SUMMARY PANE ---
             wipPaneSummaryEl.innerHTML = `
                 <div class="wip-summary-grid">
                     <!-- ROW 1: CORE IDENTIFIERS & DATES -->
@@ -3207,7 +3564,7 @@
                             <div class="wip-kpi-title"><span class="stabilo-text-mark">Revise RTS</span></div>
                             <div class="wip-kpi-value">${ac.reviseRts}</div>
                         </div>
-                        <div class="wip-kpi-card rem-tat-highlight">
+                        <div class="wip-kpi-card ${remTatColorClass}">
                             <div class="wip-kpi-title"><span class="stabilo-text-mark">⚡ Remaining TAT</span></div>
                             <div class="wip-kpi-value">${ac.remainingTat}</div>
                         </div>
@@ -3349,71 +3706,6 @@
                     </div>
                 </div>
             `;
-
-            // --- RENDER DETAIL PANE (VERTIKAL TABLE TANPA NO + STABILO BIRU MUDA) ---
-            wipPaneDetailEl.innerHTML = `
-                <div class="wip-detail-table-wrap">
-                    <div class="vtable-grid-3">
-                        <!-- KOLOM VERTIKAL 1: IDENTITY & SCHEDULE -->
-                        <table class="vtable">
-                            <tbody>
-                                <tr><th>Reg &amp; Maint Type</th><td><strong style="color:#0f172a;">${escapeHtmlText(ac.reg)}</strong> — <span style="color:#2563eb;font-weight:700;">${escapeHtmlText(ac.maintType)}</span></td></tr>
-                                <tr><th>Customer</th><td>${escapeHtmlText(ac.customer)}</td></tr>
-                                <tr><th>Line &amp; LM</th><td>${escapeHtmlText(ac.lineLm)}</td></tr>
-                                <tr><th>TAT</th><td>${escapeHtmlText(ac.tat)}</td></tr>
-                                <tr><th>Date Start</th><td>${escapeHtmlText(ac.dateStart)}</td></tr>
-                                <tr><th>Plan RTS</th><td>${escapeHtmlText(ac.planRts)}</td></tr>
-                            </tbody>
-                        </table>
-
-                        <!-- KOLOM VERTIKAL 2: RTS & MANHOURS -->
-                        <table class="vtable">
-                            <tbody>
-                                <tr><th>Date RTS</th><td style="color:#0369a1;font-weight:800;">${escapeHtmlText(ac.dateRts)}</td></tr>
-                                <tr><th>MHRS Capacity</th><td>${escapeHtmlText(ac.mhrsCapacity)}</td></tr>
-                                <tr><th>MHRS Avail D-1</th><td>${escapeHtmlText(ac.mhrsAvailD1)}</td></tr>
-                                <tr><th>MHRS Burned D-1</th><td>${escapeHtmlText(ac.mhrsBurnedD1)}</td></tr>
-                                <tr><th>MHRS Utilization D-1</th><td style="color:#15803d;font-weight:800;">${escapeHtmlText(ac.mhrsUtilD1)}</td></tr>
-                                <tr><th>Progress</th><td style="color:#1d4ed8;font-weight:800;">${escapeHtmlText(ac.progress)}</td></tr>
-                            </tbody>
-                        </table>
-
-                        <!-- KOLOM VERTIKAL 3: PHASE, OPEN ITEMS & PCS HIGHLIGHT -->
-                        <table class="vtable">
-                            <tbody>
-                                <tr><th>Phase Barchart</th><td>${escapeHtmlText(ac.phaseBarchart)}</td></tr>
-                                <tr><th>Remaining Days to RTS</th><td><strong>${escapeHtmlText(ac.remainingDaysRts)}</strong></td></tr>
-                                <tr><th>SGAP Open</th><td style="color:#dc2626;font-weight:800;">${ac.sgapOpen}</td></tr>
-                                <tr><th>RMS Open</th><td style="color:#dc2626;font-weight:800;">${ac.rmsOpen}</td></tr>
-                                <tr><th>Today's PCS Highlight</th><td class="multiline-val">${escapeHtmlText(ac.pcsHighlight)}</td></tr>
-                            </tbody>
-                        </table>
-                    </div>
-
-                    <div class="wip-detail-cards">
-                        <div class="wip-mini-panel" style="border-top-color:#16a34a;">
-                            <span class="wip-mini-label">MHRS Capacity vs Utilization D-1</span>
-                            <span class="wip-mini-val" style="color:#15803d;">${ac.mhrsBurnedD1} / ${ac.mhrsAvailD1} hrs (${ac.mhrsUtilD1})</span>
-                            <span style="font-size:9px; color:#64748b;">Total Project Budget: ${ac.mhrsCapacity} MHRS</span>
-                        </div>
-                        <div class="wip-mini-panel" style="border-top-color:#0284c7;">
-                            <span class="wip-mini-label">Schedule &amp; Remaining Days to RTS</span>
-                            <span class="wip-mini-val" style="color:#0369a1;">${ac.remainingDaysRts} Remaining</span>
-                            <span style="font-size:9px; color:#64748b;">Start: ${ac.dateStart} → Date RTS: ${ac.dateRts}</span>
-                        </div>
-                        <div class="wip-mini-panel" style="border-top-color:#dc2626;">
-                            <span class="wip-mini-label">Open Items (SGAP &amp; RMS)</span>
-                            <span class="wip-mini-val" style="color:#b91c1c;">SGAP: ${ac.sgapOpen} | RMS: ${ac.rmsOpen}</span>
-                            <span style="font-size:9px; color:#64748b;">Current Phase: ${ac.phaseBarchart}</span>
-                        </div>
-                        <div class="wip-mini-panel" style="border-top-color:#2563eb;">
-                            <span class="wip-mini-label">Overall Completion Progress</span>
-                            <span class="wip-mini-val" style="color:#1d4ed8;">${ac.progress} Completed</span>
-                            <span style="font-size:9px; color:#64748b;">Line &amp; LM: ${ac.lineLm}</span>
-                        </div>
-                    </div>
-                </div>
-            `;
         }
 
         // --- RENDER TAB ON GOING PROJECT (TABLE VERTIKAL PER REGISTRASI TANPA NO + STABILO BIRU MUDA) ---
@@ -3528,11 +3820,64 @@
             `;
         }
 
+        // --- RENDER TAB PROJECT PREPARATION (HORIZONTAL TABLE TANPA LIST A/C REGISTRASI) ---
+        function renderProjectPreparationTable() {
+            prepTotalMetaEl.textContent = `A/C Total : ${prepAircraftData.length}`;
+
+            const actionHeader = isEditAllowed ? `<th style="text-align:center; width:110px;">Aksi</th>` : '';
+            const rowsHtml = prepAircraftData.map((item, idx) => {
+                const actionCell = isEditAllowed ? `
+                    <td style="text-align:center; white-space:nowrap;">
+                        <button type="button" onclick="openPrepModal(${idx})" style="background:#d97706; color:#fff; border:none; border-radius:3px; padding:3px 7px; font-size:9.5px; font-weight:700; cursor:pointer; margin-right:3px;">✏️</button>
+                        <button type="button" onclick="deletePrepRecord(${idx})" style="background:#dc2626; color:#fff; border:none; border-radius:3px; padding:3px 7px; font-size:9.5px; font-weight:700; cursor:pointer;">🗑️</button>
+                    </td>
+                ` : '';
+
+                return `
+                    <tr>
+                        <td><strong>${escapeHtmlText(item.line)}</strong></td>
+                        <td><strong style="color:#1e3a8a;">${escapeHtmlText(item.reg)}</strong></td>
+                        <td>${escapeHtmlText(item.customerGroup)}</td>
+                        <td>${escapeHtmlText(item.planDateStart)}</td>
+                        <td>${escapeHtmlText(item.planRts)}</td>
+                        <td><span style="background:#e0f2fe; color:#0c4a6e; padding:2px 7px; border-radius:3px; font-weight:800;">${escapeHtmlText(item.remainingDayToHangarIn)}</span></td>
+                        <td style="color:#2563eb; font-weight:700;">${escapeHtmlText(item.maintType)}</td>
+                        <td>${escapeHtmlText(item.updatePlanningGate)}</td>
+                        ${actionCell}
+                    </tr>
+                `;
+            }).join('');
+
+            prepTableContainerEl.innerHTML = `
+                <div class="prep-table-wrap">
+                    <table class="htable-prep">
+                        <thead>
+                            <tr>
+                                <th>Line</th>
+                                <th>A/C Reg</th>
+                                <th>Customer Group</th>
+                                <th>Plan Date Start</th>
+                                <th>Plan RTS</th>
+                                <th>Remaining Day To Hangar in</th>
+                                <th>Maint Type</th>
+                                <th>Update Planning Gate</th>
+                                ${actionHeader}
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${rowsHtml.length > 0 ? rowsHtml : `<tr><td colspan="${isEditAllowed ? 9 : 8}" style="text-align:center; color:#64748b; padding:20px;">Belum ada data Project Preparation.</td></tr>`}
+                        </tbody>
+                    </table>
+                </div>
+            `;
+        }
+
         function renderAllSyncedDashboards() {
             renderRegListInto(wipRegListEl, wipTotalCountEl);
             renderRegListInto(ogpRegListEl, ogpTotalCountEl);
             renderWipContent();
             renderOnGoingProjectContent();
+            renderProjectPreparationTable();
         }
 
         renderAllSyncedDashboards();
@@ -3558,7 +3903,7 @@
             return !NON_AIRCRAFT_SRCS.includes(filename);
         }
 
-        // Logika Kunci/Buka (Disinkronkan dengan WIP Dashboard TJ & On Going Project)
+        // Logika Kunci/Buka (Disinkronkan untuk semua tab)
         lockUnlockBtn.addEventListener('click', toggleGlobalEditLock);
 
         // Mengatur class agar UI merespon bisa diklik atau tidak
@@ -3955,6 +4300,7 @@
         window.onload = async function() {
             await loadFromSupabase();
             await loadWipFromSupabase();
+            await loadPrepFromSupabase();
             updateTimestamp(); 
         };
     </script>
