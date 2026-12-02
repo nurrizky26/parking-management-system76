@@ -38,6 +38,15 @@
             display: flex;
             align-items: center;
             justify-content: flex-start;
+            gap: 9px;
+        }
+
+        .header-favicon {
+            width: 20px;
+            height: 20px;
+            object-fit: contain;
+            flex-shrink: 0;
+            border-radius: 3px;
         }
 
         .header h2 {
@@ -843,12 +852,62 @@
             white-space: nowrap;
         }
 
-        .htable-prep tbody tr:nth-child(even) {
+        /* WARNA BARIS & BADGE PROJECT PREPARATION BERDASARKAN REMAINING DAY TO HANGAR IN (POLA SAMA DENGAN PLAN RTS) */
+        .htable-prep tbody tr.prep-hangar-white {
+            background-color: #ffffff;
+        }
+        .htable-prep tbody tr.prep-hangar-white:hover {
             background-color: #f8fafc;
         }
 
-        .htable-prep tbody tr:hover {
-            background-color: #eff6ff;
+        .htable-prep tbody tr.prep-hangar-green {
+            background-color: #dcfce7;
+        }
+        .htable-prep tbody tr.prep-hangar-green:hover {
+            background-color: #bbf7d0;
+        }
+
+        .htable-prep tbody tr.prep-hangar-yellow {
+            background-color: #fef9c3;
+        }
+        .htable-prep tbody tr.prep-hangar-yellow:hover {
+            background-color: #fef08a;
+        }
+
+        .htable-prep tbody tr.prep-hangar-red {
+            background-color: #fee2e2;
+        }
+        .htable-prep tbody tr.prep-hangar-red:hover {
+            background-color: #fecaca;
+        }
+
+        .prep-rem-badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-weight: 800;
+            font-size: 10px;
+            white-space: nowrap;
+        }
+        .prep-rem-badge.prep-hangar-white {
+            background-color: #f1f5f9;
+            color: #334155;
+            border: 1px solid #cbd5e1;
+        }
+        .prep-rem-badge.prep-hangar-green {
+            background-color: #bbf7d0;
+            color: #14532d;
+            border: 1px solid #16a34a;
+        }
+        .prep-rem-badge.prep-hangar-yellow {
+            background-color: #fef08a;
+            color: #713f12;
+            border: 1px solid #eab308;
+        }
+        .prep-rem-badge.prep-hangar-red {
+            background-color: #fecaca;
+            color: #7f1d1d;
+            border: 1px solid #dc2626;
         }
 
         /* STABILO BIRU MUDA TEKS JUDUL TABLE HEAD & SECTION TITLE DI SUMMARY */
@@ -1596,6 +1655,7 @@
 </head>
 <body>
     <div class="header">
+        <img src="nccfavicon.png" alt="Logo" class="header-favicon">
         <h2 id="headerTitle">Aircraft Parking Management</h2>
         
         <!-- TOMBOL GARIS TIGA DI KANAN ATAS -->
@@ -1871,8 +1931,8 @@
                     <input type="text" id="prepInPlanRts" placeholder="10 Jan 2027">
                 </div>
                 <div class="wip-field span-2">
-                    <label>Remaining Day To Hangar in</label>
-                    <input type="text" id="prepInRemHangarIn" placeholder="14 Days">
+                    <label>Remaining Day To Hangar in (Plan Date Start - Today)</label>
+                    <input type="text" id="prepInRemHangarIn" placeholder="Otomatis dari Plan Date Start - Today">
                 </div>
 
                 <div class="wip-field span-4">
@@ -2128,15 +2188,10 @@
             preparation: 'Project Preparation'
         };
 
+        // POP-UP GARIS 3 HANYA MUNCUL & MINIMIZE SAAT TOMBOL GARIS 3 DIKLIK (TIDAK OTOMATIS MINIMIZE SAAT TAB DIPILIH)
         hamburgerBtn.addEventListener('click', function(e) {
             e.stopPropagation();
             navDropdown.classList.toggle('open');
-        });
-
-        document.addEventListener('click', function(e) {
-            if (!navDropdown.contains(e.target) && e.target !== hamburgerBtn) {
-                navDropdown.classList.remove('open');
-            }
         });
 
         navTabItems.forEach(btn => {
@@ -2155,7 +2210,6 @@
                 });
 
                 headerTitle.textContent = tabTitles[selectedTab];
-                navDropdown.classList.remove('open');
             });
         });
 
@@ -2563,7 +2617,7 @@
                 customerGroup: "GA Group",
                 planDateStart: "10 Dec 2026",
                 planRts: "28 Dec 2026",
-                remainingDayToHangarIn: "9 Days",
+                remainingDayToHangarIn: "8 Days",
                 maintType: "C04-Check",
                 updatePlanningGate: "Gate 1 & Gate 2 Completed — Material Readiness 92%"
             },
@@ -2573,7 +2627,7 @@
                 customerGroup: "GA Group",
                 planDateStart: "14 Dec 2026",
                 planRts: "05 Jan 2027",
-                remainingDayToHangarIn: "13 Days",
+                remainingDayToHangarIn: "12 Days",
                 maintType: "C02-Check + Cabin Mod",
                 updatePlanningGate: "Gate 2 In Progress — Workpackage & Eng Order Finalized"
             },
@@ -2583,7 +2637,7 @@
                 customerGroup: "Non-GA",
                 planDateStart: "20 Dec 2026",
                 planRts: "18 Jan 2027",
-                remainingDayToHangarIn: "19 Days",
+                remainingDayToHangarIn: "18 Days",
                 maintType: "C06-Check + LDG",
                 updatePlanningGate: "Gate 1 Review — Waiting Customer Workscope Sign-Off"
             }
@@ -2649,6 +2703,90 @@
                 });
             });
             return lines.length > 0 ? lines.join('\n') : '-';
+        }
+
+        // PEMBACAAN PINTAR REMAINING DAY TO HANGAR IN: PLAN DATE START - TODAY
+        function computeSmartRemainingHangarIn(planDateStartStr, fallbackVal = '-') {
+            const startDate = parseFlexibleDate(planDateStartStr);
+            if (!startDate) {
+                return fallbackVal || '-';
+            }
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+            startDate.setHours(0, 0, 0, 0);
+
+            const diffDays = Math.round((startDate.getTime() - today.getTime()) / (1000 * 60 * 60 * 24));
+            if (diffDays === 1 || diffDays === -1) {
+                return `${diffDays} Day`;
+            }
+            return `${diffDays} Days`;
+        }
+
+        // WARNA PROJECT PREPARATION BERDASARKAN REMAINING DAY TO HANGAR IN (POLA SAMA DENGAN PLAN RTS)
+        function getPrepHangarColorClass(planDateStartStr, remHangarInStr) {
+            let diffDays = null;
+            const startDate = parseFlexibleDate(planDateStartStr);
+            if (startDate) {
+                const today = new Date();
+                today.setHours(0, 0, 0, 0);
+                startDate.setHours(0, 0, 0, 0);
+                diffDays = Math.ceil((startDate.getTime() - today.getTime()) / (1000 * 60 * 60 * 24));
+            } else {
+                const m = String(remHangarInStr || '').match(/-?\d+/);
+                if (m) diffDays = parseInt(m[0], 10);
+            }
+
+            if (diffDays === null || isNaN(diffDays)) return 'prep-hangar-white';
+
+            if (diffDays > 60) {
+                return 'prep-hangar-white';  // Di atas 2 bulan -> Putih
+            } else if (diffDays > 14) {
+                return 'prep-hangar-green';  // Jangka 1 bulan (15 - 60 hari) -> Hijau
+            } else if (diffDays > 7) {
+                return 'prep-hangar-yellow'; // Jangka 2 minggu (8 - 14 hari) -> Kuning
+            } else {
+                return 'prep-hangar-red';    // Jangka 1 minggu (<= 7 hari) -> Merah
+            }
+        }
+
+        // HELPER: GABUNGKAN SEMUA BARIS DENGAN A/C REGISTRASI YANG SAMA DI PROJECT PREPARATION (ANTI-DUPLIKAT)
+        function mergeDuplicatePrepRecords(recordsList) {
+            const mergedMap = new Map();
+
+            recordsList.forEach((rawItem) => {
+                if (!rawItem) return;
+                const regKey = String(rawItem.reg || '').trim().toUpperCase();
+                if (!regKey || regKey === '-') return;
+
+                const planStartClean = String(rawItem.planDateStart || '-').trim() || '-';
+                const smartRemHangar = computeSmartRemainingHangarIn(planStartClean, String(rawItem.remainingDayToHangarIn || '-').trim());
+
+                const normItem = {
+                    line: String(rawItem.line || '-').trim() || '-',
+                    reg: regKey,
+                    customerGroup: String(rawItem.customerGroup || '-').trim() || '-',
+                    planDateStart: planStartClean,
+                    planRts: String(rawItem.planRts || '-').trim() || '-',
+                    remainingDayToHangarIn: smartRemHangar,
+                    maintType: String(rawItem.maintType || '-').trim() || '-',
+                    updatePlanningGate: String(rawItem.updatePlanningGate || '-').trim() || '-'
+                };
+
+                if (!mergedMap.has(regKey)) {
+                    mergedMap.set(regKey, normItem);
+                } else {
+                    const target = mergedMap.get(regKey);
+                    target.line = pickMergedText(target.line, normItem.line);
+                    target.customerGroup = pickMergedText(target.customerGroup, normItem.customerGroup);
+                    target.planDateStart = pickMergedText(target.planDateStart, normItem.planDateStart);
+                    target.planRts = pickMergedText(target.planRts, normItem.planRts);
+                    target.remainingDayToHangarIn = computeSmartRemainingHangarIn(target.planDateStart, pickMergedText(target.remainingDayToHangarIn, normItem.remainingDayToHangarIn));
+                    target.maintType = pickMergedText(target.maintType, normItem.maintType);
+                    target.updatePlanningGate = mergeMultilineNotes(target.updatePlanningGate, normItem.updatePlanningGate).replace(/\n/g, ' | ');
+                }
+            });
+
+            return Array.from(mergedMap.values());
         }
 
         // HELPER: GABUNGKAN SEMUA BARIS DENGAN A/C REGISTRASI YANG SAMA (ANTI-DUPLIKAT DI WIP & ON GOING PROJECT)
@@ -2958,7 +3096,7 @@
         let selectedWipIndex = 0;
         let wipModalMode = 'edit'; // 'edit' atau 'add'
 
-        let prepAircraftData = defaultPrepAircraftData.map(item => ({ ...item }));
+        let prepAircraftData = mergeDuplicatePrepRecords(defaultPrepAircraftData);
         sortAircraftByLine(prepAircraftData);
         let prepEditIndex = -1;
 
@@ -3067,7 +3205,7 @@
             try {
                 const { data } = await supabaseClient.from('parking_state').select('layout_data').eq('id', 3).maybeSingle();
                 if (data && Array.isArray(data.layout_data) && data.layout_data.length > 0) {
-                    prepAircraftData = data.layout_data;
+                    prepAircraftData = mergeDuplicatePrepRecords(data.layout_data);
                     sortAircraftByLine(prepAircraftData);
                     renderProjectPreparationTable();
                 }
@@ -3470,7 +3608,7 @@
                 "Customer Group": item.customerGroup || '-',
                 "Plan Date Start": item.planDateStart || '-',
                 "Plan RTS": item.planRts || '-',
-                "Remaining Day To Hangar in": item.remainingDayToHangarIn || '-',
+                "Remaining Day To Hangar in": computeSmartRemainingHangarIn(item.planDateStart, item.remainingDayToHangarIn),
                 "Maint Type": item.maintType || '-',
                 "Update Planning Gate": item.updatePlanningGate || '-'
             }));
@@ -3509,31 +3647,36 @@
                     ];
                     const rawRows = buildSmartObjectsFromWorksheet(worksheet, prepHeaderKeywords);
 
-                    const imported = [];
+                    const rawPrepList = [];
                     rawRows.forEach(r => {
                         const regVal = smartPickField(r, ["A/C Reg", "AC Reg", "Reg", "REG", "Registrasi"], "").toUpperCase();
                         if (!regVal || regVal === "-" || regVal === "A/C REG" || regVal === "REG") return;
-                        imported.push({
+                        const planStartVal = smartPickField(r, ["Plan Date Start", "Date Start"], "-");
+                        rawPrepList.push({
                             line: smartPickField(r, ["Line", "LINE"], "-"),
                             reg: regVal,
                             customerGroup: smartPickField(r, ["Customer Group", "Cust Group"], "-"),
-                            planDateStart: smartPickField(r, ["Plan Date Start", "Date Start"], "-"),
+                            planDateStart: planStartVal,
                             planRts: smartPickField(r, ["Plan RTS", "Date RTS"], "-"),
-                            remainingDayToHangarIn: smartPickField(r, ["Remaining Day To Hangar in", "Remaining Day", "Hangar in"], "-"),
+                            remainingDayToHangarIn: computeSmartRemainingHangarIn(planStartVal, smartPickField(r, ["Remaining Day To Hangar in", "Remaining Day", "Hangar in"], "-")),
                             maintType: smartPickField(r, ["Maint Type", "Maintenance Type", "Maint"], "-"),
                             updatePlanningGate: smartPickField(r, ["Update Planning Gate", "Planning Gate"], "-")
                         });
                     });
+
+                    // Gabungkan seluruh baris dengan A/C Registrasi yang sama agar tidak ada duplikat di Project Preparation
+                    const imported = mergeDuplicatePrepRecords(rawPrepList);
+
                     if (imported.length === 0) {
                         alert("Tidak ditemukan kolom 'A/C Reg' yang valid di dalam file Excel.");
                         return;
                     }
-                    if (confirm(`Ditemukan ${imported.length} data Project Preparation. Ganti seluruh data saat ini?`)) {
+                    if (confirm(`Ditemukan ${imported.length} A/C Registrasi unik dari ${rawPrepList.length} baris Excel (baris duplikat/merge otomatis digabungkan).\nGanti seluruh data Project Preparation saat ini?`)) {
                         sortAircraftByLine(imported);
                         prepAircraftData = imported;
                         renderProjectPreparationTable();
                         await savePrepToSupabase();
-                        alert("Import Project Preparation berhasil!");
+                        alert("Import Project Preparation berhasil! Data dengan A/C Registrasi yang sama telah digabungkan.");
                     }
                 } catch (err) {
                     alert("Gagal membaca file Excel: " + err.message);
@@ -3648,7 +3791,130 @@
         ogpLockUnlockBtn.addEventListener('click', toggleGlobalEditLock);
         prepLockUnlockBtn.addEventListener('click', toggleGlobalEditLock);
 
-        // --- LOGIKA MODAL PROJECT PREPARATION ---
+        // --- LOGIKA MODAL & PINDAH OTOMATIS PROJECT PREPARATION -> ON GOING PROJECT / WIP DASHBOARD TJ ---
+        function syncPrepModalRemHangarInput() {
+            const startVal = document.getElementById('prepInPlanStart').value.trim();
+            const smartVal = computeSmartRemainingHangarIn(startVal, '');
+            if (smartVal && smartVal !== '-') {
+                document.getElementById('prepInRemHangarIn').value = smartVal;
+            }
+        }
+
+        document.getElementById('prepInPlanStart').addEventListener('input', syncPrepModalRemHangarInput);
+
+        function calculateTatDaysBetween(startStr, rtsStr) {
+            const d1 = parseFlexibleDate(startStr);
+            const d2 = parseFlexibleDate(rtsStr);
+            if (!d1 || !d2) return '-';
+            d1.setHours(0, 0, 0, 0);
+            d2.setHours(0, 0, 0, 0);
+            const diff = Math.round((d2.getTime() - d1.getTime()) / (1000 * 60 * 60 * 24));
+            if (diff < 0) return '-';
+            return diff === 1 ? '1 Day' : `${diff} Days`;
+        }
+
+        async function movePrepToOnGoingProject(index) {
+            if (!isEditAllowed || !prepAircraftData[index]) return;
+            const prepItem = prepAircraftData[index];
+            const regUpper = String(prepItem.reg || '').trim().toUpperCase();
+            const lineNorm = String(prepItem.line || '').trim().toLowerCase();
+
+            const existingByReg = wipAircraftData.find(ac => String(ac.reg || '').trim().toUpperCase() === regUpper);
+            const existingByLine = lineNorm && lineNorm !== '-'
+                ? wipAircraftData.find(ac => String(ac.line || '').trim().toLowerCase() === lineNorm)
+                : null;
+
+            const isLocationAlreadyExists = Boolean(existingByReg || existingByLine);
+
+            if (!isLocationAlreadyExists) {
+                if (!confirm(`Pindahkan pesawat ${regUpper} (${prepItem.line}) dari Project Preparation ke On Going Project / WIP Dashboard TJ?`)) {
+                    return;
+                }
+            }
+
+            const defaultCustomer = String(prepItem.customerGroup || '').toUpperCase().includes('GA')
+                ? 'Garuda Indonesia'
+                : (prepItem.customerGroup || '-');
+
+            const newWipRecord = normalizeAircraftRecord({
+                line: prepItem.line || '-',
+                reg: regUpper,
+                maintType: prepItem.maintType || '-',
+                customer: defaultCustomer,
+                customerGroup: prepItem.customerGroup || '-',
+                lineManager: '-',
+                revision: 'Rev.0',
+                tat: calculateTatDaysBetween(prepItem.planDateStart, prepItem.planRts),
+                dateStart: prepItem.planDateStart || '-',
+                planRts: prepItem.planRts || '-',
+                reviseRts: prepItem.planRts || '-',
+                dateRts: prepItem.planRts || '-',
+                daysMaintenance: '1 Day',
+                mhrsWorkscope: '0',
+                mhrsCapacity: '0',
+                mhrsAvailD1: '0',
+                mhrsBurnedD1: '0',
+                mhrsUtilD1: '0%',
+                progress: '0%',
+                phaseBarchart: prepItem.updatePlanningGate || 'Incoming & Preparation',
+                nextTarget: 'Incoming Inspection',
+                eng1: 'INSTALLED',
+                eng2: 'INSTALLED',
+                apu: 'INSTALLED',
+                lg: 'INSTALLED',
+                matCoordinator: '-',
+                availMaterialRtn: '-',
+                nonAvailMaterialRtn: '-',
+                availMaterialNonRtn: '-',
+                nonAvailMaterialNonRtn: '-',
+                asdcsCheck: 'Open',
+                sgapOpen: 0,
+                rmsOpen: 0,
+                rmsClosed: 0,
+                materialUpdate: '-',
+                materialBreakdown: createEmptyMaterialBreakdown(),
+                pcsHighlight: prepItem.updatePlanningGate && prepItem.updatePlanningGate !== '-'
+                    ? `Moved from Project Preparation: ${prepItem.updatePlanningGate}`
+                    : 'Aircraft inducted from Project Preparation.',
+                jcStatus: { done: 0, open: 100, progress: 0 },
+                mdrStatus: { done: 0, open: 100, progress: 0 },
+                jcOpenBySkill: { AP: 0, EA: 0, CBN: 0, STR: 0, NDT: 0 },
+                mdrOpenBySkill: { AP: 0, EA: 0, CBN: 0, STR: 0, NDT: 0 }
+            }, wipAircraftData.length);
+
+            wipAircraftData.push(newWipRecord);
+            wipAircraftData = mergeDuplicateAircraftRecords(wipAircraftData);
+            sortAircraftByLine(wipAircraftData);
+
+            const movedIdx = wipAircraftData.findIndex(item => item.reg === regUpper);
+            if (movedIdx >= 0) selectedWipIndex = movedIdx;
+
+            // Cek apakah lokasi / pesawat di tujuan sudah ada -> beri pertanyaan apakah akan dihapus dari list Project Preparation
+            const conflictLabel = existingByReg
+                ? `A/C Reg ${regUpper}`
+                : (existingByLine ? `Line ${prepItem.line} (ditempati ${existingByLine.reg})` : `${regUpper}`);
+
+            let removeFromPrep = false;
+            if (isLocationAlreadyExists) {
+                removeFromPrep = confirm(
+                    `Lokasi/data tujuan (${conflictLabel}) sudah ada di On Going Project / WIP Dashboard TJ.\n\nApakah data ${regUpper} akan dihapus dari list Project Preparation?`
+                );
+            } else {
+                removeFromPrep = confirm(
+                    `Pesawat ${regUpper} berhasil dipindahkan ke On Going Project / WIP Dashboard TJ.\n\nApakah akan dihapus dari list Project Preparation?`
+                );
+            }
+
+            if (removeFromPrep) {
+                prepAircraftData.splice(index, 1);
+                await savePrepToSupabase();
+            }
+
+            renderAllSyncedDashboards();
+            syncAllLockUI();
+            await saveWipToSupabase();
+        }
+
         function openPrepModal(index) {
             if (!isEditAllowed) return;
             prepEditIndex = index;
@@ -3660,7 +3926,7 @@
                 document.getElementById('prepInCustGroup').value = item.customerGroup || '';
                 document.getElementById('prepInPlanStart').value = item.planDateStart || '';
                 document.getElementById('prepInPlanRts').value = item.planRts || '';
-                document.getElementById('prepInRemHangarIn').value = item.remainingDayToHangarIn || '';
+                document.getElementById('prepInRemHangarIn').value = computeSmartRemainingHangarIn(item.planDateStart, item.remainingDayToHangarIn || '');
                 document.getElementById('prepInMaintType').value = item.maintType || '';
                 document.getElementById('prepInPlanningGate').value = item.updatePlanningGate || '';
             } else {
@@ -3670,7 +3936,7 @@
                 document.getElementById('prepInCustGroup').value = 'GA Group';
                 document.getElementById('prepInPlanStart').value = '15 Dec 2026';
                 document.getElementById('prepInPlanRts').value = '10 Jan 2027';
-                document.getElementById('prepInRemHangarIn').value = '14 Days';
+                document.getElementById('prepInRemHangarIn').value = computeSmartRemainingHangarIn('15 Dec 2026', '13 Days');
                 document.getElementById('prepInMaintType').value = 'C02-Check';
                 document.getElementById('prepInPlanningGate').value = 'Gate 1 Preparation';
             }
@@ -3698,13 +3964,15 @@
                 alert("A/C Reg wajib diisi!");
                 return;
             }
+            const planStartVal = document.getElementById('prepInPlanStart').value.trim() || '-';
+            const manualRemVal = document.getElementById('prepInRemHangarIn').value.trim() || '-';
             const obj = {
                 line: document.getElementById('prepInLine').value.trim() || '-',
                 reg: regVal,
                 customerGroup: document.getElementById('prepInCustGroup').value.trim() || '-',
-                planDateStart: document.getElementById('prepInPlanStart').value.trim() || '-',
+                planDateStart: planStartVal,
                 planRts: document.getElementById('prepInPlanRts').value.trim() || '-',
-                remainingDayToHangarIn: document.getElementById('prepInRemHangarIn').value.trim() || '-',
+                remainingDayToHangarIn: computeSmartRemainingHangarIn(planStartVal, manualRemVal),
                 maintType: document.getElementById('prepInMaintType').value.trim() || '-',
                 updatePlanningGate: document.getElementById('prepInPlanningGate').value.trim() || '-'
             };
@@ -3713,6 +3981,8 @@
             } else {
                 prepAircraftData.push(obj);
             }
+            // Pastikan tidak ada A/C Registrasi ganda di Project Preparation (gabungkan jika registrasi sama)
+            prepAircraftData = mergeDuplicatePrepRecords(prepAircraftData);
             sortAircraftByLine(prepAircraftData);
             prepModalOverlay.style.display = 'none';
             renderProjectPreparationTable();
@@ -4508,7 +4778,13 @@
         // --- RENDER TAB PROJECT PREPARATION (HORIZONTAL TABLE TANPA LIST A/C REGISTRASI) ---
         function renderProjectPreparationTable() {
             const q = String(prepFindQuery || '').trim().toLowerCase();
-            let mappedRows = prepAircraftData.map((item, originalIndex) => ({ item, originalIndex }));
+            let mappedRows = prepAircraftData.map((item, originalIndex) => {
+                const liveRemHangar = computeSmartRemainingHangarIn(item.planDateStart, item.remainingDayToHangarIn);
+                return {
+                    item: { ...item, remainingDayToHangarIn: liveRemHangar },
+                    originalIndex
+                };
+            });
 
             if (q) {
                 mappedRows = mappedRows.filter(({ item }) => {
@@ -4558,23 +4834,25 @@
                 ? `A/C : ${mappedRows.length}/${prepAircraftData.length}`
                 : `A/C : ${prepAircraftData.length}`;
 
-            const actionHeader = isEditAllowed ? `<th style="text-align:center; width:110px;">Aksi</th>` : '';
+            const actionHeader = isEditAllowed ? `<th style="text-align:center; width:175px;">Aksi</th>` : '';
             const rowsHtml = mappedRows.map(({ item, originalIndex }) => {
+                const hangarColorClass = getPrepHangarColorClass(item.planDateStart, item.remainingDayToHangarIn);
                 const actionCell = isEditAllowed ? `
                     <td style="text-align:center; white-space:nowrap;">
-                        <button type="button" onclick="openPrepModal(${originalIndex})" style="background:#d97706; color:#fff; border:none; border-radius:3px; padding:3px 7px; font-size:9.5px; font-weight:700; cursor:pointer; margin-right:3px;">✏️</button>
-                        <button type="button" onclick="deletePrepRecord(${originalIndex})" style="background:#dc2626; color:#fff; border:none; border-radius:3px; padding:3px 7px; font-size:9.5px; font-weight:700; cursor:pointer;">🗑️</button>
+                        <button type="button" onclick="movePrepToOnGoingProject(${originalIndex})" title="Pindahkan ke On Going Project / WIP Dashboard TJ" style="background:#16a34a; color:#fff; border:none; border-radius:3px; padding:3px 7px; font-size:9.5px; font-weight:800; cursor:pointer; margin-right:3px;">➡️ Move</button>
+                        <button type="button" onclick="openPrepModal(${originalIndex})" title="Edit Data" style="background:#d97706; color:#fff; border:none; border-radius:3px; padding:3px 7px; font-size:9.5px; font-weight:700; cursor:pointer; margin-right:3px;">✏️</button>
+                        <button type="button" onclick="deletePrepRecord(${originalIndex})" title="Hapus Data" style="background:#dc2626; color:#fff; border:none; border-radius:3px; padding:3px 7px; font-size:9.5px; font-weight:700; cursor:pointer;">🗑️</button>
                     </td>
                 ` : '';
 
                 return `
-                    <tr>
+                    <tr class="${hangarColorClass}">
                         <td style="white-space:nowrap;"><strong>${escapeHtmlText(item.line)}</strong></td>
                         <td class="col-prep-reg"><strong style="color:#1e3a8a;">${escapeHtmlText(item.reg)}</strong></td>
                         <td style="white-space:nowrap;">${escapeHtmlText(item.customerGroup)}</td>
                         <td style="white-space:nowrap;">${escapeHtmlText(item.planDateStart)}</td>
                         <td class="col-prep-plan-rts">${escapeHtmlText(item.planRts)}</td>
-                        <td style="white-space:nowrap;"><span style="background:#e0f2fe; color:#0c4a6e; padding:2px 7px; border-radius:3px; font-weight:800;">${escapeHtmlText(item.remainingDayToHangarIn)}</span></td>
+                        <td style="white-space:nowrap;"><span class="prep-rem-badge ${hangarColorClass}">${escapeHtmlText(item.remainingDayToHangarIn)}</span></td>
                         <td style="color:#2563eb; font-weight:700; white-space:nowrap;">${escapeHtmlText(item.maintType)}</td>
                         <td>${escapeHtmlText(item.updatePlanningGate)}</td>
                         ${actionCell}
