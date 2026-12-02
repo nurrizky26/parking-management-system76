@@ -2471,6 +2471,144 @@
             dataList.forEach((item, idx) => { item.no = idx + 1; });
         }
 
+        // HELPER: CEK NILAI KOSONG / PLACEHOLDER
+        function isMeaningfulField(val) {
+            if (val === null || val === undefined) return false;
+            const s = String(val).trim();
+            return s !== '' && s !== '-' && s !== '0' && s !== '0%' && s.toLowerCase() !== 'null' && s.toLowerCase() !== 'undefined';
+        }
+
+        function pickMergedText(existingVal, incomingVal) {
+            const a = String(existingVal ?? '').trim();
+            const b = String(incomingVal ?? '').trim();
+            if (!isMeaningfulField(a)) return b || '-';
+            if (!isMeaningfulField(b)) return a;
+            if (a.toLowerCase() === b.toLowerCase()) return a;
+            // Jika salah satu merupakan bagian dari yang lain, pilih yang lebih lengkap
+            if (a.toLowerCase().includes(b.toLowerCase())) return a;
+            if (b.toLowerCase().includes(a.toLowerCase())) return b;
+            return a;
+        }
+
+        function mergeMultilineNotes(existingText, incomingText) {
+            const lines = [];
+            [existingText, incomingText].forEach(block => {
+                if (!isMeaningfulField(block)) return;
+                String(block).split(/\r?\n/).forEach(line => {
+                    const trimmed = line.trim();
+                    if (trimmed && trimmed !== '-' && !lines.some(l => l.toLowerCase() === trimmed.toLowerCase())) {
+                        lines.push(trimmed);
+                    }
+                });
+            });
+            return lines.length > 0 ? lines.join('\n') : '-';
+        }
+
+        // HELPER: GABUNGKAN SEMUA BARIS DENGAN A/C REGISTRASI YANG SAMA (ANTI-DUPLIKAT DI WIP & ON GOING PROJECT)
+        function mergeDuplicateAircraftRecords(recordsList) {
+            const mergedMap = new Map();
+
+            recordsList.forEach((rawItem, idx) => {
+                const normItem = normalizeAircraftRecord(rawItem, idx);
+                const regKey = String(normItem.reg || '').trim().toUpperCase();
+                if (!regKey || regKey === '-') return;
+
+                if (!mergedMap.has(regKey)) {
+                    mergedMap.set(regKey, normItem);
+                } else {
+                    const target = mergedMap.get(regKey);
+
+                    target.line = pickMergedText(target.line, normItem.line);
+                    target.maintType = pickMergedText(target.maintType, normItem.maintType);
+                    target.customer = pickMergedText(target.customer, normItem.customer);
+                    target.customerGroup = pickMergedText(target.customerGroup, normItem.customerGroup);
+                    target.lineManager = pickMergedText(target.lineManager, normItem.lineManager);
+                    target.lineLm = `${target.line} / ${target.lineManager}`;
+                    target.revision = pickMergedText(target.revision, normItem.revision);
+                    target.tat = pickMergedText(target.tat, normItem.tat);
+                    target.dateStart = pickMergedText(target.dateStart, normItem.dateStart);
+                    target.planRts = pickMergedText(target.planRts, normItem.planRts);
+                    target.reviseRts = pickMergedText(target.reviseRts, normItem.reviseRts);
+                    target.dateRts = target.reviseRts;
+                    target.daysMaintenance = pickMergedText(target.daysMaintenance, normItem.daysMaintenance);
+                    target.mhrsWorkscope = pickMergedText(target.mhrsWorkscope, normItem.mhrsWorkscope);
+                    target.mhrsCapacity = pickMergedText(target.mhrsCapacity, normItem.mhrsCapacity);
+                    target.mhrsAvailD1 = pickMergedText(target.mhrsAvailD1, normItem.mhrsAvailD1);
+                    target.mhrsBurnedD1 = pickMergedText(target.mhrsBurnedD1, normItem.mhrsBurnedD1);
+                    target.mhrsUtilD1 = pickMergedText(target.mhrsUtilD1, normItem.mhrsUtilD1);
+                    target.progress = pickMergedText(target.progress, normItem.progress);
+                    target.phaseBarchart = pickMergedText(target.phaseBarchart, normItem.phaseBarchart);
+                    target.nextTarget = mergeMultilineNotes(target.nextTarget, normItem.nextTarget).replace(/\n/g, ' | ');
+
+                    // Status komponen utama: prioritaskan NOT INSTALLED jika salah satu baris mencatat NOT INSTALLED
+                    ['eng1', 'eng2', 'apu', 'lg'].forEach(compKey => {
+                        const v1 = String(target[compKey] || '').toUpperCase();
+                        const v2 = String(normItem[compKey] || '').toUpperCase();
+                        if (v1 === 'NOT INSTALLED' || v2 === 'NOT INSTALLED') {
+                            target[compKey] = 'NOT INSTALLED';
+                        } else {
+                            target[compKey] = pickMergedText(target[compKey], normItem[compKey]);
+                        }
+                    });
+
+                    target.matCoordinator = pickMergedText(target.matCoordinator, normItem.matCoordinator);
+                    target.availMaterialRtn = pickMergedText(target.availMaterialRtn, normItem.availMaterialRtn);
+                    target.nonAvailMaterialRtn = pickMergedText(target.nonAvailMaterialRtn, normItem.nonAvailMaterialRtn);
+                    target.availMaterialNonRtn = pickMergedText(target.availMaterialNonRtn, normItem.availMaterialNonRtn);
+                    target.nonAvailMaterialNonRtn = pickMergedText(target.nonAvailMaterialNonRtn, normItem.nonAvailMaterialNonRtn);
+                    target.asdcsCheck = pickMergedText(target.asdcsCheck, normItem.asdcsCheck);
+                    target.materialUpdate = pickMergedText(target.materialUpdate, normItem.materialUpdate);
+
+                    // Angka akumulatif / maksimum jika terpecah di beberapa baris
+                    target.sgapOpen = Math.max(target.sgapOpen || 0, normItem.sgapOpen || 0);
+                    target.rmsOpen = Math.max(target.rmsOpen || 0, normItem.rmsOpen || 0);
+                    target.rmsClosed = Math.max(target.rmsClosed || 0, normItem.rmsClosed || 0);
+
+                    // Gabungkan 13 kategori Material Breakdown (jika satu baris berisi kategori tertentu dan baris lain kategori lainnya)
+                    MATERIAL_STATUS_LIST.forEach(statusName => {
+                        const c1 = parseInt(target.materialBreakdown?.[statusName]) || 0;
+                        const c2 = parseInt(normItem.materialBreakdown?.[statusName]) || 0;
+                        // Jika keduanya punya angka yang berbeda dari baris pecahan, jumlahkan jika saling melengkapi atau ambil nilai non-zero
+                        if (c1 === 0) {
+                            target.materialBreakdown[statusName] = c2;
+                        } else if (c2 > 0 && c1 !== c2) {
+                            target.materialBreakdown[statusName] = c1 + c2;
+                        }
+                    });
+
+                    // Gabungkan Today's PCS Highlight dari semua baris A/C Reg yang sama
+                    target.pcsHighlight = mergeMultilineNotes(target.pcsHighlight, normItem.pcsHighlight);
+
+                    // JC & MDR Status %
+                    if ((target.jcStatus.done + target.jcStatus.progress + target.jcStatus.open) === 0) {
+                        target.jcStatus = { ...normItem.jcStatus };
+                    }
+                    if ((target.mdrStatus.done + target.mdrStatus.progress + target.mdrStatus.open) === 0) {
+                        target.mdrStatus = { ...normItem.mdrStatus };
+                    }
+
+                    // JC & MDR Open by Skill
+                    ['AP', 'EA', 'CBN', 'STR', 'NDT'].forEach(sk => {
+                        const j1 = target.jcOpenBySkill[sk] || 0;
+                        const j2 = normItem.jcOpenBySkill[sk] || 0;
+                        target.jcOpenBySkill[sk] = j1 === 0 ? j2 : (j2 > 0 && j1 !== j2 ? j1 + j2 : j1);
+
+                        const m1 = target.mdrOpenBySkill[sk] || 0;
+                        const m2 = normItem.mdrOpenBySkill[sk] || 0;
+                        target.mdrOpenBySkill[sk] = m1 === 0 ? m2 : (m2 > 0 && m1 !== m2 ? m1 + m2 : m1);
+                    });
+
+                    const smartRem = computeSmartRemainingTat(target);
+                    if (smartRem && smartRem !== '-') {
+                        target.remainingTat = smartRem;
+                        target.remainingDaysRts = smartRem;
+                    }
+                }
+            });
+
+            return Array.from(mergedMap.values());
+        }
+
         // HELPER: PARSE TANGGAL PLAN RTS / REVISED RTS (MENDUKUNG FORMAT TEKS & SERIAL NUMBER EXCEL)
         function parseFlexibleDate(dateVal) {
             if (dateVal === null || dateVal === undefined || dateVal === '') return null;
@@ -2603,7 +2741,7 @@
             const record = {
                 no: idx + 1,
                 line: parsedLine,
-                reg: ac.reg || '-',
+                reg: String(ac.reg || '-').trim().toUpperCase(),
                 maintType: ac.maintType || '-',
                 customer: ac.customer || '-',
                 customerGroup: ac.customerGroup || '-',
@@ -2676,7 +2814,7 @@
             return record;
         }
 
-        let wipAircraftData = defaultWipAircraftData.map((item, idx) => normalizeAircraftRecord(item, idx));
+        let wipAircraftData = mergeDuplicateAircraftRecords(defaultWipAircraftData);
         sortAircraftByLine(wipAircraftData);
         let selectedWipIndex = 0;
         let wipModalMode = 'edit'; // 'edit' atau 'add'
@@ -2753,7 +2891,7 @@
             try {
                 const { data } = await supabaseClient.from('parking_state').select('layout_data').eq('id', 2).maybeSingle();
                 if (data && Array.isArray(data.layout_data) && data.layout_data.length > 0) {
-                    wipAircraftData = data.layout_data.map((item, idx) => normalizeAircraftRecord(item, idx));
+                    wipAircraftData = mergeDuplicateAircraftRecords(data.layout_data);
                     sortAircraftByLine(wipAircraftData);
                     if (selectedWipIndex >= wipAircraftData.length) selectedWipIndex = 0;
                     renderAllSyncedDashboards();
@@ -2783,7 +2921,6 @@
         // --- PEMBACAAN PINTAR EXCEL: MERGE CELL, HEADER ROW, & TANPA CEK FORMAT ---
         function formatExcelCellRawValue(cell) {
             if (!cell || cell.v === undefined || cell.v === null) return "";
-            // Jika cell memiliki formatted text (w) dan terlihat seperti tanggal/teks rapi, pertahankan
             if (cell.t === 'n' && cell.w && /[\/\-a-zA-Z]/.test(cell.w)) {
                 return String(cell.w).trim();
             }
@@ -2886,7 +3023,6 @@
                 resolvedHeaders.forEach((hdr, cIdx) => {
                     const val = rowCells[cIdx] !== undefined ? String(rowCells[cIdx]).trim() : "";
                     rowObj[hdr] = val;
-                    // Simpan juga versi murni dari baris header utama
                     const baseHdr = String(rawHeaders[cIdx] || '').trim();
                     if (baseHdr && !(baseHdr in rowObj)) {
                         rowObj[baseHdr] = val;
@@ -3049,9 +3185,8 @@
                         return;
                     }
 
-                    const importedRecords = [];
+                    const rawParsedList = [];
                     rawRows.forEach((r) => {
-                        // Terima nilai apa adanya selama masih dalam baris A/C Registrasi (termasuk hasil merge)
                         const regVal = smartPickField(r, ["A/C Reg", "AC Reg", "A/C Registration", "Reg", "REG", "Registrasi"], "").toUpperCase();
                         if (!regVal || regVal === "-" || regVal === "A/C REG" || regVal === "REG") return;
 
@@ -3067,7 +3202,7 @@
                         });
 
                         const tempRec = {
-                            no: importedRecords.length + 1,
+                            no: rawParsedList.length + 1,
                             line: lineVal,
                             reg: regVal,
                             maintType: smartPickField(r, ["Maint / Maintenance Type", "Maint", "Maintenance Type", "Maint Type"], "-"),
@@ -3134,29 +3269,25 @@
                             }
                         };
 
-                        // Kalkulasi pintar Remaining TAT (Date Plan RTS / Date Revise RTS - Today)
-                        const calculatedRemTat = computeSmartRemainingTat(tempRec);
-                        if (calculatedRemTat && calculatedRemTat !== '-') {
-                            tempRec.remainingTat = calculatedRemTat;
-                            tempRec.remainingDaysRts = calculatedRemTat;
-                        }
-
-                        importedRecords.push(normalizeAircraftRecord(tempRec, importedRecords.length));
+                        rawParsedList.push(tempRec);
                     });
+
+                    // Gabungkan seluruh baris dengan A/C Registrasi yang sama agar tidak ada duplikat di WIP & On Going Project
+                    const importedRecords = mergeDuplicateAircraftRecords(rawParsedList);
 
                     if (importedRecords.length === 0) {
                         alert("Tidak ditemukan baris data dengan kolom 'A/C Reg' / 'Reg' yang valid di dalam file Excel.");
                         return;
                     }
 
-                    if (confirm(`Ditemukan ${importedRecords.length} baris data pesawat dari Excel.\nGanti dan sinkronkan seluruh data WIP Dashboard TJ & On Going Project dengan file ini?`)) {
+                    if (confirm(`Ditemukan ${importedRecords.length} A/C Registrasi unik dari ${rawParsedList.length} baris Excel (baris duplikat/merge otomatis digabungkan).\nGanti dan sinkronkan seluruh data WIP Dashboard TJ & On Going Project?`)) {
                         sortAircraftByLine(importedRecords);
                         wipAircraftData = importedRecords;
                         selectedWipIndex = 0;
                         renderAllSyncedDashboards();
                         syncAllLockUI();
                         await saveWipToSupabase();
-                        alert("Import Excel berhasil! Data telah tersinkronisasi dan tersimpan ke database.");
+                        alert("Import Excel berhasil! Data telah digabungkan, tersinkronisasi, dan tersimpan ke database.");
                     }
                 } catch (err) {
                     console.error("Gagal import Excel:", err);
@@ -3712,7 +3843,6 @@
                 }
             };
 
-            // Sinkronisasi kalkulasi pintar Remaining TAT (Date Plan RTS / Date Revise RTS - Today)
             const smartRemTat = computeSmartRemainingTat(entryObj);
             if (smartRemTat && smartRemTat !== '-') {
                 entryObj.remainingTat = smartRemTat;
@@ -3725,8 +3855,10 @@
                 wipAircraftData.push(entryObj);
             }
 
+            // Pastikan tidak pernah ada A/C Registrasi ganda (gabungkan jika registrasi yang sama diinput ulang)
+            wipAircraftData = mergeDuplicateAircraftRecords(wipAircraftData);
             sortAircraftByLine(wipAircraftData);
-            const newIdx = wipAircraftData.indexOf(entryObj);
+            const newIdx = wipAircraftData.findIndex(item => item.reg === entryObj.reg);
             selectedWipIndex = newIdx >= 0 ? newIdx : 0;
 
             wipModalOverlay.style.display = 'none';
