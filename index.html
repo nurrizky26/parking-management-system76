@@ -188,6 +188,95 @@
             gap: 4px;
         }
 
+        /* --- FILTER FIND BY & SORT BY CONTROLS --- */
+        .sidebar-filter-box {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            margin-bottom: 6px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid #e2e8f0;
+            flex-shrink: 0;
+        }
+
+        .filter-input-group {
+            display: flex;
+            align-items: center;
+            gap: 3px;
+        }
+
+        .filter-control-input,
+        .filter-control-select {
+            width: 100%;
+            box-sizing: border-box;
+            background-color: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
+            padding: 3px 6px;
+            font-size: 9.5px;
+            font-weight: 600;
+            color: #0f172a;
+            font-family: inherit;
+        }
+
+        .filter-control-input:focus,
+        .filter-control-select:focus {
+            outline: none;
+            border-color: #2563eb;
+            background-color: #ffffff;
+        }
+
+        .filter-reset-btn {
+            background-color: #e2e8f0;
+            color: #334155;
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
+            padding: 3px 6px;
+            font-size: 9px;
+            font-weight: 800;
+            cursor: pointer;
+            white-space: nowrap;
+            flex-shrink: 0;
+            transition: background-color 0.15s, color 0.15s;
+        }
+
+        .filter-reset-btn:hover {
+            background-color: #cbd5e1;
+            color: #0f172a;
+        }
+
+        .prep-filter-bar {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+
+        .prep-filter-bar label {
+            font-size: 9.5px;
+            font-weight: 800;
+            color: #475569;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        .prep-filter-bar .filter-control-input {
+            width: 170px;
+            padding: 4px 8px;
+            font-size: 10px;
+        }
+
+        .prep-filter-bar .filter-control-select {
+            width: 155px;
+            padding: 4px 7px;
+            font-size: 10px;
+        }
+
+        .prep-filter-bar .filter-reset-btn {
+            padding: 4px 8px;
+            font-size: 9.5px;
+        }
+
         .wip-reg-list {
             display: flex;
             flex-direction: column;
@@ -737,6 +826,21 @@
             border: 1px solid #e2e8f0;
             vertical-align: middle;
             line-height: 1.3;
+        }
+
+        /* PERLEBAR LEBAR KOLOM A/C REG DAN PLAN RTS AGAR TIDAK MEMBUAT BARIS BARU KE BAWAH */
+        .htable-prep th.col-prep-reg,
+        .htable-prep td.col-prep-reg {
+            min-width: 115px;
+            width: 115px;
+            white-space: nowrap;
+        }
+
+        .htable-prep th.col-prep-plan-rts,
+        .htable-prep td.col-prep-plan-rts {
+            min-width: 130px;
+            width: 130px;
+            white-space: nowrap;
         }
 
         .htable-prep tbody tr:nth-child(even) {
@@ -1601,6 +1705,21 @@
                 <span>A/C Registration</span>
                 <span id="wipTotalCount" style="color:#2563eb; background:#dbeafe; padding:1px 6px; border-radius:4px; font-size:9.5px; white-space:nowrap;">A/C : 0</span>
             </div>
+            <!-- FIND BY & SORT BY + RESET -->
+            <div class="sidebar-filter-box">
+                <input type="text" id="wipFindInput" class="filter-control-input" placeholder="🔍 Find by Reg, Line, Cust...">
+                <div class="filter-input-group">
+                    <select id="wipSortSelect" class="filter-control-select" title="Sort By">
+                        <option value="line">Sort By: Line (Default)</option>
+                        <option value="reg">Sort By: A/C Reg (A-Z)</option>
+                        <option value="planRts">Sort By: Plan RTS</option>
+                        <option value="remTat">Sort By: Remaining TAT</option>
+                        <option value="customer">Sort By: Customer</option>
+                        <option value="progress">Sort By: Progress (%)</option>
+                    </select>
+                    <button type="button" id="wipResetFilterBtn" class="filter-reset-btn" title="Reset Find By & Sort By">↺ Reset</button>
+                </div>
+            </div>
             <div class="wip-reg-list" id="wipRegList"></div>
         </div>
 
@@ -1640,6 +1759,21 @@
                 <span>A/C Registration</span>
                 <span id="ogpTotalCount" style="color:#2563eb; background:#dbeafe; padding:1px 6px; border-radius:4px; font-size:9.5px; white-space:nowrap;">A/C : 0</span>
             </div>
+            <!-- FIND BY & SORT BY + RESET -->
+            <div class="sidebar-filter-box">
+                <input type="text" id="ogpFindInput" class="filter-control-input" placeholder="🔍 Find by Reg, Line, Cust...">
+                <div class="filter-input-group">
+                    <select id="ogpSortSelect" class="filter-control-select" title="Sort By">
+                        <option value="line">Sort By: Line (Default)</option>
+                        <option value="reg">Sort By: A/C Reg (A-Z)</option>
+                        <option value="planRts">Sort By: Plan RTS</option>
+                        <option value="remTat">Sort By: Remaining TAT</option>
+                        <option value="customer">Sort By: Customer</option>
+                        <option value="progress">Sort By: Progress (%)</option>
+                    </select>
+                    <button type="button" id="ogpResetFilterBtn" class="filter-reset-btn" title="Reset Find By & Sort By">↺ Reset</button>
+                </div>
+            </div>
             <div class="wip-reg-list" id="ogpRegList"></div>
         </div>
 
@@ -1674,6 +1808,20 @@
                 <div class="wip-selected-info">
                     <span class="wip-selected-reg">PROJECT PREPARATION</span>
                     <span class="wip-selected-meta" id="prepTotalMeta">A/C : 0</span>
+                    <!-- FIND BY & SORT BY + RESET -->
+                    <div class="prep-filter-bar">
+                        <input type="text" id="prepFindInput" class="filter-control-input" placeholder="🔍 Find by Reg, Line, Cust, Gate...">
+                        <select id="prepSortSelect" class="filter-control-select" title="Sort By">
+                            <option value="line">Sort By: Line (Default)</option>
+                            <option value="reg">Sort By: A/C Reg (A-Z)</option>
+                            <option value="customerGroup">Sort By: Customer Group</option>
+                            <option value="planDateStart">Sort By: Plan Date Start</option>
+                            <option value="planRts">Sort By: Plan RTS</option>
+                            <option value="remHangarIn">Sort By: Rem. Day Hangar In</option>
+                            <option value="maintType">Sort By: Maint Type</option>
+                        </select>
+                        <button type="button" id="prepResetFilterBtn" class="filter-reset-btn" title="Reset Find By & Sort By">↺ Reset</button>
+                    </div>
                 </div>
                 <div class="wip-mode-switcher">
                     <div class="wip-edit-toolbar" style="border-left:none; padding-left:0;">
@@ -2484,7 +2632,6 @@
             if (!isMeaningfulField(a)) return b || '-';
             if (!isMeaningfulField(b)) return a;
             if (a.toLowerCase() === b.toLowerCase()) return a;
-            // Jika salah satu merupakan bagian dari yang lain, pilih yang lebih lengkap
             if (a.toLowerCase().includes(b.toLowerCase())) return a;
             if (b.toLowerCase().includes(a.toLowerCase())) return b;
             return a;
@@ -2540,7 +2687,6 @@
                     target.phaseBarchart = pickMergedText(target.phaseBarchart, normItem.phaseBarchart);
                     target.nextTarget = mergeMultilineNotes(target.nextTarget, normItem.nextTarget).replace(/\n/g, ' | ');
 
-                    // Status komponen utama: prioritaskan NOT INSTALLED jika salah satu baris mencatat NOT INSTALLED
                     ['eng1', 'eng2', 'apu', 'lg'].forEach(compKey => {
                         const v1 = String(target[compKey] || '').toUpperCase();
                         const v2 = String(normItem[compKey] || '').toUpperCase();
@@ -2559,16 +2705,13 @@
                     target.asdcsCheck = pickMergedText(target.asdcsCheck, normItem.asdcsCheck);
                     target.materialUpdate = pickMergedText(target.materialUpdate, normItem.materialUpdate);
 
-                    // Angka akumulatif / maksimum jika terpecah di beberapa baris
                     target.sgapOpen = Math.max(target.sgapOpen || 0, normItem.sgapOpen || 0);
                     target.rmsOpen = Math.max(target.rmsOpen || 0, normItem.rmsOpen || 0);
                     target.rmsClosed = Math.max(target.rmsClosed || 0, normItem.rmsClosed || 0);
 
-                    // Gabungkan 13 kategori Material Breakdown (jika satu baris berisi kategori tertentu dan baris lain kategori lainnya)
                     MATERIAL_STATUS_LIST.forEach(statusName => {
                         const c1 = parseInt(target.materialBreakdown?.[statusName]) || 0;
                         const c2 = parseInt(normItem.materialBreakdown?.[statusName]) || 0;
-                        // Jika keduanya punya angka yang berbeda dari baris pecahan, jumlahkan jika saling melengkapi atau ambil nilai non-zero
                         if (c1 === 0) {
                             target.materialBreakdown[statusName] = c2;
                         } else if (c2 > 0 && c1 !== c2) {
@@ -2576,10 +2719,8 @@
                         }
                     });
 
-                    // Gabungkan Today's PCS Highlight dari semua baris A/C Reg yang sama
                     target.pcsHighlight = mergeMultilineNotes(target.pcsHighlight, normItem.pcsHighlight);
 
-                    // JC & MDR Status %
                     if ((target.jcStatus.done + target.jcStatus.progress + target.jcStatus.open) === 0) {
                         target.jcStatus = { ...normItem.jcStatus };
                     }
@@ -2587,7 +2728,6 @@
                         target.mdrStatus = { ...normItem.mdrStatus };
                     }
 
-                    // JC & MDR Open by Skill
                     ['AP', 'EA', 'CBN', 'STR', 'NDT'].forEach(sk => {
                         const j1 = target.jcOpenBySkill[sk] || 0;
                         const j2 = normItem.jcOpenBySkill[sk] || 0;
@@ -2613,7 +2753,6 @@
         function parseFlexibleDate(dateVal) {
             if (dateVal === null || dateVal === undefined || dateVal === '') return null;
 
-            // Jika berupa Excel serial number (angka hari sejak 1899-12-30)
             if (typeof dateVal === 'number' && !isNaN(dateVal) && dateVal > 20000) {
                 const utcDays = Math.floor(dateVal - 25569);
                 const utcValue = utcDays * 86400 * 1000;
@@ -2823,12 +2962,23 @@
         sortAircraftByLine(prepAircraftData);
         let prepEditIndex = -1;
 
+        // STATE FIND BY & SORT BY UNTUK MASING-MASING TAB
+        let wipFindQuery = '';
+        let wipSortBy = 'line';
+        let ogpFindQuery = '';
+        let ogpSortBy = 'line';
+        let prepFindQuery = '';
+        let prepSortBy = 'line';
+
         // ELEMEN WIP DASHBOARD TJ
         const wipRegListEl = document.getElementById('wipRegList');
         const wipTotalCountEl = document.getElementById('wipTotalCount');
         const wipHeaderRegEl = document.getElementById('wipHeaderReg');
         const wipHeaderMetaEl = document.getElementById('wipHeaderMeta');
         const wipPaneSummaryEl = document.getElementById('wipPaneSummary');
+        const wipFindInput = document.getElementById('wipFindInput');
+        const wipSortSelect = document.getElementById('wipSortSelect');
+        const wipResetFilterBtn = document.getElementById('wipResetFilterBtn');
 
         const wipLockUnlockBtn = document.getElementById('wipLockUnlockBtn');
         const wipStatusIndicator = document.getElementById('wipStatusIndicator');
@@ -2845,6 +2995,9 @@
         const ogpHeaderRegEl = document.getElementById('ogpHeaderReg');
         const ogpHeaderMetaEl = document.getElementById('ogpHeaderMeta');
         const ogpTableContainerEl = document.getElementById('ogpTableContainer');
+        const ogpFindInput = document.getElementById('ogpFindInput');
+        const ogpSortSelect = document.getElementById('ogpSortSelect');
+        const ogpResetFilterBtn = document.getElementById('ogpResetFilterBtn');
 
         const ogpLockUnlockBtn = document.getElementById('ogpLockUnlockBtn');
         const ogpStatusIndicator = document.getElementById('ogpStatusIndicator');
@@ -2857,6 +3010,9 @@
         // ELEMEN PROJECT PREPARATION
         const prepTotalMetaEl = document.getElementById('prepTotalMeta');
         const prepTableContainerEl = document.getElementById('prepTableContainer');
+        const prepFindInput = document.getElementById('prepFindInput');
+        const prepSortSelect = document.getElementById('prepSortSelect');
+        const prepResetFilterBtn = document.getElementById('prepResetFilterBtn');
         const prepLockUnlockBtn = document.getElementById('prepLockUnlockBtn');
         const prepStatusIndicator = document.getElementById('prepStatusIndicator');
         const prepExportBtn = document.getElementById('prepExportBtn');
@@ -3855,7 +4011,6 @@
                 wipAircraftData.push(entryObj);
             }
 
-            // Pastikan tidak pernah ada A/C Registrasi ganda (gabungkan jika registrasi yang sama diinput ulang)
             wipAircraftData = mergeDuplicateAircraftRecords(wipAircraftData);
             sortAircraftByLine(wipAircraftData);
             const newIdx = wipAircraftData.findIndex(item => item.reg === entryObj.reg);
@@ -3867,15 +4022,83 @@
             await saveWipToSupabase();
         });
 
-        function renderRegListInto(listContainerEl, countBadgeEl) {
-            countBadgeEl.textContent = `A/C : ${wipAircraftData.length}`;
+        // --- HELPER FILTER & SORT UNTUK WIP DASHBOARD TJ, ON GOING PROJECT & PROJECT PREPARATION ---
+        function extractFirstNumber(valStr, fallback = 999999) {
+            const m = String(valStr || '').match(/-?\d+(\.\d+)?/);
+            return m ? parseFloat(m[0]) : fallback;
+        }
+
+        function getFilteredSortedWipList(queryStr, sortKey) {
+            const q = String(queryStr || '').trim().toLowerCase();
+            let list = wipAircraftData.map((ac, originalIndex) => ({ ac, originalIndex }));
+
+            if (q) {
+                list = list.filter(({ ac }) => {
+                    const haystack = [
+                        ac.reg,
+                        ac.line,
+                        ac.maintType,
+                        ac.customer,
+                        ac.customerGroup,
+                        ac.lineManager,
+                        ac.planRts,
+                        ac.reviseRts,
+                        ac.phaseBarchart
+                    ].join(' ').toLowerCase();
+                    return haystack.includes(q);
+                });
+            }
+
+            list.sort((a, b) => {
+                const A = a.ac;
+                const B = b.ac;
+                if (sortKey === 'reg') {
+                    return String(A.reg || '').localeCompare(String(B.reg || ''));
+                } else if (sortKey === 'planRts') {
+                    const da = parseFlexibleDate(A.reviseRts) || parseFlexibleDate(A.planRts);
+                    const db = parseFlexibleDate(B.reviseRts) || parseFlexibleDate(B.planRts);
+                    const ta = da ? da.getTime() : Number.MAX_SAFE_INTEGER;
+                    const tb = db ? db.getTime() : Number.MAX_SAFE_INTEGER;
+                    return ta - tb;
+                } else if (sortKey === 'remTat') {
+                    const ra = extractFirstNumber(computeSmartRemainingTat(A), 999999);
+                    const rb = extractFirstNumber(computeSmartRemainingTat(B), 999999);
+                    return ra - rb;
+                } else if (sortKey === 'customer') {
+                    return String(A.customer || '').localeCompare(String(B.customer || ''));
+                } else if (sortKey === 'progress') {
+                    const pa = extractFirstNumber(A.progress, 0);
+                    const pb = extractFirstNumber(B.progress, 0);
+                    return pb - pa;
+                } else {
+                    const ka = extractLineSortKey(A.line);
+                    const kb = extractLineSortKey(B.line);
+                    if (ka.hangar !== kb.hangar) return ka.hangar - kb.hangar;
+                    if (ka.line !== kb.line) return ka.line - kb.line;
+                    return ka.raw.localeCompare(kb.raw);
+                }
+            });
+
+            return list;
+        }
+
+        function renderRegListInto(listContainerEl, countBadgeEl, queryStr, sortKey) {
+            const filteredList = getFilteredSortedWipList(queryStr, sortKey);
+            countBadgeEl.textContent = queryStr.trim()
+                ? `A/C : ${filteredList.length}/${wipAircraftData.length}`
+                : `A/C : ${wipAircraftData.length}`;
             listContainerEl.innerHTML = '';
 
-            wipAircraftData.forEach((ac, idx) => {
+            if (filteredList.length === 0) {
+                listContainerEl.innerHTML = `<div style="font-size:10px; color:#64748b; text-align:center; padding:12px 4px;">Tidak ditemukan A/C yang cocok.</div>`;
+                return;
+            }
+
+            filteredList.forEach(({ ac, originalIndex }) => {
                 const btn = document.createElement('button');
                 btn.type = 'button';
                 const rtsColorClass = getPlanRtsColorClass(ac.planRts, ac.reviseRts);
-                btn.className = `wip-reg-btn ${rtsColorClass} ${idx === selectedWipIndex ? 'active' : ''}`;
+                btn.className = `wip-reg-btn ${rtsColorClass} ${originalIndex === selectedWipIndex ? 'active' : ''}`;
                 btn.innerHTML = `
                     <div class="wip-reg-top">
                         <span>${ac.reg}</span>
@@ -3884,12 +4107,87 @@
                     <div class="wip-reg-sub">${ac.maintType} • RTS: ${ac.planRts}</div>
                 `;
                 btn.addEventListener('click', () => {
-                    selectedWipIndex = idx;
+                    selectedWipIndex = originalIndex;
                     renderAllSyncedDashboards();
                 });
                 listContainerEl.appendChild(btn);
             });
         }
+
+        // EVENT LISTENER FIND BY, SORT BY & RESET UNTUK WIP DASHBOARD TJ
+        wipFindInput.addEventListener('input', (e) => {
+            wipFindQuery = e.target.value;
+            const matches = getFilteredSortedWipList(wipFindQuery, wipSortBy);
+            if (matches.length > 0 && !matches.some(m => m.originalIndex === selectedWipIndex)) {
+                selectedWipIndex = matches[0].originalIndex;
+            }
+            renderAllSyncedDashboards();
+        });
+
+        wipSortSelect.addEventListener('change', (e) => {
+            wipSortBy = e.target.value;
+            const matches = getFilteredSortedWipList(wipFindQuery, wipSortBy);
+            if (matches.length > 0 && !matches.some(m => m.originalIndex === selectedWipIndex)) {
+                selectedWipIndex = matches[0].originalIndex;
+            }
+            renderRegListInto(wipRegListEl, wipTotalCountEl, wipFindQuery, wipSortBy);
+        });
+
+        wipResetFilterBtn.addEventListener('click', () => {
+            wipFindQuery = '';
+            wipSortBy = 'line';
+            wipFindInput.value = '';
+            wipSortSelect.value = 'line';
+            if (wipAircraftData.length > 0) selectedWipIndex = 0;
+            renderAllSyncedDashboards();
+        });
+
+        // EVENT LISTENER FIND BY, SORT BY & RESET UNTUK ON GOING PROJECT
+        ogpFindInput.addEventListener('input', (e) => {
+            ogpFindQuery = e.target.value;
+            const matches = getFilteredSortedWipList(ogpFindQuery, ogpSortBy);
+            if (matches.length > 0 && !matches.some(m => m.originalIndex === selectedWipIndex)) {
+                selectedWipIndex = matches[0].originalIndex;
+            }
+            renderAllSyncedDashboards();
+        });
+
+        ogpSortSelect.addEventListener('change', (e) => {
+            ogpSortBy = e.target.value;
+            const matches = getFilteredSortedWipList(ogpFindQuery, ogpSortBy);
+            if (matches.length > 0 && !matches.some(m => m.originalIndex === selectedWipIndex)) {
+                selectedWipIndex = matches[0].originalIndex;
+            }
+            renderRegListInto(ogpRegListEl, ogpTotalCountEl, ogpFindQuery, ogpSortBy);
+        });
+
+        ogpResetFilterBtn.addEventListener('click', () => {
+            ogpFindQuery = '';
+            ogpSortBy = 'line';
+            ogpFindInput.value = '';
+            ogpSortSelect.value = 'line';
+            if (wipAircraftData.length > 0) selectedWipIndex = 0;
+            renderAllSyncedDashboards();
+        });
+
+        // EVENT LISTENER FIND BY, SORT BY & RESET UNTUK PROJECT PREPARATION
+        prepFindInput.addEventListener('input', (e) => {
+            prepFindQuery = e.target.value;
+            renderProjectPreparationTable();
+        });
+
+        prepSortSelect.addEventListener('change', (e) => {
+            prepSortBy = e.target.value;
+            renderProjectPreparationTable();
+        });
+
+        prepResetFilterBtn.addEventListener('click', () => {
+            prepFindQuery = '';
+            prepSortBy = 'line';
+            prepFindInput.value = '';
+            prepSortSelect.value = 'line';
+            renderProjectPreparationTable();
+        });
 
         function escapeHtmlText(str) {
             return String(str ?? '')
@@ -4209,26 +4507,75 @@
 
         // --- RENDER TAB PROJECT PREPARATION (HORIZONTAL TABLE TANPA LIST A/C REGISTRASI) ---
         function renderProjectPreparationTable() {
-            prepTotalMetaEl.textContent = `A/C : ${prepAircraftData.length}`;
+            const q = String(prepFindQuery || '').trim().toLowerCase();
+            let mappedRows = prepAircraftData.map((item, originalIndex) => ({ item, originalIndex }));
+
+            if (q) {
+                mappedRows = mappedRows.filter(({ item }) => {
+                    const haystack = [
+                        item.line,
+                        item.reg,
+                        item.customerGroup,
+                        item.planDateStart,
+                        item.planRts,
+                        item.remainingDayToHangarIn,
+                        item.maintType,
+                        item.updatePlanningGate
+                    ].join(' ').toLowerCase();
+                    return haystack.includes(q);
+                });
+            }
+
+            mappedRows.sort((a, b) => {
+                const A = a.item;
+                const B = b.item;
+                if (prepSortBy === 'reg') {
+                    return String(A.reg || '').localeCompare(String(B.reg || ''));
+                } else if (prepSortBy === 'customerGroup') {
+                    return String(A.customerGroup || '').localeCompare(String(B.customerGroup || ''));
+                } else if (prepSortBy === 'planDateStart') {
+                    const da = parseFlexibleDate(A.planDateStart);
+                    const db = parseFlexibleDate(B.planDateStart);
+                    return (da ? da.getTime() : Number.MAX_SAFE_INTEGER) - (db ? db.getTime() : Number.MAX_SAFE_INTEGER);
+                } else if (prepSortBy === 'planRts') {
+                    const da = parseFlexibleDate(A.planRts);
+                    const db = parseFlexibleDate(B.planRts);
+                    return (da ? da.getTime() : Number.MAX_SAFE_INTEGER) - (db ? db.getTime() : Number.MAX_SAFE_INTEGER);
+                } else if (prepSortBy === 'remHangarIn') {
+                    return extractFirstNumber(A.remainingDayToHangarIn, 999999) - extractFirstNumber(B.remainingDayToHangarIn, 999999);
+                } else if (prepSortBy === 'maintType') {
+                    return String(A.maintType || '').localeCompare(String(B.maintType || ''));
+                } else {
+                    const ka = extractLineSortKey(A.line);
+                    const kb = extractLineSortKey(B.line);
+                    if (ka.hangar !== kb.hangar) return ka.hangar - kb.hangar;
+                    if (ka.line !== kb.line) return ka.line - kb.line;
+                    return ka.raw.localeCompare(kb.raw);
+                }
+            });
+
+            prepTotalMetaEl.textContent = q
+                ? `A/C : ${mappedRows.length}/${prepAircraftData.length}`
+                : `A/C : ${prepAircraftData.length}`;
 
             const actionHeader = isEditAllowed ? `<th style="text-align:center; width:110px;">Aksi</th>` : '';
-            const rowsHtml = prepAircraftData.map((item, idx) => {
+            const rowsHtml = mappedRows.map(({ item, originalIndex }) => {
                 const actionCell = isEditAllowed ? `
                     <td style="text-align:center; white-space:nowrap;">
-                        <button type="button" onclick="openPrepModal(${idx})" style="background:#d97706; color:#fff; border:none; border-radius:3px; padding:3px 7px; font-size:9.5px; font-weight:700; cursor:pointer; margin-right:3px;">✏️</button>
-                        <button type="button" onclick="deletePrepRecord(${idx})" style="background:#dc2626; color:#fff; border:none; border-radius:3px; padding:3px 7px; font-size:9.5px; font-weight:700; cursor:pointer;">🗑️</button>
+                        <button type="button" onclick="openPrepModal(${originalIndex})" style="background:#d97706; color:#fff; border:none; border-radius:3px; padding:3px 7px; font-size:9.5px; font-weight:700; cursor:pointer; margin-right:3px;">✏️</button>
+                        <button type="button" onclick="deletePrepRecord(${originalIndex})" style="background:#dc2626; color:#fff; border:none; border-radius:3px; padding:3px 7px; font-size:9.5px; font-weight:700; cursor:pointer;">🗑️</button>
                     </td>
                 ` : '';
 
                 return `
                     <tr>
-                        <td><strong>${escapeHtmlText(item.line)}</strong></td>
-                        <td><strong style="color:#1e3a8a;">${escapeHtmlText(item.reg)}</strong></td>
-                        <td>${escapeHtmlText(item.customerGroup)}</td>
-                        <td>${escapeHtmlText(item.planDateStart)}</td>
-                        <td>${escapeHtmlText(item.planRts)}</td>
-                        <td><span style="background:#e0f2fe; color:#0c4a6e; padding:2px 7px; border-radius:3px; font-weight:800;">${escapeHtmlText(item.remainingDayToHangarIn)}</span></td>
-                        <td style="color:#2563eb; font-weight:700;">${escapeHtmlText(item.maintType)}</td>
+                        <td style="white-space:nowrap;"><strong>${escapeHtmlText(item.line)}</strong></td>
+                        <td class="col-prep-reg"><strong style="color:#1e3a8a;">${escapeHtmlText(item.reg)}</strong></td>
+                        <td style="white-space:nowrap;">${escapeHtmlText(item.customerGroup)}</td>
+                        <td style="white-space:nowrap;">${escapeHtmlText(item.planDateStart)}</td>
+                        <td class="col-prep-plan-rts">${escapeHtmlText(item.planRts)}</td>
+                        <td style="white-space:nowrap;"><span style="background:#e0f2fe; color:#0c4a6e; padding:2px 7px; border-radius:3px; font-weight:800;">${escapeHtmlText(item.remainingDayToHangarIn)}</span></td>
+                        <td style="color:#2563eb; font-weight:700; white-space:nowrap;">${escapeHtmlText(item.maintType)}</td>
                         <td>${escapeHtmlText(item.updatePlanningGate)}</td>
                         ${actionCell}
                     </tr>
@@ -4241,10 +4588,10 @@
                         <thead>
                             <tr>
                                 <th>Line</th>
-                                <th>A/C Reg</th>
+                                <th class="col-prep-reg">A/C Reg</th>
                                 <th>Customer Group</th>
                                 <th>Plan Date Start</th>
-                                <th>Plan RTS</th>
+                                <th class="col-prep-plan-rts">Plan RTS</th>
                                 <th>Remaining Day To Hangar in</th>
                                 <th>Maint Type</th>
                                 <th>Update Planning Gate</th>
@@ -4252,7 +4599,7 @@
                             </tr>
                         </thead>
                         <tbody>
-                            ${rowsHtml.length > 0 ? rowsHtml : `<tr><td colspan="${isEditAllowed ? 9 : 8}" style="text-align:center; color:#64748b; padding:20px;">Belum ada data Project Preparation.</td></tr>`}
+                            ${rowsHtml.length > 0 ? rowsHtml : `<tr><td colspan="${isEditAllowed ? 9 : 8}" style="text-align:center; color:#64748b; padding:20px;">Belum ada data Project Preparation yang sesuai.</td></tr>`}
                         </tbody>
                     </table>
                 </div>
@@ -4260,8 +4607,8 @@
         }
 
         function renderAllSyncedDashboards() {
-            renderRegListInto(wipRegListEl, wipTotalCountEl);
-            renderRegListInto(ogpRegListEl, ogpTotalCountEl);
+            renderRegListInto(wipRegListEl, wipTotalCountEl, wipFindQuery, wipSortBy);
+            renderRegListInto(ogpRegListEl, ogpTotalCountEl, ogpFindQuery, ogpSortBy);
             renderWipContent();
             renderOnGoingProjectContent();
             renderProjectPreparationTable();
