@@ -1599,12 +1599,12 @@
         <div class="wip-sidebar">
             <div class="wip-sidebar-title">
                 <span>A/C Registration</span>
-                <span id="wipTotalCount" style="color:#2563eb; background:#dbeafe; padding:1px 6px; border-radius:4px; font-size:9.5px; white-space:nowrap;">A/C Total : 0</span>
+                <span id="wipTotalCount" style="color:#2563eb; background:#dbeafe; padding:1px 6px; border-radius:4px; font-size:9.5px; white-space:nowrap;">A/C : 0</span>
             </div>
             <div class="wip-reg-list" id="wipRegList"></div>
         </div>
 
-        <!-- KANAN: KONTEN SUMMARY (TANPA SHEET DETAIL) -->
+        <!-- KANAN: KONTEN SUMMARY (TANPA SHEET DETAIL & TANPA BUTTON SUMMARY) -->
         <div class="wip-main">
             <div class="wip-topbar">
                 <div class="wip-selected-info">
@@ -1612,10 +1612,8 @@
                     <span class="wip-selected-meta" id="wipHeaderMeta">-</span>
                 </div>
                 <div class="wip-mode-switcher">
-                    <button type="button" class="wip-option-btn active" id="btnOptionSummary" data-mode="summary"></button>
-
                     <!-- KONTROL MODE VIEW / EDIT DI PALING KANAN -->
-                    <div class="wip-edit-toolbar">
+                    <div class="wip-edit-toolbar" style="border-left:none; padding-left:0;">
                         <span class="wip-status-badge" id="wipStatusIndicator">Mode: Locked (View Only)</span>
                         <button type="button" class="wip-action-btn wip-btn-export" id="wipExportBtn" title="Export Semua Data ke Excel (.xlsx)">📤 Export Excel</button>
                         <button type="button" class="wip-action-btn wip-btn-import" id="wipImportBtn" title="Import Data dari Excel (.xlsx)">📥 Import Excel</button>
@@ -1640,7 +1638,7 @@
         <div class="wip-sidebar">
             <div class="wip-sidebar-title">
                 <span>A/C Registration</span>
-                <span id="ogpTotalCount" style="color:#2563eb; background:#dbeafe; padding:1px 6px; border-radius:4px; font-size:9.5px; white-space:nowrap;">A/C Total : 0</span>
+                <span id="ogpTotalCount" style="color:#2563eb; background:#dbeafe; padding:1px 6px; border-radius:4px; font-size:9.5px; white-space:nowrap;">A/C : 0</span>
             </div>
             <div class="wip-reg-list" id="ogpRegList"></div>
         </div>
@@ -1808,11 +1806,11 @@
                 </div>
                 <div class="wip-field">
                     <label>Remaining Days to RTS</label>
-                    <input type="text" id="wipInRemDays" placeholder="5 Days">
+                    <input type="text" id="wipInRemDays" placeholder="Otomatis dari RTS - Today">
                 </div>
                 <div class="wip-field">
-                    <label>Remaining TAT</label>
-                    <input type="text" id="wipInRemTat" placeholder="5 Days (Day 20/24)">
+                    <label>Remaining TAT (RTS - Today)</label>
+                    <input type="text" id="wipInRemTat" placeholder="Otomatis dari RTS - Today">
                 </div>
                 <div class="wip-field">
                     <label>Phase / Fase Barchart</label>
@@ -2473,11 +2471,29 @@
             dataList.forEach((item, idx) => { item.no = idx + 1; });
         }
 
-        // HELPER: PARSE TANGGAL PLAN RTS & TENTUKAN CLASS WARNA KOTAK REGISTRASI
-        function parseFlexibleDate(dateStr) {
-            if (!dateStr) return null;
-            const s = String(dateStr).trim();
+        // HELPER: PARSE TANGGAL PLAN RTS / REVISED RTS (MENDUKUNG FORMAT TEKS & SERIAL NUMBER EXCEL)
+        function parseFlexibleDate(dateVal) {
+            if (dateVal === null || dateVal === undefined || dateVal === '') return null;
+
+            // Jika berupa Excel serial number (angka hari sejak 1899-12-30)
+            if (typeof dateVal === 'number' && !isNaN(dateVal) && dateVal > 20000) {
+                const utcDays = Math.floor(dateVal - 25569);
+                const utcValue = utcDays * 86400 * 1000;
+                const d = new Date(utcValue);
+                return new Date(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate());
+            }
+
+            const s = String(dateVal).trim();
             if (!s || s === '-') return null;
+
+            if (/^\d{5}(\.\d+)?$/.test(s)) {
+                const num = parseFloat(s);
+                if (num > 20000) {
+                    const utcDays = Math.floor(num - 25569);
+                    const d = new Date(utcDays * 86400 * 1000);
+                    return new Date(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate());
+                }
+            }
 
             const monthMap = {
                 jan: 0, january: 0, januari: 0,
@@ -2505,22 +2521,56 @@
                 }
             }
 
+            const mdyText = s.match(/^([A-Za-z]+)[\s\-\/\.]+(\d{1,2})[\s,\-\/\.]+(\d{2,4})$/);
+            if (mdyText) {
+                const mKey = mdyText[1].toLowerCase();
+                const day = parseInt(mdyText[2], 10);
+                let year = parseInt(mdyText[3], 10);
+                if (year < 100) year += 2000;
+                if (monthMap.hasOwnProperty(mKey)) {
+                    return new Date(year, monthMap[mKey], day);
+                }
+            }
+
             const ymdNum = s.match(/^(\d{4})[\-\/](\d{1,2})[\-\/](\d{1,2})$/);
             if (ymdNum) {
                 return new Date(parseInt(ymdNum[1], 10), parseInt(ymdNum[2], 10) - 1, parseInt(ymdNum[3], 10));
             }
 
-            const dmyNum = s.match(/^(\d{1,2})[\-\/](\d{1,2})[\-\/](\d{4})$/);
+            const dmyNum = s.match(/^(\d{1,2})[\-\/](\d{1,2})[\-\/](\d{2,4})$/);
             if (dmyNum) {
-                return new Date(parseInt(dmyNum[3], 10), parseInt(dmyNum[2], 10) - 1, parseInt(dmyNum[1], 10));
+                let year = parseInt(dmyNum[3], 10);
+                if (year < 100) year += 2000;
+                return new Date(year, parseInt(dmyNum[2], 10) - 1, parseInt(dmyNum[1], 10));
             }
 
             const parsed = new Date(s);
             return isNaN(parsed.getTime()) ? null : parsed;
         }
 
-        function getPlanRtsColorClass(planRtsStr) {
-            const targetDate = parseFlexibleDate(planRtsStr);
+        // PEMBACAAN PINTAR REMAINING TAT: (DATE REVISE RTS / DATE PLAN RTS) - TODAY
+        function computeSmartRemainingTat(ac) {
+            const revDate = parseFlexibleDate(ac.reviseRts);
+            const planDate = parseFlexibleDate(ac.planRts);
+            const targetDate = revDate || planDate;
+
+            if (!targetDate) {
+                return ac.remainingTat || ac.remainingDaysRts || '-';
+            }
+
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+            targetDate.setHours(0, 0, 0, 0);
+
+            const diffDays = Math.round((targetDate.getTime() - today.getTime()) / (1000 * 60 * 60 * 24));
+            if (diffDays === 1 || diffDays === -1) {
+                return `${diffDays} Day`;
+            }
+            return `${diffDays} Days`;
+        }
+
+        function getPlanRtsColorClass(planRtsStr, reviseRtsStr) {
+            const targetDate = parseFlexibleDate(reviseRtsStr) || parseFlexibleDate(planRtsStr);
             if (!targetDate) return 'rts-white';
 
             const today = new Date();
@@ -2550,7 +2600,7 @@
             const parsedLine = ac.line || (ac.lineLm ? ac.lineLm.split('/')[0].trim() : '-');
             const parsedLm = ac.lineManager || (ac.lineLm && ac.lineLm.includes('/') ? ac.lineLm.split('/')[1].trim() : '-');
 
-            return {
+            const record = {
                 no: idx + 1,
                 line: parsedLine,
                 reg: ac.reg || '-',
@@ -2617,6 +2667,13 @@
                     NDT: parseInt(ac.mdrOpenBySkill?.NDT) || 0
                 }
             };
+
+            const smartRem = computeSmartRemainingTat(record);
+            if (smartRem && smartRem !== '-') {
+                record.remainingTat = smartRem;
+                record.remainingDaysRts = smartRem;
+            }
+            return record;
         }
 
         let wipAircraftData = defaultWipAircraftData.map((item, idx) => normalizeAircraftRecord(item, idx));
@@ -2723,6 +2780,152 @@
             } catch (err) {}
         }
 
+        // --- PEMBACAAN PINTAR EXCEL: MERGE CELL, HEADER ROW, & TANPA CEK FORMAT ---
+        function formatExcelCellRawValue(cell) {
+            if (!cell || cell.v === undefined || cell.v === null) return "";
+            // Jika cell memiliki formatted text (w) dan terlihat seperti tanggal/teks rapi, pertahankan
+            if (cell.t === 'n' && cell.w && /[\/\-a-zA-Z]/.test(cell.w)) {
+                return String(cell.w).trim();
+            }
+            if (cell.v instanceof Date) {
+                const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+                const d = cell.v;
+                return `${String(d.getDate()).padStart(2, '0')} ${months[d.getMonth()]} ${d.getFullYear()}`;
+            }
+            return String(cell.v).trim();
+        }
+
+        function fillMergedCellsAndExtractGrid(worksheet) {
+            const ref = worksheet['!ref'];
+            if (!ref) return [];
+            const range = XLSX.utils.decode_range(ref);
+            const grid = [];
+
+            for (let r = range.s.r; r <= range.e.r; r++) {
+                const rowArr = [];
+                for (let c = range.s.c; c <= range.e.c; c++) {
+                    const addr = XLSX.utils.encode_cell({ r, c });
+                    rowArr.push(formatExcelCellRawValue(worksheet[addr]));
+                }
+                grid.push(rowArr);
+            }
+
+            // Propagasi seluruh sel yang di-merge ke setiap baris/kolom dalam range merge-nya
+            const merges = worksheet['!merges'] || [];
+            merges.forEach(m => {
+                const topLeftAddr = XLSX.utils.encode_cell({ r: m.s.r, c: m.s.c });
+                const topLeftVal = formatExcelCellRawValue(worksheet[topLeftAddr]);
+                for (let r = m.s.r; r <= m.e.r; r++) {
+                    for (let c = m.s.c; c <= m.e.c; c++) {
+                        const gr = r - range.s.r;
+                        const gc = c - range.s.c;
+                        if (grid[gr] && (grid[gr][gc] === "" || grid[gr][gc] === undefined)) {
+                            grid[gr][gc] = topLeftVal;
+                        }
+                    }
+                }
+            });
+
+            return grid;
+        }
+
+        function normalizeHeaderKey(str) {
+            return String(str || '')
+                .toLowerCase()
+                .replace(/[\r\n\t]+/g, ' ')
+                .replace(/[^a-z0-9%#]+/g, ' ')
+                .trim();
+        }
+
+        function buildSmartObjectsFromWorksheet(worksheet, headerKeywords) {
+            const grid = fillMergedCellsAndExtractGrid(worksheet);
+            if (grid.length === 0) return [];
+
+            // Deteksi otomatis baris header berdasarkan skor kecocokan kata kunci header
+            let bestHeaderRowIdx = 0;
+            let bestScore = -1;
+            const scanLimit = Math.min(grid.length, 15);
+
+            for (let r = 0; r < scanLimit; r++) {
+                let score = 0;
+                const rowCells = grid[r].map(normalizeHeaderKey);
+                rowCells.forEach(cellNorm => {
+                    if (!cellNorm) return;
+                    if (headerKeywords.some(kw => cellNorm === kw || cellNorm.includes(kw))) {
+                        score += 2;
+                    }
+                });
+                if (score > bestScore) {
+                    bestScore = score;
+                    bestHeaderRowIdx = r;
+                }
+            }
+
+            // Gabungkan multi-row header jika baris di atas header punya group label yang di-merge horizontal
+            const rawHeaders = grid[bestHeaderRowIdx];
+            const prevRow = bestHeaderRowIdx > 0 ? grid[bestHeaderRowIdx - 1] : null;
+            const resolvedHeaders = rawHeaders.map((h, colIdx) => {
+                const mainH = String(h || '').trim();
+                const topH = prevRow ? String(prevRow[colIdx] || '').trim() : '';
+                if (!mainH && topH) return topH;
+                if (mainH && topH && mainH.toLowerCase() !== topH.toLowerCase() && topH.length <= 28) {
+                    return `${topH} ${mainH}`;
+                }
+                return mainH || `COL_${colIdx}`;
+            });
+
+            // Bangun array objek dengan mempertahankan seluruh baris data (termasuk baris hasil merge A/C Reg)
+            const records = [];
+            for (let r = bestHeaderRowIdx + 1; r < grid.length; r++) {
+                const rowCells = grid[r];
+                const nonEmptyCount = rowCells.filter(v => String(v || '').trim() !== '').length;
+                if (nonEmptyCount === 0) continue;
+
+                const rowObj = {};
+                const normMap = {};
+                resolvedHeaders.forEach((hdr, cIdx) => {
+                    const val = rowCells[cIdx] !== undefined ? String(rowCells[cIdx]).trim() : "";
+                    rowObj[hdr] = val;
+                    // Simpan juga versi murni dari baris header utama
+                    const baseHdr = String(rawHeaders[cIdx] || '').trim();
+                    if (baseHdr && !(baseHdr in rowObj)) {
+                        rowObj[baseHdr] = val;
+                    }
+                    const nKey = normalizeHeaderKey(hdr);
+                    if (nKey && !(nKey in normMap)) normMap[nKey] = val;
+                    const nBase = normalizeHeaderKey(baseHdr);
+                    if (nBase && !(nBase in normMap)) normMap[nBase] = val;
+                });
+                rowObj.__normMap = normMap;
+                records.push(rowObj);
+            }
+
+            return records;
+        }
+
+        function smartPickField(rowObj, aliases, defaultVal = "") {
+            for (let i = 0; i < aliases.length; i++) {
+                const alias = aliases[i];
+                if (rowObj[alias] !== undefined && String(rowObj[alias]).trim() !== "") {
+                    return String(rowObj[alias]).trim();
+                }
+            }
+            const normMap = rowObj.__normMap || {};
+            const normKeys = Object.keys(normMap);
+            for (let i = 0; i < aliases.length; i++) {
+                const targetNorm = normalizeHeaderKey(aliases[i]);
+                if (!targetNorm) continue;
+                if (normMap[targetNorm] !== undefined && normMap[targetNorm] !== "") {
+                    return normMap[targetNorm];
+                }
+                const partialKey = normKeys.find(k => k.includes(targetNorm) || (k.length >= 4 && targetNorm.includes(k)));
+                if (partialKey && normMap[partialKey] !== "") {
+                    return normMap[partialKey];
+                }
+            }
+            return defaultVal;
+        }
+
         // --- FUNGSI EXPORT & IMPORT EXCEL (.XLSX) DENGAN SHEETJS ---
         function exportDashboardToExcel(prefixName) {
             if (typeof XLSX === 'undefined') {
@@ -2735,6 +2938,7 @@
             }
 
             const rows = wipAircraftData.map((ac) => {
+                const smartRemTat = computeSmartRemainingTat(ac);
                 const rowObj = {
                     "Line": ac.line,
                     "A/C Reg": ac.reg,
@@ -2748,8 +2952,8 @@
                     "Plan RTS": ac.planRts,
                     "Revised RTS / Date RTS": ac.reviseRts,
                     "Days Maintenance": ac.daysMaintenance,
-                    "Remaining Days to RTS": ac.remainingDaysRts,
-                    "Remaining TAT": ac.remainingTat,
+                    "Remaining Days to RTS": smartRemTat,
+                    "Remaining TAT": smartRemTat,
                     "MHRS Workscope": ac.mhrsWorkscope,
                     "MHRS Capacity": ac.mhrsCapacity,
                     "MHRS Avail D-1": ac.mhrsAvailD1,
@@ -2829,108 +3033,123 @@
             reader.onload = async function(evt) {
                 try {
                     const data = new Uint8Array(evt.target.result);
-                    const workbook = XLSX.read(data, { type: 'array' });
+                    const workbook = XLSX.read(data, { type: 'array', cellDates: true });
                     const firstSheetName = workbook.SheetNames[0];
                     const worksheet = workbook.Sheets[firstSheetName];
-                    const rawRows = XLSX.utils.sheet_to_json(worksheet, { defval: "" });
+
+                    const wipHeaderKeywords = [
+                        "a c reg", "ac reg", "reg", "registrasi", "line", "maint", "maintenance",
+                        "customer", "tat", "date start", "plan rts", "revised rts", "date rts",
+                        "mhrs", "progres", "progress", "engine", "apu", "landing gear", "asdcs"
+                    ];
+                    const rawRows = buildSmartObjectsFromWorksheet(worksheet, wipHeaderKeywords);
 
                     if (!rawRows || rawRows.length === 0) {
-                        alert("File Excel kosong atau format tidak terbaca.");
+                        alert("File Excel kosong atau tidak terbaca.");
                         return;
                     }
 
                     const importedRecords = [];
-                    rawRows.forEach((r, idx) => {
-                        const regVal = String(r["A/C Reg"] || r["Reg"] || r["REG"] || "").trim().toUpperCase();
-                        if (!regVal) return;
+                    rawRows.forEach((r) => {
+                        // Terima nilai apa adanya selama masih dalam baris A/C Registrasi (termasuk hasil merge)
+                        const regVal = smartPickField(r, ["A/C Reg", "AC Reg", "A/C Registration", "Reg", "REG", "Registrasi"], "").toUpperCase();
+                        if (!regVal || regVal === "-" || regVal === "A/C REG" || regVal === "REG") return;
 
-                        const lineVal = String(r["Line"] || r["LINE"] || "-").trim();
-                        const lmVal = String(r["Line Manager"] || "-").trim();
-                        const revRtsVal = String(r["Revised RTS / Date RTS"] || r["Revised RTS"] || r["Date RTS"] || "-").trim();
+                        const lineVal = smartPickField(r, ["Line", "LINE", "Handle By Line"], "-");
+                        const lmVal = smartPickField(r, ["Line Manager", "LM"], "-");
+                        const planRtsVal = smartPickField(r, ["Plan RTS", "Date Plan RTS", "Plan Date RTS"], "-");
+                        const revRtsVal = smartPickField(r, ["Revised RTS / Date RTS", "Revised RTS", "Revise RTS", "Date Revise RTS", "Date RTS"], planRtsVal || "-");
 
                         const matBreakdownObj = createEmptyMaterialBreakdown();
                         MATERIAL_STATUS_LIST.forEach(statusName => {
-                            const val = r[`Mat: ${statusName}`] ?? r[statusName] ?? 0;
+                            const val = smartPickField(r, [`Mat: ${statusName}`, statusName], "0");
                             matBreakdownObj[statusName] = parseInt(val) || 0;
                         });
 
-                        const rawRecord = {
-                            no: idx + 1,
+                        const tempRec = {
+                            no: importedRecords.length + 1,
                             line: lineVal,
                             reg: regVal,
-                            maintType: String(r["Maint / Maintenance Type"] || r["Maint"] || r["Maintenance Type"] || "-").trim(),
-                            customer: String(r["Customer"] || "-").trim(),
-                            customerGroup: String(r["Customer Group"] || "-").trim(),
+                            maintType: smartPickField(r, ["Maint / Maintenance Type", "Maint", "Maintenance Type", "Maint Type"], "-"),
+                            customer: smartPickField(r, ["Customer", "Cust"], "-"),
+                            customerGroup: smartPickField(r, ["Customer Group", "Cust Group"], "-"),
                             lineManager: lmVal,
-                            lineLm: `${lineVal} / ${lmVal}`,
-                            revision: String(r["Revision"] || "Rev.0").trim(),
-                            tat: String(r["TAT"] || "-").trim(),
-                            dateStart: String(r["Date Start"] || "-").trim(),
-                            planRts: String(r["Plan RTS"] || "-").trim(),
+                            lineLm: smartPickField(r, ["Line & LM"], `${lineVal} / ${lmVal}`),
+                            revision: smartPickField(r, ["Revision", "Rev"], "Rev.0"),
+                            tat: smartPickField(r, ["TAT"], "-"),
+                            dateStart: smartPickField(r, ["Date Start", "Start Date", "Plan Date Start"], "-"),
+                            planRts: planRtsVal,
                             reviseRts: revRtsVal,
                             dateRts: revRtsVal,
-                            daysMaintenance: String(r["Days Maintenance"] || "-").trim(),
-                            remainingDaysRts: String(r["Remaining Days to RTS"] || "-").trim(),
-                            remainingTat: String(r["Remaining TAT"] || "-").trim(),
-                            mhrsWorkscope: String(r["MHRS Workscope"] || "0").trim(),
-                            mhrsCapacity: String(r["MHRS Capacity"] || "0").trim(),
-                            mhrsAvailD1: String(r["MHRS Avail D-1"] || "0").trim(),
-                            mhrsBurnedD1: String(r["MHRS Burned D-1"] || "0").trim(),
-                            mhrsUtilD1: String(r["MHRS Utilization D-1"] || "0%").trim(),
-                            progress: String(r["Progres Total"] || r["Progress"] || "0%").trim(),
-                            phaseBarchart: String(r["Fase Barchart"] || r["Phase Barchart"] || "-").trim(),
-                            nextTarget: String(r["Next Target / Milestones"] || "-").trim(),
-                            eng1: String(r["Engine #1 (LH)"] || r["ENG#1"] || "INSTALLED").trim(),
-                            eng2: String(r["Engine #2 (RH)"] || r["ENG#2"] || "INSTALLED").trim(),
-                            apu: String(r["APU"] || "INSTALLED").trim(),
-                            lg: String(r["Landing Gear"] || r["L/G"] || "INSTALLED").trim(),
-                            matCoordinator: String(r["Material Coordinator (PIC)"] || "-").trim(),
-                            availMaterialRtn: String(r["% AVAIL MATERIAL [RTN]"] || "-").trim(),
-                            nonAvailMaterialRtn: String(r["% NONAVAIL MATERIAL [RTN]"] || "-").trim(),
-                            availMaterialNonRtn: String(r["% AVAIL MATERIAL [NON RTN]"] || "-").trim(),
-                            nonAvailMaterialNonRtn: String(r["% NONAVAIL MATERIAL [NON RTN]"] || "-").trim(),
-                            materialUpdate: String(r["Material Summary Note"] || "-").trim(),
-                            asdcsCheck: String(r["ASDCS Check"] || "-").trim(),
-                            sgapOpen: parseInt(r["SGAP Open"]) || 0,
-                            rmsOpen: parseInt(r["RMS Open"]) || 0,
-                            rmsClosed: parseInt(r["RMS Closed"]) || 0,
+                            daysMaintenance: smartPickField(r, ["Days Maintenance", "Day Maintenance"], "-"),
+                            remainingDaysRts: smartPickField(r, ["Remaining Days to RTS", "Remaining Days"], "-"),
+                            remainingTat: smartPickField(r, ["Remaining TAT", "Rem TAT"], "-"),
+                            mhrsWorkscope: smartPickField(r, ["MHRS Workscope", "Workscope"], "0"),
+                            mhrsCapacity: smartPickField(r, ["MHRS Capacity", "Capacity"], "0"),
+                            mhrsAvailD1: smartPickField(r, ["MHRS Avail D-1", "MHRS Avail"], "0"),
+                            mhrsBurnedD1: smartPickField(r, ["MHRS Burned D-1", "MHRS Burned"], "0"),
+                            mhrsUtilD1: smartPickField(r, ["MHRS Utilization D-1", "MHRS Util"], "0%"),
+                            progress: smartPickField(r, ["Progres Total", "Progress Total", "Progress", "Progres"], "0%"),
+                            phaseBarchart: smartPickField(r, ["Fase Barchart", "Phase Barchart", "Phase"], "-"),
+                            nextTarget: smartPickField(r, ["Next Target / Milestones", "Next Target", "Milestones"], "-"),
+                            eng1: smartPickField(r, ["Engine #1 (LH)", "Engine #1", "ENG#1", "ENG 1"], "INSTALLED"),
+                            eng2: smartPickField(r, ["Engine #2 (RH)", "Engine #2", "ENG#2", "ENG 2"], "INSTALLED"),
+                            apu: smartPickField(r, ["APU"], "INSTALLED"),
+                            lg: smartPickField(r, ["Landing Gear", "L/G", "LG"], "INSTALLED"),
+                            matCoordinator: smartPickField(r, ["Material Coordinator (PIC)", "Material Coordinator", "PIC Material"], "-"),
+                            availMaterialRtn: smartPickField(r, ["% AVAIL MATERIAL [RTN]", "AVAIL MATERIAL [RTN]"], "-"),
+                            nonAvailMaterialRtn: smartPickField(r, ["% NONAVAIL MATERIAL [RTN]", "NONAVAIL MATERIAL [RTN]"], "-"),
+                            availMaterialNonRtn: smartPickField(r, ["% AVAIL MATERIAL [NON RTN]", "AVAIL MATERIAL [NON RTN]"], "-"),
+                            nonAvailMaterialNonRtn: smartPickField(r, ["% NONAVAIL MATERIAL [NON RTN]", "NONAVAIL MATERIAL [NON RTN]"], "-"),
+                            materialUpdate: smartPickField(r, ["Material Summary Note", "Material Update"], "-"),
+                            asdcsCheck: smartPickField(r, ["ASDCS Check", "ASDCS"], "-"),
+                            sgapOpen: parseInt(smartPickField(r, ["SGAP Open", "SGAP"], "0")) || 0,
+                            rmsOpen: parseInt(smartPickField(r, ["RMS Open"], "0")) || 0,
+                            rmsClosed: parseInt(smartPickField(r, ["RMS Closed"], "0")) || 0,
                             materialBreakdown: matBreakdownObj,
-                            pcsHighlight: String(r["Today's PCS Highlight"] || "-"),
+                            pcsHighlight: smartPickField(r, ["Today's PCS Highlight", "PCS Highlight", "Highlight"], "-"),
                             jcStatus: {
-                                done: parseFloat(r["JC Done (%)"] ?? r["Progres JC"]) || 0,
-                                progress: parseFloat(r["JC In Progress (%)"]) || 0,
-                                open: parseFloat(r["JC Open (%)"]) || 0
+                                done: parseFloat(smartPickField(r, ["JC Done (%)", "Progres JC", "JC Done"], "0")) || 0,
+                                progress: parseFloat(smartPickField(r, ["JC In Progress (%)", "JC Progress"], "0")) || 0,
+                                open: parseFloat(smartPickField(r, ["JC Open (%)"], "0")) || 0
                             },
                             mdrStatus: {
-                                done: parseFloat(r["MDR Done (%)"] ?? r["Progres MDR"]) || 0,
-                                progress: parseFloat(r["MDR In Progress (%)"]) || 0,
-                                open: parseFloat(r["MDR Open (%)"]) || 0
+                                done: parseFloat(smartPickField(r, ["MDR Done (%)", "Progres MDR", "MDR Done"], "0")) || 0,
+                                progress: parseFloat(smartPickField(r, ["MDR In Progress (%)", "MDR Progress"], "0")) || 0,
+                                open: parseFloat(smartPickField(r, ["MDR Open (%)"], "0")) || 0
                             },
                             jcOpenBySkill: {
-                                AP: parseInt(r["JC Open A/P"]) || 0,
-                                EA: parseInt(r["JC Open E/A"]) || 0,
-                                CBN: parseInt(r["JC Open CABIN"]) || 0,
-                                STR: parseInt(r["JC Open STRUC"]) || 0,
-                                NDT: parseInt(r["JC Open NDT"]) || 0
+                                AP: parseInt(smartPickField(r, ["JC Open A/P"], "0")) || 0,
+                                EA: parseInt(smartPickField(r, ["JC Open E/A"], "0")) || 0,
+                                CBN: parseInt(smartPickField(r, ["JC Open CABIN"], "0")) || 0,
+                                STR: parseInt(smartPickField(r, ["JC Open STRUC"], "0")) || 0,
+                                NDT: parseInt(smartPickField(r, ["JC Open NDT"], "0")) || 0
                             },
                             mdrOpenBySkill: {
-                                AP: parseInt(r["MDR Open A/P"]) || 0,
-                                EA: parseInt(r["MDR Open E/A"]) || 0,
-                                CBN: parseInt(r["MDR Open CABIN"]) || 0,
-                                STR: parseInt(r["MDR Open STRUC"]) || 0,
-                                NDT: parseInt(r["MDR Open NDT"]) || 0
+                                AP: parseInt(smartPickField(r, ["MDR Open A/P"], "0")) || 0,
+                                EA: parseInt(smartPickField(r, ["MDR Open E/A"], "0")) || 0,
+                                CBN: parseInt(smartPickField(r, ["MDR Open CABIN"], "0")) || 0,
+                                STR: parseInt(smartPickField(r, ["MDR Open STRUC"], "0")) || 0,
+                                NDT: parseInt(smartPickField(r, ["MDR Open NDT"], "0")) || 0
                             }
                         };
 
-                        importedRecords.push(normalizeAircraftRecord(rawRecord, importedRecords.length));
+                        // Kalkulasi pintar Remaining TAT (Date Plan RTS / Date Revise RTS - Today)
+                        const calculatedRemTat = computeSmartRemainingTat(tempRec);
+                        if (calculatedRemTat && calculatedRemTat !== '-') {
+                            tempRec.remainingTat = calculatedRemTat;
+                            tempRec.remainingDaysRts = calculatedRemTat;
+                        }
+
+                        importedRecords.push(normalizeAircraftRecord(tempRec, importedRecords.length));
                     });
 
                     if (importedRecords.length === 0) {
-                        alert("Tidak ditemukan kolom 'A/C Reg' yang valid di dalam file Excel.");
+                        alert("Tidak ditemukan baris data dengan kolom 'A/C Reg' / 'Reg' yang valid di dalam file Excel.");
                         return;
                     }
 
-                    if (confirm(`Ditemukan ${importedRecords.length} data pesawat dari Excel.\nGanti dan sinkronkan seluruh data WIP Dashboard TJ & On Going Project dengan file ini?`)) {
+                    if (confirm(`Ditemukan ${importedRecords.length} baris data pesawat dari Excel.\nGanti dan sinkronkan seluruh data WIP Dashboard TJ & On Going Project dengan file ini?`)) {
                         sortAircraftByLine(importedRecords);
                         wipAircraftData = importedRecords;
                         selectedWipIndex = 0;
@@ -2993,22 +3212,29 @@
             reader.onload = async function(evt) {
                 try {
                     const data = new Uint8Array(evt.target.result);
-                    const workbook = XLSX.read(data, { type: 'array' });
+                    const workbook = XLSX.read(data, { type: 'array', cellDates: true });
                     const worksheet = workbook.Sheets[workbook.SheetNames[0]];
-                    const rawRows = XLSX.utils.sheet_to_json(worksheet, { defval: "" });
+
+                    const prepHeaderKeywords = [
+                        "line", "a c reg", "ac reg", "reg", "customer group",
+                        "plan date start", "plan rts", "remaining day", "hangar in",
+                        "maint type", "planning gate"
+                    ];
+                    const rawRows = buildSmartObjectsFromWorksheet(worksheet, prepHeaderKeywords);
+
                     const imported = [];
                     rawRows.forEach(r => {
-                        const regVal = String(r["A/C Reg"] || r["Reg"] || "").trim().toUpperCase();
-                        if (!regVal) return;
+                        const regVal = smartPickField(r, ["A/C Reg", "AC Reg", "Reg", "REG", "Registrasi"], "").toUpperCase();
+                        if (!regVal || regVal === "-" || regVal === "A/C REG" || regVal === "REG") return;
                         imported.push({
-                            line: String(r["Line"] || "-").trim(),
+                            line: smartPickField(r, ["Line", "LINE"], "-"),
                             reg: regVal,
-                            customerGroup: String(r["Customer Group"] || "-").trim(),
-                            planDateStart: String(r["Plan Date Start"] || "-").trim(),
-                            planRts: String(r["Plan RTS"] || "-").trim(),
-                            remainingDayToHangarIn: String(r["Remaining Day To Hangar in"] || "-").trim(),
-                            maintType: String(r["Maint Type"] || "-").trim(),
-                            updatePlanningGate: String(r["Update Planning Gate"] || "-").trim()
+                            customerGroup: smartPickField(r, ["Customer Group", "Cust Group"], "-"),
+                            planDateStart: smartPickField(r, ["Plan Date Start", "Date Start"], "-"),
+                            planRts: smartPickField(r, ["Plan RTS", "Date RTS"], "-"),
+                            remainingDayToHangarIn: smartPickField(r, ["Remaining Day To Hangar in", "Remaining Day", "Hangar in"], "-"),
+                            maintType: smartPickField(r, ["Maint Type", "Maintenance Type", "Maint"], "-"),
+                            updatePlanningGate: smartPickField(r, ["Update Planning Gate", "Planning Gate"], "-")
                         });
                     });
                     if (imported.length === 0) {
@@ -3206,6 +3432,22 @@
             await savePrepToSupabase();
         });
 
+        // AUTO-UPDATE REMAINING TAT SAAT PLAN RTS / REVISED RTS DIUBAH DI MODAL
+        function syncModalRemainingTatInputs() {
+            const tempAc = {
+                planRts: document.getElementById('wipInPlanRts').value.trim(),
+                reviseRts: document.getElementById('wipInReviseRts').value.trim()
+            };
+            const smartVal = computeSmartRemainingTat(tempAc);
+            if (smartVal && smartVal !== '-') {
+                document.getElementById('wipInRemTat').value = smartVal;
+                document.getElementById('wipInRemDays').value = smartVal;
+            }
+        }
+
+        document.getElementById('wipInPlanRts').addEventListener('input', syncModalRemainingTatInputs);
+        document.getElementById('wipInReviseRts').addEventListener('input', syncModalRemainingTatInputs);
+
         function openWipModal(mode) {
             if (!isEditAllowed) return;
             wipModalMode = mode;
@@ -3213,6 +3455,7 @@
             if (mode === 'edit') {
                 const ac = wipAircraftData[selectedWipIndex];
                 if (!ac) return;
+                const liveRemTat = computeSmartRemainingTat(ac);
                 document.getElementById('wipModalTitle').textContent = `Edit Data — ${ac.reg}`;
                 document.getElementById('wipInReg').value = ac.reg || '';
                 document.getElementById('wipInMaintType').value = ac.maintType || '';
@@ -3228,8 +3471,8 @@
                 document.getElementById('wipInPlanRts').value = ac.planRts || '';
                 document.getElementById('wipInReviseRts').value = ac.reviseRts || ac.dateRts || '';
                 document.getElementById('wipInDaysMaint').value = ac.daysMaintenance || '';
-                document.getElementById('wipInRemDays').value = ac.remainingDaysRts || '';
-                document.getElementById('wipInRemTat').value = ac.remainingTat || '';
+                document.getElementById('wipInRemDays').value = liveRemTat !== '-' ? liveRemTat : (ac.remainingDaysRts || '');
+                document.getElementById('wipInRemTat').value = liveRemTat !== '-' ? liveRemTat : (ac.remainingTat || '');
                 document.getElementById('wipInPhase').value = ac.phaseBarchart || '';
                 document.getElementById('wipInNextTarget').value = ac.nextTarget || '';
 
@@ -3297,8 +3540,8 @@
                 document.getElementById('wipInPlanRts').value = '15 Dec 2026';
                 document.getElementById('wipInReviseRts').value = '15 Dec 2026';
                 document.getElementById('wipInDaysMaint').value = '1 Day';
-                document.getElementById('wipInRemDays').value = '15 Days';
-                document.getElementById('wipInRemTat').value = '15 Days (Day 1/15)';
+                document.getElementById('wipInRemDays').value = '13 Days';
+                document.getElementById('wipInRemTat').value = '13 Days';
                 document.getElementById('wipInPhase').value = 'Incoming & Open Up';
                 document.getElementById('wipInNextTarget').value = 'Incoming Inspection';
 
@@ -3350,6 +3593,7 @@
                 });
 
                 document.getElementById('wipInPcsHighlight').value = 'Initial aircraft incoming inspection.';
+                syncModalRemainingTatInputs();
             }
 
             wipModalOverlay.style.display = 'flex';
@@ -3392,6 +3636,7 @@
 
             const lineVal = document.getElementById('wipInLine').value.trim() || '-';
             const lmVal = document.getElementById('wipInLineManager').value.trim() || '-';
+            const planRtsVal = document.getElementById('wipInPlanRts').value.trim() || '-';
             const revRtsVal = document.getElementById('wipInReviseRts').value.trim() || '-';
 
             const matBreakdownObj = {};
@@ -3411,7 +3656,7 @@
                 revision: document.getElementById('wipInRevision').value.trim() || '-',
                 tat: document.getElementById('wipInTat').value.trim() || '-',
                 dateStart: document.getElementById('wipInDateStart').value.trim() || '-',
-                planRts: document.getElementById('wipInPlanRts').value.trim() || '-',
+                planRts: planRtsVal,
                 reviseRts: revRtsVal,
                 dateRts: revRtsVal,
                 daysMaintenance: document.getElementById('wipInDaysMaint').value.trim() || '-',
@@ -3467,6 +3712,13 @@
                 }
             };
 
+            // Sinkronisasi kalkulasi pintar Remaining TAT (Date Plan RTS / Date Revise RTS - Today)
+            const smartRemTat = computeSmartRemainingTat(entryObj);
+            if (smartRemTat && smartRemTat !== '-') {
+                entryObj.remainingTat = smartRemTat;
+                entryObj.remainingDaysRts = smartRemTat;
+            }
+
             if (wipModalMode === 'edit') {
                 wipAircraftData[selectedWipIndex] = entryObj;
             } else {
@@ -3484,13 +3736,13 @@
         });
 
         function renderRegListInto(listContainerEl, countBadgeEl) {
-            countBadgeEl.textContent = `A/C Total : ${wipAircraftData.length}`;
+            countBadgeEl.textContent = `A/C : ${wipAircraftData.length}`;
             listContainerEl.innerHTML = '';
 
             wipAircraftData.forEach((ac, idx) => {
                 const btn = document.createElement('button');
                 btn.type = 'button';
-                const rtsColorClass = getPlanRtsColorClass(ac.planRts);
+                const rtsColorClass = getPlanRtsColorClass(ac.planRts, ac.reviseRts);
                 btn.className = `wip-reg-btn ${rtsColorClass} ${idx === selectedWipIndex ? 'active' : ''}`;
                 btn.innerHTML = `
                     <div class="wip-reg-top">
@@ -3526,8 +3778,9 @@
             wipHeaderRegEl.textContent = `${ac.reg} — ${ac.maintType}`;
             wipHeaderMetaEl.textContent = `${ac.customer} | ${ac.lineLm} | Phase: ${ac.phaseBarchart}`;
 
-            const rtsColorClass = getPlanRtsColorClass(ac.planRts);
+            const rtsColorClass = getPlanRtsColorClass(ac.planRts, ac.reviseRts);
             const remTatColorClass = `rem-tat-${rtsColorClass}`;
+            const displayRemTat = computeSmartRemainingTat(ac);
 
             const totalMaterialItems = MATERIAL_STATUS_LIST.reduce((acc, s) => acc + (parseInt(ac.materialBreakdown?.[s]) || 0), 0);
             const matItemsHtml = MATERIAL_STATUS_LIST.map(statusName => {
@@ -3567,7 +3820,7 @@
                         </div>
                         <div class="wip-kpi-card ${remTatColorClass}">
                             <div class="wip-kpi-title"><span class="stabilo-text-mark">⚡ Remaining TAT</span></div>
-                            <div class="wip-kpi-value">${ac.remainingTat}</div>
+                            <div class="wip-kpi-value">${displayRemTat}</div>
                         </div>
                     </div>
 
@@ -3721,6 +3974,7 @@
 
             ogpHeaderRegEl.textContent = `${ac.reg} — ${ac.maintType}`;
             ogpHeaderMetaEl.textContent = `${ac.customer} (${ac.customerGroup}) | ${ac.lineLm} | Next Target: ${ac.nextTarget}`;
+            const displayRemTat = computeSmartRemainingTat(ac);
 
             const formatCompStatus = (val) => {
                 const up = String(val || '').toUpperCase();
@@ -3751,7 +4005,7 @@
                         <table class="vtable ogp-vtable">
                             <tbody>
                                 <tr><th>Days Maintenance</th><td>${escapeHtmlText(ac.daysMaintenance)}</td></tr>
-                                <tr><th>Remaining Days to RTS</th><td style="background:#e0f2fe; color:#0c4a6e; font-weight:800;">${escapeHtmlText(ac.remainingDaysRts)}</td></tr>
+                                <tr><th>Remaining Days to RTS</th><td style="background:#e0f2fe; color:#0c4a6e; font-weight:800;">${escapeHtmlText(displayRemTat)}</td></tr>
                                 <tr><th>Maint</th><td>${escapeHtmlText(ac.maintType)}</td></tr>
                                 <tr><th>MHRS Workscope</th><td>${escapeHtmlText(ac.mhrsWorkscope)}</td></tr>
                                 <tr><th>Customer</th><td>${escapeHtmlText(ac.customer)}</td></tr>
@@ -3803,7 +4057,7 @@
                         </div>
                         <div class="wip-mini-panel" style="border-top-color:#0284c7;">
                             <span class="wip-mini-label">Remaining TAT &amp; RTS</span>
-                            <span class="wip-mini-val" style="color:#0369a1;">${ac.remainingTat}</span>
+                            <span class="wip-mini-val" style="color:#0369a1;">${escapeHtmlText(displayRemTat)}</span>
                             <span style="font-size:9px; color:#64748b;">Plan RTS: ${ac.planRts} → Revised: ${ac.reviseRts}</span>
                         </div>
                         <div class="wip-mini-panel" style="border-top-color:#16a34a;">
@@ -3823,7 +4077,7 @@
 
         // --- RENDER TAB PROJECT PREPARATION (HORIZONTAL TABLE TANPA LIST A/C REGISTRASI) ---
         function renderProjectPreparationTable() {
-            prepTotalMetaEl.textContent = `A/C Total : ${prepAircraftData.length}`;
+            prepTotalMetaEl.textContent = `A/C : ${prepAircraftData.length}`;
 
             const actionHeader = isEditAllowed ? `<th style="text-align:center; width:110px;">Aksi</th>` : '';
             const rowsHtml = prepAircraftData.map((item, idx) => {
